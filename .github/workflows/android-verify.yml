@@ -1,0 +1,58 @@
+name: Android Build Verification
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build_verify:
+    name: Build & Verify (Skill: android-build-verification)
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: gradle
+
+    - name: Grant execute permission for gradlew
+      run: |
+        if [ -f "./example-todo-app/gradlew" ]; then
+          chmod +x ./example-todo-app/gradlew
+        else
+          echo "⚠️ No gradlew found, building with direct gradle"
+        fi
+
+    - name: Build with Gradle (Verification Skill Check)
+      run: |
+        cd example-todo-app
+        if [ -f "./gradlew" ]; then
+          ./gradlew assembleDebug --stacktrace
+        else
+          # Fallback to system gradle if no wrapper exists yet
+          gradle assembleDebug --stacktrace
+        fi
+
+    - name: Run Unit Tests (Unit Testing Skill Check)
+      run: |
+        cd example-todo-app
+        if [ -f "./gradlew" ]; then
+          ./gradlew testDebugUnitTest
+        else
+          gradle testDebugUnitTest
+        fi
+
+    - name: Static Quality Check (Detekt Skill Check)
+      run: |
+        cd example-todo-app
+        if [ -f "./gradlew" ]; then
+          ./gradlew detekt
+        else
+          gradle detekt
+        fi
