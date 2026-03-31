@@ -25,7 +25,10 @@ Modern Android development is complex, involving Jetpack Compose, Clean Architec
 | **Security**  | [android-security-hardened](skills/android-security-hardened/SKILL.md)   | 🛡️ Stable  | Biometrics, KeyStore, and data encryption.               |
 | **Cross-Platform**| [android-kmp-shared](skills/android-kmp-shared/SKILL.md)               | 🌍 Beta    | Kotlin Multiplatform (KMP) shared modules.               |
 | **Operations**| [android-adb-terminal](skills/android-adb-terminal/SKILL.md)             | ⌨️ Stable  | ADB automation, Logcat, and device management.           |
-| **Quality**   | [android-lint-and-quality](skills/android-lint-and-quality/SKILL.md)     | 🧹 Stable  | Detekt, KtLint, and custom Lint rules.                   |
+| **Quality**   | [android-code-review-expert](skills/android-code-review-expert/SKILL.md) | 🧐 **New**  | Rigorous PR review framework for Android.                |
+| **Quality**   | [android-detekt-expert](skills/android-detekt-expert/SKILL.md)           | 🔍 **New**  | Advanced logic analysis and code smell detection.        |
+| **Quality**   | [android-ktlint-formatting](skills/android-ktlint-formatting/SKILL.md)   | 🧹 **New**  | Official Android style guide and reformatting.           |
+| **Quality**   | [android-lint-and-quality](skills/android-lint-and-quality/SKILL.md)     | 🧹 Stable  | Overall Detekt, KtLint, and custom Lint aggregator.      |
 
 ## 🚀 How to use
 
