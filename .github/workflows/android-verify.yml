@@ -8,9 +8,9 @@ on:
 
 jobs:
   build_verify:
-    name: Build & Verify (Skill: android-build-verification)
+    name: "Build & Verify (Skill: android-build-verification)"
     runs-on: ubuntu-latest
-    
+
     steps:
     - uses: actions/checkout@v4
     
