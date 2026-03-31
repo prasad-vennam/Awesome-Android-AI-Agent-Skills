@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">My Todo App</string>
+    <string name="add_task">Add task</string>
+    <string name="empty_list">No tasks yet! Tap + to add one.</string>
+    <string name="delete_task">Delete task %1$s</string>
+    <string name="mark_complete">Mark as complete</string>
+    <string name="mark_incomplete">Mark as incomplete</string>
+</resources>
