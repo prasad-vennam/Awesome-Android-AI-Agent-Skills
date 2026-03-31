@@ -1,0 +1,27 @@
+# Detekt configuration for Todo App
+complexity:
+  TooManyFunctions:
+    active: true
+    thresholdInFiles: 11
+    thresholdInClasses: 11
+  LongMethod:
+    active: true
+    threshold: 30
+  CognitiveComplexity:
+    active: true
+    threshold: 15
+
+style:
+  MaxLineLength:
+    active: true
+    maxLineLength: 120
+  UnusedPrivateMember:
+    active: true
+  WildcardImport:
+    active: true
+
+potential-bugs:
+  UnsafeCallOnNullableType:
+    active: true
+  LateinitUsage:
+    active: true
