@@ -22,18 +22,17 @@ Modern Android development is complex, involving Jetpack Compose, Clean Architec
 | **Testing**   | [android-screenshot-testing](skills/android-screenshot-testing/SKILL.md) | 📸 Stable  | Paparazzi & Roborazzi for visual regression.             |
 | **Performance**| [android-performance-audit](skills/android-performance-audit/SKILL.md)   | 🚀 Stable  | Profiling, memory leak detection, and startup speed.      |
 | **Security**  | [android-security-hardened](skills/android-security-hardened/SKILL.md)   | 🛡️ Stable  | Biometrics, KeyStore, and data encryption.               |
-| **UI/UX**     | [android-design-system-m3](skills/android-design-system-m3/SKILL.md)     | 🎨 **New**  | Material 3 themes, custom tokens, and dynamic color.     |
-| **UI/UX**     | [android-motion-animations](skills/android-motion-animations/SKILL.md)   | 🎭 **New**  | Shared element transitions and physics-based motion.     |
-| **UI/UX**     | [android-adaptive-layouts](skills/android-adaptive-layouts/SKILL.md)     | 📱 **New**  | Tablets, foldables, and responsive multi-pane UI.        |
-| **UI/UX**     | [android-custom-drawing-canvas](skills/android-custom-drawing-canvas/SKILL.md) | ✏️ **New**  | Custom charts, pixel-level graphics, and AGSL shaders.   |
-| **UI/UX**     | [android-media-and-image-expert](skills/android-media-and-image-expert/SKILL.md) | 🎞️ **New**  | High-performance loading with Coil and Media3 video.     |
-| **UI/UX**     | [android-design-to-code](skills/android-design-to-code/SKILL.md)         | 📐 **New**  | Figma translation and pixel-perfect implementation.      |
-| **Inclusion** | [android-accessibility](skills/android-accessibility/SKILL.md)           | ♿ Stable  | WCAG compliance, TalkBack, and semantic tags.            |
-| **Cross-Plat**| [android-kmp-shared](skills/android-kmp-shared/SKILL.md)               | 🌍 Beta    | Kotlin Multiplatform (KMP) shared modules.               |
+| **UI/UX**     | [android-design-system-m3](skills/android-design-system-m3/SKILL.md)     | 🎨 Stable  | Material 3 themes, custom tokens, and dynamic color.     |
+| **UI/UX**     | [android-motion-animations](skills/android-motion-animations/SKILL.md)   | 🎭 Stable  | Shared element transitions and physics-based motion.     |
+| **UI/UX**     | [android-adaptive-layouts](skills/android-adaptive-layouts/SKILL.md)     | 📱 Stable  | Tablets, foldables, and responsive multi-pane UI.        |
+| **UI/UX**     | [android-custom-drawing-canvas](skills/android-custom-drawing-canvas/SKILL.md) | ✏️ Stable  | Custom charts, pixel-level graphics, and AGSL shaders.   |
+| **UI/UX**     | [android-media-and-image-expert](skills/android-media-and-image-expert/SKILL.md) | 🎞️ Stable  | High-performance loading with Coil and Media3 video.     |
+| **UI/UX**     | [android-design-to-code](skills/android-design-to-code/SKILL.md)         | 📐 Stable  | Figma translation and pixel-perfect implementation.      |
+| **Quality**   | [android-build-verification](skills/android-build-verification/SKILL.md) | 🛠️ **New**  | MANDATORY compilation and schema check after changes.    |
 | **Quality**   | [android-code-review-expert](skills/android-code-review-expert/SKILL.md) | 🧐 Stable  | Rigorous PR review framework for Android.                |
 | **Quality**   | [android-detekt-expert](skills/android-detekt-expert/SKILL.md)           | 🔍 Stable  | Advanced logic analysis and code smell detection.        |
-| **Quality**   | [android-ktlint-formatting](skills/android-ktlint-formatting/SKILL.md)   | 🧹 Stable  | Official Android style guide and reformatting.           |
-| **Quality**   | [android-lint-and-quality](skills/android-lint-and-quality/SKILL.md)     | 🧹 Stable  | Overall Detekt, KtLint, and custom Lint aggregator.      |
+| **Inclusion** | [android-accessibility](skills/android-accessibility/SKILL.md)           | ♿ Stable  | WCAG compliance, TalkBack, and semantic tags.            |
+| **Cross-Plat**| [android-kmp-shared](skills/android-kmp-shared/SKILL.md)               | 🌍 Beta    | Kotlin Multiplatform (KMP) shared modules.               |
 | **Operations**| [android-adb-terminal](skills/android-adb-terminal/SKILL.md)             | ⌨️ Stable  | ADB automation, Logcat, and device management.           |
 
 ## 🚀 How to use
