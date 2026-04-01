@@ -2,10 +2,9 @@ package com.example.todo.di
 
 import android.content.Context
 import androidx.room.Room
-import com.example.todo.data.local.TodoDatabase
-import com.example.todo.data.local.dao.TodoDao
-import com.example.todo.data.repository.TodoRepositoryImpl
-import com.example.todo.domain.repository.TodoRepository
+import com.example.todo.data.local.AppDatabase
+import com.example.todo.data.local.dao.FolderDao
+import com.example.todo.data.local.dao.TaskDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -13,32 +12,28 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
-/**
- * Hilt module for database and repository binding.
- * Verify: @Provides and @Bind annotations used correctly.
- */
 @Module
 @InstallIn(SingletonComponent::class)
 object DatabaseModule {
-
     @Provides
     @Singleton
-    fun provideDatabase(@ApplicationContext context: Context): TodoDatabase {
+    fun provideDatabase(
+        @ApplicationContext context: Context,
+    ): AppDatabase {
         return Room.databaseBuilder(
             context,
-            TodoDatabase::class.java,
-            "todo_db"
-        ).build()
+            AppDatabase::class.java,
+            AppDatabase.DATABASE_NAME,
+        ).fallbackToDestructiveMigration().build()
     }
 
     @Provides
-    fun provideTodoDao(database: TodoDatabase): TodoDao {
-        return database.todoDao()
+    fun provideTaskDao(appDatabase: AppDatabase): TaskDao {
+        return appDatabase.taskDao
     }
 
     @Provides
-    @Singleton
-    fun provideRepository(todoDao: TodoDao): TodoRepository {
-        return TodoRepositoryImpl(todoDao)
+    fun provideFolderDao(appDatabase: AppDatabase): FolderDao {
+        return appDatabase.folderDao
     }
 }

@@ -19,6 +19,7 @@ metadata:
 A foundational quality guard for Android AI Agents that ensures no code is committed or merged without a successful compilation.
 
 ## ⚡ When to Use
+
 - **After EVERY edit**: After you modify more than 2 files or 20 lines of code.
 - **Dependency Changes**: After updating `libs.versions.toml` or `build.gradle.kts`.
 - **DI/Schema Changes**: After adding a new `@HiltAndroidApp`, `@Entity`, or `@Dao`.
@@ -27,15 +28,27 @@ A foundational quality guard for Android AI Agents that ensures no code is commi
 ## 🏗️ The Build Workflow
 
 ### 1. Fast Compilation Check
+
 - **Command**: `./gradlew assembleDebug --parallel --build-cache`
 - **Purpose**: Verify that the entire project compiles.
 
 ### 2. Unit Verification
+
 - **Command**: `./gradlew testDebugUnitTest`
 - **Purpose**: Ensure that logic didn't regress after the build script was changed.
 
-### 3. Static Quality Check (Optional but Recommended)
-- **Command**: `./gradlew detekt ktlintCheck`
+### 3. Manifest & Resource Consistency (Critical)
+- **Hilt Entry Point**: Verify that the `Application` class (annotated with `@HiltAndroidApp`) is registered in `AndroidManifest.xml` under `android:name`.
+- **Theme Bridge**: If using Material 3 XML themes, ensure `com.google.android.material:material` is present in dependencies.
+- **Icon Resources**: Check that `res/mipmap-anydpi-v26` and `res/drawable` contain valid XML vectors for adaptive icons to avoid AAPT linking errors.
+
+## 🛑 Scaffolding / Empty Project Guardrails
+
+When explicitly tasked to **create a project** or **scaffold a new feature** from scratch, agents MUST verify these items before claiming completion:
+1. **Complete Theme Implementation**: Did you actually create `Theme.kt`, `Color.kt`, and `Type.kt`? (Prevents `Theme not found` errors).
+2. **Compose Compiler Symmetry**: Did you double-check that the `composeCompiler` version explicitly matches the `kotlin` plugin version in `libs.versions.toml`?
+3. **Auxiliary Dependencies**: Did you add the required libraries you referenced? (e.g. `coil-compose`, `hilt-navigation-compose`, `windowsizeclass`).
+4. **End-to-End Hookup**: Are all UI buttons calling actual ViewModel methods that hit a Repository, or did you accidentally leave an empty `{ /* TODO */ }` block? Do not leave disconnected UIs.
 
 ## 🚀 Performance Strategies
 

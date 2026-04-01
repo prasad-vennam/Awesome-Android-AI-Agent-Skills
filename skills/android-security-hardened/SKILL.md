@@ -60,7 +60,7 @@ Professional security practices for protecting sensitive user data, identity, an
 - [ ] **Root Detection**: Use libraries like `RootBeer` or `Google Play Integrity API`.
 - [ ] **Emulator Detection**: Verify system properties (`ro.product.model`, `ro.hardware`).
 - [ ] **Certificate Pinning**: Use the `network-security-config.xml` to limit trusted CAs.
-- [ ] **ProGuard/R8**: Obfuscate sensitive classes and strings.
+- [ ] **ProGuard/R8**: Obfuscate sensitive classes and strings. **CRITICAL WARNING**: Misconfigured R8 rules *will* crash the app if reflection relies on stripped classes. (See [CI/CD Expert Skill](../android-ci-cd-expert/SKILL.md) for R8 configuration guidelines).
 - [ ] **No Backup**: Use `android:allowBackup="false"` for sensitive data.
 
 ## 📐 Networking Best Practices

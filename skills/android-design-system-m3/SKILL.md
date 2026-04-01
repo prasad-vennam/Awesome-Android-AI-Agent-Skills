@@ -19,6 +19,7 @@ metadata:
 Advanced strategies for building scalable, cohesive, and professional design systems for modern Android applications using the Material 3 (M3) framework.
 
 ## ⚡ When to Use
+
 - **Branding Architecture**: Defining custom color tokens, typography, and shapes.
 - **Dark Mode Support**: Implementing unified themes that swap automatically.
 - **Dynamic Color**: Using `DynamicColor` for personalized system-wide tinting.
@@ -27,9 +28,9 @@ Advanced strategies for building scalable, cohesive, and professional design sys
 
 ## 🏗️ The 3 Pillars of M3 Design Systems
 
-1.  **Color Scheme**: Light/Dark palettes, surface variations, and semantic tokens (Primary, Error, OnPrimary).
-2.  **Typography**: Defined scales (HeadlineLarge, BodyMedium, LabelSmall) based on modern fonts.
-3.  **Shapes**: Corner radii for cards, buttons, and surfaces.
+1. **Color Scheme**: Light/Dark palettes, surface variations, and semantic tokens (Primary, Error, OnPrimary).
+2. **Typography**: Defined scales (HeadlineLarge, BodyMedium, LabelSmall) based on modern fonts.
+3. **Shapes**: Corner radii for cards, buttons, and surfaces.
 
 ## 🧱 Creating Your Theme
 
@@ -38,27 +39,41 @@ Advanced strategies for building scalable, cohesive, and professional design sys
 - **Good**: `color = MaterialTheme.colorScheme.primary`
 
 ### 1. The Theme Composable
-```kotlin
-@Composable
-fun AppTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = true,
-    content: @Composable () -> Unit
-) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
 
-    MaterialTheme(colorScheme = colorScheme, typography = Typography, shapes = Shapes, content = content)
-}
-```
+  ```kotlin
+  @Composable
+  fun AppTheme(
+      darkTheme: Boolean = isSystemInDarkTheme(),
+      dynamicColor: Boolean = true,
+      content: @Composable () -> Unit
+  ) {
+      val colorScheme = when {
+          dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+              if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+          }
+          darkTheme -> DarkColorScheme
+          else -> LightColorScheme
+      }
+
+      MaterialTheme(colorScheme = colorScheme, typography = Typography, shapes = Shapes, content = content)
+  ```
+
+### 2. Mandatory Scaffold Files
+When a user asks to "create a new project" or "set up a screen", ALWAYS ensure these three files are explicitly created in the `ui/theme` package to prevent `Theme not found` errors:
+1. `Theme.kt` (containing the main Theme composable)
+2. `Color.kt` (containing hex colors and M3 ColorSchemes)
+3. `Type.kt` (containing Compose Typography)
+- Provide these files outright if they are missing.
 
 ### 2. Custom Color Extensions
 Use `CompositionLocal` or `colorScheme` extensions to add extra colors not in M3 (e.g., "SuccessGreen").
+
+### 3. XML Theme Interoperability (Mandatory Bridge)
+
+- **Role**: If using XML themes or resources alongside Compose, you MUST use the **Material Components for Android** XML bridge.
+- **Dependency**: Add `com.google.android.material:material` to the project.
+- **Standard Parent**: Use `Theme.Material3.DayNight.NoActionBar` (or variations) as the base parent for your XML themes.
+- **Attribute Matching**: Ensure your XML `colorPrimary` matches your Compose `theme.colorScheme.primary`.
 
 ## 🚀 Premium Implementation Best Practices
 

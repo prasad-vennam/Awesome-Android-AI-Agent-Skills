@@ -4,6 +4,28 @@ Thumbs.db
 
 # JetBrains
 .idea/
+*.iml
+*.iws
+*.ipr
+out/
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+
+# Android common builds
+/example-todo-app/.gradle
+/example-todo-app/app/build
+/example-todo-app/local.properties
+/example-todo-app/build_log.txt
 
 # VS Code
 .vscode/

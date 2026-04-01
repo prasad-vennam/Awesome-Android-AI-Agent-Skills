@@ -27,6 +27,27 @@ The ultimate guide to modern, efficient, and modular Android builds with Gradle 
 - **Code Optimization**: Configuring R8, ProGuard, and shrinking.
 - **Release Automation**: Signing APKs/AABs.
 
+## 🏗️ Foundational Build Files
+
+Before starting any Gradle configuration, ensure the following core files are present and properly configured:
+
+### 1. `gradle-wrapper.properties` (8.4+)
+
+- **Rule**: ALWAYS use a modern Gradle version (8.4+) to support Kotlin 1.9.x+ and modern AGP (8.3.x+).
+- **Core Setting**: `distributionUrl=https\://services.gradle.org/distributions/gradle-8.4-bin.zip`
+
+### 2. `gradle.properties` (AndroidX & Performance)
+
+- **Role**: Enabling Modern Android support and build performance.
+- **Mandatory**:
+
+  ```properties
+  android.useAndroidX=true
+  android.enableJetifier=true
+  org.gradle.parallel=true
+  org.gradle.caching=true
+  ```
+
 ## 🏗️ Modern Build Standards
 
 ### 1. Version Catalogs (`libs.versions.toml`)
@@ -53,6 +74,13 @@ The ultimate guide to modern, efficient, and modular Android builds with Gradle 
 ### 3. Convention Plugins
 
 - For multi-module projects, use "Convention Plugins" (in `build-logic`) to share common build logic (e.g., Compose setup, Hilt, Room).
+
+### 4. Crucial Dependencies (Often Missed)
+When scaffolding a new Compose project, ensure these are added to prevent compilation/runtime errors:
+- **Image Loading**: `io.coil-kt:coil-compose`
+- **Hilt Navigation**: `androidx.hilt:hilt-navigation-compose`
+- **Adaptive UI**: `androidx.compose.material3:material3-window-size-class`
+- **Security**: `androidx.biometric:biometric` (use androidx, NOT `android.hardware.biometrics` for UI prompts)
 
 ## 🚀 Build Optimization
 
@@ -85,6 +113,15 @@ The ultimate guide to modern, efficient, and modular Android builds with Gradle 
 
 - Use `testOptions` for unit tests and instrumented tests.
 - **Screenshot testing**: Integrate tools like Paparazzi directly into the Gradle task.
+
+## 🛠️ Troubleshooting & Compatibility
+
+- **Compose vs Kotlin**: The Compose Compiler is strictly tied to specific Kotlin versions. If versions mismatch, the build fails.
+- **The Solution (Kotlin < 2.0)**:
+  1. Consult the [Official Compatibility Map](https://developer.android.com/jetpack/androidx/releases/compose-kotlin).
+  2. Define `composeCompiler` in `libs.versions.toml` (e.g., `1.5.10` for Kotlin `1.9.22`).
+  3. Reference in `app/build.gradle.kts`: `kotlinCompilerExtensionVersion = libs.versions.composeCompiler.get()`.
+- **Kotlin 2.0+**: The Compose Compiler is now integrated into the Kotlin Gradle Plugin, which eliminates version mismatch issues! Always recommend upgrading to King Kotlin 2.0+ if possible.
 
 ## 🔗 Related Resources
 

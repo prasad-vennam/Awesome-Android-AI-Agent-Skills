@@ -43,6 +43,7 @@ Standard patterns for architecting professional-grade Android applications that 
       }
   }
   ```
+- **Advanced (Paging 3)**: For large lists, you MUST use `RemoteMediator`. The RemoteMediator intercepts the pagination request, fetches the remote page, dumps it into Room, and signals the `PagingSource` to re-read from the DB.
 
 ## 🛠️ Essential Tools
 
