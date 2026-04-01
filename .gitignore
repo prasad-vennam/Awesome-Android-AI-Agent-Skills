@@ -22,10 +22,10 @@ out/
 .cxx
 
 # Android common builds
-/example-todo-app/.gradle
-/example-todo-app/app/build
-/example-todo-app/local.properties
-/example-todo-app/build_log.txt
+**/build/
+**/.gradle/
+**/local.properties
+**/build_log.txt
 
 # VS Code
 .vscode/
