@@ -26,6 +26,7 @@ out/
 **/.gradle/
 **/local.properties
 **/build_log.txt
+**/google-services.json
 
 # VS Code
 .vscode/
