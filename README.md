@@ -1,6 +1,16 @@
 # Awesome Android AI Agent Skills 🤖📱
 
+<div align="center">
+  <img src="./assets/banner.png" alt="Awesome Android AI Agent Skills Banner" width="100%" />
+</div>
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Skills Count](https://img.shields.io/badge/Skills-27-brightgreen.svg)]()
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+
 A curated collection of industrial-grade **AI Agent Skills** designed for modern Android development. These skills empower AI agents (like Antigravity, Claude Code, or custom subagents) to build, test, and maintain Android applications from scratch using Google's latest recommended practices.
+
+📚 **[Browse the Full Skill Catalog](./SKILLS.md)** | 🗺️ **[View the Roadmap](./ROADMAP.md)** | 🤝 **[Contribute a Skill](./CONTRIBUTING.md)**
 
 ## 🚀 What are AI Agent Skills?
 
@@ -92,6 +102,16 @@ We have **27 specialized skills** categorized by their role in the development l
 | [android-code-review-expert](skills/android-code-review-expert/SKILL.md) | 🧐 Stable | Expert PR review framework for Android. |
 | [android-accessibility](skills/android-accessibility/SKILL.md) | ♿ Stable | WCAG compliance and TalkBack support. |
 | [android-adb-terminal](skills/android-adb-terminal/SKILL.md) | ⌨️ Stable | ADB automation and device management. |
+
+---
+
+## 🏅 Case Study: Building the Example App with AI
+
+We used these exact AI Agent Skills to build the included `example-todo-app`. By enforcing these strict guidelines, the AI autonomously delivered a production-grade Android application without hallucinating legacy APIs.
+
+* **Architecture:** Guided by `android-clean-architecture` and `android-offline-first`, the AI built a robust Room Database, mapping strictly to domain models.
+* **UI & Aesthetics:** Through `android-design-system-m3` and `android-motion-animations`, the app features Dynamic Material You coloring and smooth FAB transformations, ensuring visual excellence.
+* **Concurrency:** Using `android-coroutines-expert`, the AI correctly handled Dispatchers and avoided memory leaks.
 
 ---
 
