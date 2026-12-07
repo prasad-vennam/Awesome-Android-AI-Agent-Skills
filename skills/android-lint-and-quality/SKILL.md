@@ -25,7 +25,7 @@ Professional strategies for enforcing team standards and preventing technical de
 - **CI/CD Automation**: Failing builds on logic or style violations.
 - **Gradual Refactoring**: Deprecating legacy methods and encouraging migration.
 
-## 🏗️ The 3 Layers of Analysis
+## 🏗️ Core Rules / Pillars
 
 ### 1. Android Lint (Built-in)
 - **Rules**: Catch memory leaks, missing accessibility labels, and incorrect resource usages.
@@ -42,7 +42,7 @@ Professional strategies for enforcing team standards and preventing technical de
 
 ## 🚀 Quality Enforcement Checklist
 
-- [ ] **Fail Fast**: Set `abortOnError = true` in Gradle to ensure bad code never stays in the repo.
+- [ ] **Fail Fast**: Set `warningsAsErrors = true` and `abortOnError = true` in the Gradle `lint { }` block so warnings and errors fail the build and bad code never stays in the repo.
 - [ ] **Custom Rules**: For example: "No `Log.d` allowed in production" or "All ViewModels must inherit from `BaseViewModel`".
 - [ ] **Baseline Files**: Use `baseline.xml` to ignore existing issues in older code and only enforce rules on new changes.
 
@@ -51,8 +51,8 @@ Professional strategies for enforcing team standards and preventing technical de
 ```kotlin
 // build.gradle.kts
 lint {
-    isWarningsAsErrors = true
-    isAbortOnError = true
+    warningsAsErrors = true
+    abortOnError = true
     xmlReport = true
     htmlReport = true
 }
@@ -70,10 +70,17 @@ detekt {
 - **CI Report Annotation**: Configure CI (e.g., GitHub Actions) to comment directly on PR lines with Lint/Detekt findings.
 - **Quality Gates**: Maintain a score using tools like **SonarQube** or **Codecov**.
 
-## 🧪 Testing Your Quality Setup
+## 🚧 Critical Anti-Hallucination Guards
+
+- **Trap**: KtLint is style-only. Code smells such as long methods and high complexity belong to Detekt, not KtLint.
+- **Trap**: Android Lint covers Android-specific issues (memory leaks, missing accessibility labels, resource misuse). Do not expect it to catch formatting or general code smells.
+- **Trap**: Baselines (`baseline.xml`) hide existing issues. Do not treat them as permanent; review and clean them up over time.
+
+## 🧪 Verification
 
 - **Lint Tests**: Use `LintDetectorTest` to verify that your custom rules actually catch what they should.
 - **Baseline Evolution**: Regularly review and clean up baseline files to pay down technical debt.
+- **Static analysis runs**: `./gradlew lint`, `./gradlew detekt`, and `./gradlew ktlintCheck` complete without violations.
 
 ## 🔗 Related Resources
 - [Android Lint Official Guide](https://developer.android.com/studio/write/lint)

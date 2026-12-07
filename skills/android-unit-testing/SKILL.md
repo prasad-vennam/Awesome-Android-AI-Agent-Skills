@@ -26,7 +26,7 @@ The ultimate guide to writing robust, reliable, and maintainable unit tests for 
 - **Logic Refactoring**: Ensuring no regressions during code changes.
 - **TDD (Test-Driven Development)**: Writing tests before implementation.
 
-## 🏗️ Core Tools
+## 🏗️ Core Rules / Pillars
 
 ### 1. JUnit 5 (Modern Standard)
 
@@ -86,8 +86,16 @@ The ultimate guide to writing robust, reliable, and maintainable unit tests for 
 - **AssertJ**: Extremely powerful and comprehensive.
 - **Kotest Assertions**: Native Kotlin syntax (e.g., `user.name shouldBe "John"`).
 
-## 🚀 Testing Checklist
+## 🚧 Critical Anti-Hallucination Guards
 
+- **Trap**: Do NOT `collect` or call `first()` on a flow manually in tests. Use Turbine (`flow.test { awaitItem() }`).
+- **Trap**: NEVER hardcode `Dispatchers.IO` or `Main`. Inject dispatchers, and use `StandardTestDispatcher` or `UnconfinedTestDispatcher` in tests.
+- **Trap**: Call `Dispatchers.setMain(testDispatcher)` before and `Dispatchers.resetMain()` after ViewModel tests.
+- **Trap**: Stub suspend functions with `coEvery { ... } returns ...`, not `every { ... }`.
+
+## 🧪 Verification
+
+- [ ] **Run the suite**: `./gradlew testDebugUnitTest`.
 - [ ] **Method Names**: Use descriptive names like `test_whenQueryChanged_updatesState`.
 - [ ] **One Assertion per Test**: (Ideally) One logical assertion per test for better failure isolation.
 - [ ] **Arrange-Act-Assert (AAA)**: Follow this structure for readability.
@@ -98,3 +106,5 @@ The ultimate guide to writing robust, reliable, and maintainable unit tests for 
 - [Testing Best Practices (Google)](https://developer.android.com/training/testing)
 - [MockK Reference](https://mockk.io)
 - [Turbine Documentation](https://github.com/cashapp/turbine)
+- [Coroutines Expert Skill](../android-coroutines-expert/SKILL.md)
+- [Clean Architecture Skill](../android-clean-architecture/SKILL.md)

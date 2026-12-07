@@ -31,3 +31,20 @@ Testing that extends beyond a single application boundary into the OS itself.
 
 ## 🚧 Critical Anti-Hallucination Guards
 - **Trap**: Never use `Thread.sleep()` to wait for a system animation. Always use `UiDevice.wait(Until.hasObject(By.text("Welcome")), 5000)` to ensure tests don't flake on slow emulators.
+- **Trap**: Do NOT rely on Espresso or Compose Rule finders to tap system dialogs or notification shade items. Use UIAutomator's `UiDevice` instead.
+- **Trap**: Do NOT simulate BLE, GPS, or NFC hardware over ADB in CI. Swap in the Fake/Mock implementation behind the interface.
+
+## 🧪 Verification
+
+- Run the instrumented UIAutomator tests on an emulator or device: `./gradlew connectedDebugAndroidTest`, or the connected task for the test variant that uses fakes.
+- Search the androidTest sources for sleeps and confirm none are used to wait on system UI: `grep -rn "Thread.sleep" app/src/androidTest`.
+- Confirm the test variant binds the fake `LocationProvider` (or equivalent interface) instead of the real hardware implementation.
+- Run the flow once with the Android Studio Device Manager emulator and confirm the system dialog or notification step is handled by UIAutomator.
+
+## 🔗 Related Resources
+
+- [Compose UI testing](../android-compose-ui-testing/SKILL.md)
+- [Unit testing](../android-unit-testing/SKILL.md)
+- [Maestro end-to-end testing](../android-maestro-e2e/SKILL.md)
+- [Bluetooth and BLE](../android-bluetooth-ble/SKILL.md)
+- [Location and maps](../android-location-maps/SKILL.md)

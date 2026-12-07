@@ -1,6 +1,6 @@
 ---
 name: android-enterprise-security
-description: "Deep-dive skills for banking and healthcare apps."
+description: "Hardening Android release builds against reverse engineering and tampering, covering R8 and ProGuard keep rules, root and tamper detection with the Play Integrity API, and removal of deprecated SafetyNet attestation calls."
 category: security
 risk: high
 source: community
@@ -17,7 +17,10 @@ metadata:
 Hardening Android apps against reverse engineering and runtime modifications.
 
 ## ⚡ When to Use
-- When requested to implement banking-grade security, obfuscation, or tamper-detection.
+- When hardening a release build with R8 or ProGuard, including keep rules for serialization models, JNI bridges, and annotation-based code.
+- When adding root or tamper detection, to choose the Play Integrity API over hand-written checks for `su` binaries.
+- When a codebase still references SafetyNet, or the user asks to migrate away from it.
+- Not for general Gradle build errors, network security or TLS configuration, or runtime permission flows.
 
 ## 🏗️ Core Rules / Pillars
 
@@ -29,3 +32,14 @@ Hardening Android apps against reverse engineering and runtime modifications.
 
 ## 🚧 Critical Anti-Hallucination Guards
 - **Trap**: Do NOT use outdated SafetyNet APIs. SafetyNet is deprecated. Use Play Integrity API.
+
+## 🧪 Verification
+
+- [ ] **Keep rules**: Confirm domain models, GSON/Moshi models, and JNI bridges are explicitly kept, and `-keepattributes *Annotation*` is present in the ProGuard/R8 rules.
+- [ ] **Release build**: Run `./gradlew assembleRelease` and confirm the app still runs and reflection-based serialization still works with R8 enabled.
+- [ ] **Integrity**: Run `grep -rn "SafetyNet" .` to find leftover SafetyNet references, and confirm root and tamper checks use the Play Integrity API.
+
+## 🔗 Related Resources
+
+- [Android Security Hardened Skill](../android-security-hardened/SKILL.md)
+- [Gradle Expert Skill](../android-gradle-expert/SKILL.md) (R8/ProGuard shrinking configuration)

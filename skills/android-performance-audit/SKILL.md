@@ -25,7 +25,9 @@ Expert strategies for profiling and optimizing Android applications to ensure sm
 - **Battery Drain**: Identifying excessive network calls or background work.
 - **Leak Detection**: Investigating persistent objects after activity destruction.
 
-## 🛠️ Main Tools
+## 🏗️ Core Rules / Pillars
+
+Profile first, change code second, and re-measure with the same tool.
 
 ### 1. Android Studio Profiler
 - **CPU Profiler**: Inspect call stacks and thread activity.
@@ -46,7 +48,7 @@ Expert strategies for profiling and optimizing Android applications to ensure sm
 
 ## 🏁 App Startup Optimization
 
-- **Baseline Profiles**: Use Baseline Profiles to pre-compile critical code paths (AOT) to improve startup by up to 30%.
+- **Baseline Profiles**: Use Baseline Profiles to pre-compile critical startup and interaction code paths (AOT). Measure before and after with Macrobenchmark to quantify the gain for your app.
 - **Lazy Initialization**: Use `Lazy` or `Hilt` entry points to avoid unnecessary object creation during `Application.onCreate`.
 - **App Startup Library**: Utilize `androidx.startup` for organized component initialization.
 
@@ -56,7 +58,21 @@ Expert strategies for profiling and optimizing Android applications to ensure sm
 - [ ] **Bitmap Scaling**: Never load full-resolution bitmaps into small `Image` views. Use **Coil** with `size()` transformations.
 - [ ] **Flow/Coroutine Cleanup**: Use `viewModelScope` to ensure background tasks are canceled with the UI.
 
-## 🧪 Benchmarking
+## 🚧 Critical Anti-Hallucination Guards
+
+- **Trap**: Do not state a fixed startup percentage for Baseline Profiles. Measure before and after with Macrobenchmark.
+- **Trap**: Do not load full-resolution bitmaps into small `Image` views. Use Coil with `size()` as described above.
+- **Trap**: Do not hold `Activity` context in long-lived objects. Use the application context where it works.
+- **Trap**: Do not add LeakCanary to release builds. The file requires it in debug builds only.
+- **Trap**: Do not create heavy objects eagerly in `Application.onCreate`. Use lazy initialization.
+- **Trap**: `@Stable` and `@Immutable` are promises to the Compose compiler. Apply them to domain models only when the type really meets the contract.
+
+## 🧪 Verification
+
+- [ ] **Profile before and after**: Record with the Android Studio Profiler (CPU, Memory) and compare the results.
+- [ ] **Leaks**: Run the debug build with LeakCanary and confirm no leaks are reported after the screen closes.
+- [ ] **Recomposition**: Count recompositions for the changed screen in the Layout Inspector.
+- [ ] **Benchmarks**: Compare Macrobenchmark results for startup and scrolling before and after the change.
 
 - **Macrobenchmark**: Measure high-level user interactions (Startup, Scrolling).
 - **Microbenchmark**: Measure isolated code loops or CPU-intensive algorithms.
@@ -64,3 +80,4 @@ Expert strategies for profiling and optimizing Android applications to ensure sm
 ## 🔗 Related Resources
 - [Android Performance Documentation](https://developer.android.com/topic/performance)
 - [Baseline Profiles Guide](https://developer.android.com/topic/performance/baselineprofiles/overview)
+- [Macrobenchmark Skill](../android-macrobenchmark/SKILL.md)

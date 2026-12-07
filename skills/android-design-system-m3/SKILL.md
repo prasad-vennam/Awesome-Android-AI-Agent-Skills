@@ -26,11 +26,19 @@ Advanced strategies for building scalable, cohesive, and professional design sys
 - **Component Libraries**: Building reusable Atom/Molecule components.
 - **Multi-Brand Support**: Creating one app code for multiple visual identities.
 
-## 🏗️ The 3 Pillars of M3 Design Systems
+## 🏗️ Core Rules / Pillars
 
-1. **Color Scheme**: Light/Dark palettes, surface variations, and semantic tokens (Primary, Error, OnPrimary).
-2. **Typography**: Defined scales (HeadlineLarge, BodyMedium, LabelSmall) based on modern fonts.
-3. **Shapes**: Corner radii for cards, buttons, and surfaces.
+### 1. Color Scheme
+
+- **Pattern**: Light/Dark palettes, surface variations, and semantic tokens (Primary, Error, OnPrimary).
+
+### 2. Typography
+
+- **Pattern**: Defined scales (HeadlineLarge, BodyMedium, LabelSmall) based on modern fonts.
+
+### 3. Shapes
+
+- **Pattern**: Corner radii for cards, buttons, and surfaces.
 
 ## 🧱 Creating Your Theme
 
@@ -47,6 +55,7 @@ Advanced strategies for building scalable, cohesive, and professional design sys
       dynamicColor: Boolean = true,
       content: @Composable () -> Unit
   ) {
+      val context = LocalContext.current
       val colorScheme = when {
           dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
               if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
@@ -56,6 +65,7 @@ Advanced strategies for building scalable, cohesive, and professional design sys
       }
 
       MaterialTheme(colorScheme = colorScheme, typography = Typography, shapes = Shapes, content = content)
+  }
   ```
 
 ### 2. Mandatory Scaffold Files
@@ -65,10 +75,10 @@ When a user asks to "create a new project" or "set up a screen", ALWAYS ensure t
 3. `Type.kt` (containing Compose Typography)
 - Provide these files outright if they are missing.
 
-### 2. Custom Color Extensions
+### 3. Custom Color Extensions
 Use `CompositionLocal` or `colorScheme` extensions to add extra colors not in M3 (e.g., "SuccessGreen").
 
-### 3. XML Theme Interoperability (Mandatory Bridge)
+### 4. XML Theme Interoperability (Mandatory Bridge)
 
 - **Role**: If using XML themes or resources alongside Compose, you MUST use the **Material Components for Android** XML bridge.
 - **Dependency**: Add `com.google.android.material:material` to the project.
@@ -78,7 +88,7 @@ Use `CompositionLocal` or `colorScheme` extensions to add extra colors not in M3
 ## 🚀 Premium Implementation Best Practices
 
 - [ ] **Design Tokens**: Match your variable names exactly with Figma tokens (e.g., `md_sys_color_primary`).
-- [ ] **Material 3 Shapes**: Use RoundedCornerShape(8dp) for cards but (32dp) for buttons for modern hierarchy.
+- [ ] **Material 3 Shapes**: Use `RoundedCornerShape(8.dp)` for cards but `RoundedCornerShape(32.dp)` for buttons for modern hierarchy.
 - [ ] **Elevation**: Use `Surface` or `MaterialTheme.colorScheme.surfaceColorAtElevation()` instead of shadow modifiers for modern translucent effects.
 - [ ] **Icons**: Use the Material Symbols official icons with uniform sizes (typically 24dp).
 
@@ -90,7 +100,16 @@ Use `CompositionLocal` or `colorScheme` extensions to add extra colors not in M3
 - **Body**: For main readable content.
 - **Label**: For metadata or button text.
 
-## 🧪 Testing Your Design System
+## 🚧 Critical Anti-Hallucination Guards
+
+- **Trap**: Hardcoding hex values such as `Color(0xFFAA44CC)` in UI code. Use a semantic token such as `MaterialTheme.colorScheme.primary`.
+- **Trap**: Using shadow modifiers for M3 elevation. Use `Surface` or `MaterialTheme.colorScheme.surfaceColorAtElevation()`.
+- **Trap**: Calling `dynamicLightColorScheme` or `dynamicDarkColorScheme` without the `Build.VERSION_CODES.S` check. The file gates dynamic color on Android 12 (API 31) and above; keep that check.
+- **Trap**: Creating a project or screen without the `ui/theme` files (`Theme.kt`, `Color.kt`, `Type.kt`). Missing files cause `Theme not found` errors. Provide them.
+- **Trap**: Hardcoding non-M3 colors (e.g., "SuccessGreen") in screens. Expose them through a `CompositionLocal` or a `colorScheme` extension.
+- **Trap**: Mixing XML themes and Compose without the Material Components bridge. Add `com.google.android.material:material` and use `Theme.Material3.DayNight.NoActionBar` (or a variant) as the parent, with XML `colorPrimary` matching `colorScheme.primary`.
+
+## 🧪 Verification
 
 - **`@PreviewLightDark`**: See both light and dark themes at a glance.
 - **Contrast Check**: Verify your color pairs using accessibility tools.

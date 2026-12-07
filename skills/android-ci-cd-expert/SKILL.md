@@ -26,34 +26,33 @@ A masterclass framework for configuring flawless Android CI/CD pipelines, automa
 - **Signing Keystores**: Safely extracting and using Base64 Keystore secrets in CI.
 - **Fastlane / Gradle Play Publisher**: Automating deployments to Google Play Console.
 
-## 🛡️ R8 Obfuscation & ProGuard Rules (Critical)
+## 🏗️ Core Rules / Pillars
 
-R8 is enabled by default in release builds (`isMinifyEnabled = true`). It strips unused code and renames classes to single letters, which **will crash your app** if you use Reflection or JSON serialization (like Gson/Moshi) without proper rules.
+### 1. R8 Obfuscation & ProGuard Rules (Critical)
 
-### The Architect's Checklist for R8:
-1. **Data Models**: If using a local DB (Room) or Network API (Retrofit), you MUST add `@Keep` annotations to your Domain Models / DTOs, or add `-keep class com.example.model.** { *; }` to `proguard-rules.pro`.
-2. **JNI / C++**: If using NDK, you must keep native methods using `-keepclasseswithmembernames class * { native <methods>; }`.
-3. **Empty Projects**: When scaffolding an empty project intended for production, you must NEVER leave `proguard-rules.pro` completely blank. At minimum, scaffold standard safeguards for Android endpoints.
-4. **Testing R8**: Advise the user to test the release build using `./gradlew installRelease` (rather than just debug) before shipping.
+- **Pattern**: R8 is enabled by default in release builds (`isMinifyEnabled = true`). It strips unused code and renames classes to single letters, which **will crash your app** if you use Reflection or JSON serialization (like Gson/Moshi) without proper rules.
+- **Implementation** (Architect's checklist for R8):
+  1. **Data Models**: If using a local DB (Room) or Network API (Retrofit), you MUST add `@Keep` annotations to your Domain Models / DTOs, or add `-keep class com.example.model.** { *; }` to `proguard-rules.pro`.
+  2. **JNI / C++**: If using NDK, you must keep native methods using `-keepclasseswithmembernames class * { native <methods>; }`.
+  3. **Empty Projects**: When scaffolding an empty project intended for production, you must NEVER leave `proguard-rules.pro` completely blank. At minimum, scaffold standard safeguards for Android endpoints.
+  4. **Testing R8**: Advise the user to test the release build using `./gradlew installRelease` (rather than just debug) before shipping.
 
-## 🤖 GitHub Actions Pipeline Excellence
+### 2. GitHub Actions Pipeline Excellence
 
-When generating `.github/workflows/android.yml`, adhere to the following Senior Architect standards:
+When generating `.github/workflows/android.yml`, adhere to the following Senior Architect standards.
 
-### 1. Build & Test (PRs)
-- **Base OS**: Use `ubuntu-latest`.
-- **Java Setup**: Use `actions/setup-java@v4` with `distribution: 'zulu'` and `java-version: '17'` (or 21 for latest AGP).
-- **Gradle Caching**: ALWAYS use `gradle/actions/setup-gradle@v3` to cache dependencies and speed up CI drastically.
-- **Verification**: Run `./gradlew lintDebug ktlintCheck testDebugUnitTest` sequentially.
+- **Pattern** (Build & Test on PRs):
+  - **Base OS**: Use `ubuntu-latest`.
+  - **Java Setup**: Use `actions/setup-java@v4` with `distribution: 'zulu'` and `java-version: '17'` (or 21 for latest AGP).
+  - **Gradle Caching**: ALWAYS use `gradle/actions/setup-gradle@v3` to cache dependencies and speed up CI drastically.
+  - **Verification**: Run `./gradlew lintDebug ktlintCheck testDebugUnitTest` sequentially.
+- **Guiderail** (Signing & Release): When generating a release workflow, never hardcode passwords. Ensure these environment variables are documented for the user to add to GitHub Secrets:
+  - `KEYSTORE_BASE64`
+  - `SIGNING_KEY_ALIAS`
+  - `SIGNING_KEY_PASSWORD`
+  - `SIGNING_STORE_PASSWORD`
+- **Implementation** (Example Release Snippet):
 
-### 2. Signing & Release 
-When generating a release workflow, never hardcode passwords. Ensure these environment variables are documented for the user to add to GitHub Secrets:
-- `KEYSTORE_BASE64`
-- `SIGNING_KEY_ALIAS`
-- `SIGNING_KEY_PASSWORD`
-- `SIGNING_STORE_PASSWORD`
-
-### 3. Example Release Snippet
 ```yaml
       - name: Decode Keystore
         run: |
@@ -67,16 +66,26 @@ When generating a release workflow, never hardcode passwords. Ensure these envir
           SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
 ```
 
-## 🏎️ Fastlane & Deployment
+### 3. Fastlane & Deployment
 
-- Prefer **Gradle Play Publisher (GPP)** if you only need Play Store automation without iOS overhead.
-- If using **Fastlane**, store the `play-store-credentials.json` via GitHub secrets and inject it securely.
-- Automate track progression (Internal -> Alpha -> Beta -> Production).
+- **Pattern**: Prefer **Gradle Play Publisher (GPP)** if you only need Play Store automation without iOS overhead.
+- **Guiderail**: If using **Fastlane**, store the `play-store-credentials.json` via GitHub secrets and inject it securely.
+- **Pattern**: Automate track progression (Internal -> Alpha -> Beta -> Production).
 
-## 🛑 CI/CD Anti-Patterns to Avoid
-- **Committing Keystores**: NEVER commit `.jks` files directly to Git.
-- **Downloading SDKs manually**: Never manually fetch `tools_r25...zip`. Use `setup-android` or standard standard runners which come pre-installed with the SDK.
-- **Matrix Builds Overkill**: Do not use matrix builds on every PR for multiple API levels unless explicitly maintaining a fundamental Library. App tests should just run standard local unit tests on PRs to save CI minutes.
+## 🚧 Critical Anti-Hallucination Guards
+
+- **Trap**: NEVER commit `.jks` keystore files directly to Git.
+- **Trap**: NEVER manually fetch Android SDK archives (e.g., `tools_r25...zip`). Use `setup-android` or standard runners, which come pre-installed with the SDK.
+- **Trap**: Do NOT use matrix builds on every PR for multiple API levels unless explicitly maintaining a fundamental Library. App tests should just run standard local unit tests on PRs to save CI minutes.
+- **Trap**: NEVER hardcode signing passwords in the workflow file. Read them from GitHub Secrets.
+- **Trap**: NEVER leave `proguard-rules.pro` blank for a production scaffold. Shipping without keep rules for reflection or serialization models crashes release builds.
+
+## 🧪 Verification
+
+- **PR checks**: `./gradlew lintDebug ktlintCheck testDebugUnitTest` must pass in CI.
+- **Release bundle**: `./gradlew bundleRelease` must produce a signed AAB when the secrets are present.
+- **R8 behavior**: Run `./gradlew installRelease` and smoke-test the release build, especially any reflection or JSON paths, before shipping.
+- **Secrets hygiene**: Confirm no `.jks` file or password is committed; signing values come only from GitHub Secrets.
 
 ## 🔗 Related Resources
 - [Build Verification Skill](../android-build-verification/SKILL.md)

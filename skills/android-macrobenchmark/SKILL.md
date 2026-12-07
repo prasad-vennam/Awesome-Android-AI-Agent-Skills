@@ -60,5 +60,13 @@ App Startup Time and UI performance are crucial. Macrobenchmark allows us to wri
 
 - **Trap**: Baseline Profiles generation requires a rooted device OR a device running **Android 13 (API 33)**+. 
 
+## 🧪 Verification
+
+- Run the benchmark module's instrumentation tests with `./gradlew :<benchmark-module>:connectedCheck`, replacing `<benchmark-module>` with your `com.android.test` module name.
+- Before generating Baseline Profiles, confirm the device runs Android 13 (API 33) or higher, or is rooted: `adb shell getprop ro.build.version.sdk` should print 33 or more.
+- Compare `FrameTimingMetric` results across runs (the example uses `iterations = 5`) before and after a change to confirm the improvement is real.
+
 ## 🔗 Related Resources
 - [Macrobenchmark Documentation](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview)
+- [Performance audit skill](../android-performance-audit/SKILL.md): profiling startup and frame timing.
+- [Gradle expert skill](../android-gradle-expert/SKILL.md): Gradle module setup.

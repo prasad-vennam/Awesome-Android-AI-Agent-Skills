@@ -25,7 +25,7 @@ Expert techniques for implementing visual regression testing to ensure UI consis
 - **Screenshot Automation**: Generating millions of UI variants (Dark mode, RTL, Font scales).
 - **Test-Driven Design**: Testing UI before deploying to devices.
 
-## 🏗️ Core Tools
+## 🏗️ Core Rules / Pillars
 
 ### 1. Paparazzi (Cash App)
 - **Benefit**: Runs entirely on the JVM (Host). NO DEVICE/EMULATOR REQUIRED.
@@ -74,7 +74,14 @@ paparazzi {
 }
 ```
 
-## 🧪 Testing Best Practices
+## 🚧 Critical Anti-Hallucination Guards
+
+- **Trap**: Do NOT record golden screenshots with dynamic dates, network data, or running animations. Use hardcoded, stable mocks, and disable animations or use `FixedTime` during capture.
+- **Trap**: `recordPaparazziDebug` writes the golden screenshots. CI must run `verifyPaparazziDebug`, which compares against them.
+- **Trap**: Paparazzi runs entirely on the JVM. Do NOT add a device or emulator requirement to Paparazzi tests.
+- **Trap**: Roborazzi works with Robolectric and standard unit tests. Do NOT assume it works as a drop-in replacement for Paparazzi without that setup.
+
+## 🧪 Verification
 
 - **Atomic Components**: Favor testing individual atoms (e.g., buttons, chips) over full screens.
 - **CI/CD Integration**: Automatically run `./gradlew verifyPaparazziDebug` on every Pull Request.
@@ -84,3 +91,4 @@ paparazzi {
 - [Paparazzi Documentation](https://github.com/cashapp/paparazzi)
 - [Roborazzi Documentation](https://github.com/takahirom/roborazzi)
 - [Unit Testing Skill](../android-unit-testing/SKILL.md)
+- [Compose UI Testing Skill](../android-compose-ui-testing/SKILL.md)

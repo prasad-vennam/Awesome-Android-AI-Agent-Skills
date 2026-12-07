@@ -25,11 +25,12 @@ Professional patterns for sharing code between Android and iOS using the next-ge
 - **Migration**: Moving from 100% native to shared logic.
 - **Validation**: Building one logic for both apps (e.g., Auth, Calculations).
 
-## 🏗️ The Multiplatform Architecture
+## 🏗️ Core Rules / Pillars
 
-- **`commonMain`**: The heart of the app. Pure Kotlin code shared by all platforms.
-- **`androidMain`**: Platform-specific implementation for Android.
-- **`iosMain`**: Platform-specific implementation for iOS (via Kotlin/Native).
+### 1. Source Set Layout
+- **Pattern**: `commonMain` is the heart of the app. Pure Kotlin code shared by all platforms.
+- **Pattern**: `androidMain` holds the platform-specific implementation for Android.
+- **Pattern**: `iosMain` holds the platform-specific implementation for iOS (via Kotlin/Native).
 
 ## 🛠️ Essential Shared Tools
 
@@ -71,19 +72,33 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation("io.ktor:ktor-client-core:2.3.0")
+            implementation("io.ktor:ktor-client-core:3.6.2")
+        }
+        androidMain.dependencies {
+            implementation("io.ktor:ktor-client-okhttp:3.6.2")
+        }
+        iosMain.dependencies {
+            implementation("io.ktor:ktor-client-darwin:3.6.2")
         }
     }
 }
 ```
 
-## 🧪 Testing with KMP
+## 🚧 Critical Anti-Hallucination Guards
 
-- Tests in `commonTest` run on both Android and iOS targets.
+- **Trap**: Reaching for `expect`/`actual` when a shared library already covers the need. Check for a library first. `expect fun getPlatformName(): String` is the anti-pattern; use interfaces and DI for platform-specific implementations.
+- **Trap**: Ignoring Swift/Kotlin memory management and iOS-facing naming. Use `@ObjCName` for clean iOS APIs.
+
+## 🧪 Verification
+
+- Tests in `commonTest` run on both Android and iOS targets. Run `./gradlew check` to execute them across all configured targets.
 - Use `kotlin.test` for standard assertions (`assertTrue`, `assertEquals`).
 - Mocking: Use libraries like **Mockative** or **KMock** for multiplatform mocking.
+- Grep `commonMain` for Android-only imports (see Guards) before merging shared-module changes.
 
 ## 🔗 Related Resources
 - [KMP Official Guide](https://kotlinlang.org/docs/multiplatform.html)
 - [KMP Samples (By JetBrains)](https://github.com/Kotlin/kmp-samples)
 - [Clean Architecture Skill](../android-clean-architecture/SKILL.md)
+- [KMP Compose UI edge cases](../android-kmp-compose-ui/SKILL.md)
+- [KMP native bridging (expect/actual, platform APIs)](../android-kmp-platform-channels/SKILL.md)

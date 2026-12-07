@@ -25,12 +25,24 @@ Professional strategies for translating high-fidelity design specifications into
 - **Component Building**: Creating atoms/molecules from design symbols.
 - **Pixel Perfection**: Verifying accuracy through developer tools.
 
-## 🏗️ The 4 Principles of High-Fidelity Translation
+## 🏗️ Core Rules / Pillars
 
-1.  **Semantic Match**: Use MaterialTheme tokens (Primary, BodyLarge) instead of raw hex/pixel values.
-2.  **Structural Accuracy**: Replicate Flexbox (Row, Column) and Constraint systems as intended.
-3.  **Interaction Fidelity**: Add the correct hover, press, and click ripple effects.
-4.  **Responsive Layouts**: Handle how the design should shrink or grow beyond the mock's dimensions.
+### 1. Semantic Match
+
+- **Pattern**: Use MaterialTheme tokens (Primary, BodyLarge).
+- **Anti-Pattern**: Raw hex/pixel values in place of MaterialTheme tokens.
+
+### 2. Structural Accuracy
+
+- **Pattern**: Replicate Flexbox (Row, Column) and Constraint systems as intended.
+
+### 3. Interaction Fidelity
+
+- **Pattern**: Add the correct hover, press, and click ripple effects.
+
+### 4. Responsive Layouts
+
+- **Pattern**: Handle how the design should shrink or grow beyond the mock's dimensions.
 
 ## 🛠️ Translation Workflow
 
@@ -59,7 +71,15 @@ Professional strategies for translating high-fidelity design specifications into
 - **States**: Implement all design states (Enabled, Disabled, Pressed, Hovered).
 - **Haptics**: Add `LocalHapticFeedback` for tactile confirmation on success/error.
 
-## 🧪 Verification & Checklist
+## 🚧 Critical Anti-Hallucination Guards
+
+- **Trap**: Copying raw values such as `0xFFAABBCC` from the design. Check whether the color already exists in `colorScheme.primary` or `surface` first.
+- **Trap**: Using `Modifier.shadow()` for M3 screens. The file reserves it for M2; use `MaterialTheme.colorScheme.surfaceColorAtElevation()` for M3 designs.
+- **Trap**: Using `sp` for non-text sizes. `sp` is for text only; use `dp` for everything else.
+- **Trap**: Adding `clickable` modifiers without the standard ripple or a custom `Indication`.
+- **Trap**: Implementing only the Enabled state. Also implement Disabled, Pressed, and Hovered states.
+
+## 🧪 Verification
 
 - [ ] **The "Overlay" Test**: Use a semi-transparent screen capture of the design overlaid on the running app.
 - [ ] **Layout Inspector**: Verify all margins, paddings, and alignment match the specs.

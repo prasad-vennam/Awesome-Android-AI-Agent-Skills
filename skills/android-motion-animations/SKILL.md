@@ -19,13 +19,15 @@ metadata:
 Expert strategies for building fluid, high-performance, and delightful user experiences using the Jetpack Compose animation system.
 
 ## ⚡ When to Use
-- **Screen Transitions**: Implementing Shared Element Transitions (Compose 1.7+).
+- **Screen Transitions**: Implementing Shared Element Transitions (Compose 1.7.0 stable or newer).
 - **Interactive UI**: Creating elastic or physics-based movements.
 - **Dynamic Layouts**: Animating content size changes or visibility.
 - **Micro-interactions**: Adding subtle "magic" to buttons, icons, or cards.
 - **Lottie/Rive**: Integrating complex vector-based animations.
 
-## 🏗️ The 4 Layers of Compose Animation
+## 🏗️ Core Rules / Pillars
+
+The four layers of Compose animation:
 
 ### 1. High-Level (Simple)
 - `AnimatedVisibility`: Slide/Fade in and out.
@@ -41,13 +43,16 @@ Expert strategies for building fluid, high-performance, and delightful user expe
 - `AnimationSpec`: Customizing `spring`, `tween`, or `keyframes`.
 
 ### 4. Layout-Level (Lookahead)
-- Use **LookaheadLayout** (now built into Compose) to calculate intermediate positions for complex reordering or morphing.
+- Use `LookaheadScope { ... }` (public, `androidx.compose.ui.layout`) with `Modifier.approachLayout { ... }` for custom layout morphs that need intermediate positions.
+- For shared-element motion, prefer the `SharedTransitionLayout` APIs below over hand-written lookahead logic.
 
 ## 🚀 Premium Motion Patterns
 
 ### 1. Shared Element Transitions (The Gold Standard)
 - Use `SharedTransitionLayout` to morph an image from a list into a detail view.
-- **Rule**: Give each shared element a unique `key`.
+- Use `Modifier.sharedElement(...)` for content that is the same on both sides, and `Modifier.sharedBounds(...)` for visually different content (container transforms).
+- Pass the `animatedVisibilityScope` from `AnimatedContent` or `AnimatedVisibility` into both modifiers.
+- **Rule**: Give each shared element a unique `key` (created with `rememberSharedContentState(key = ...)`).
 
 ### 2. Physics-Based Motion (Springs)
 - Avoid rigid `tween` (linear/ease). Use `spring` for a natural feel.
@@ -69,7 +74,16 @@ Expert strategies for building fluid, high-performance, and delightful user expe
 - **User Control**: Ensure animations can be skipped or disabled via system accessibility settings.
 - **Purpose**: Every animation should serve a purpose (e.g., providing feedback or guidance).
 
-## 🧪 Verification & Checklist
+## 🚧 Critical Anti-Hallucination Guards
+
+- **Trap**: `SharedTransitionLayout`, `Modifier.sharedElement`, `Modifier.sharedBounds`, and `rememberSharedContentState` first appear in stable `androidx.compose.animation` 1.7.0 (absent from 1.6.0, checked in the library binary). They are annotated `@ExperimentalSharedTransitionApi`, so opt in. `Modifier.approachLayout` first appears in stable `androidx.compose.ui` 1.7.0, and `LookaheadScope` in 1.5.0. Confirm the project's Compose version before generating them, and flag the upgrade if it is older.
+- **Trap**: Every shared element needs a unique `key`. Do not reuse keys across elements.
+- **Trap**: Do not use rigid `tween` (linear or ease) for interactive, physics-like motion. Use `spring`.
+- **Trap**: Do not read animated state directly in composition for high-frequency animations. Use lambda modifiers such as `Modifier.graphicsLayer { ... }`.
+- **Trap**: Do not make UI transitions longer than the 200–400 ms range from Design Best Practices.
+- **Trap**: Every animation must be skippable or disable-able through system accessibility settings.
+
+## 🧪 Verification
 
 - [ ] **No Jank**: Check for dropped frames using the "Profile GPU Rendering" tool.
 - [ ] **Accessibility**: Does the animation obey "Reduce Motion" settings?

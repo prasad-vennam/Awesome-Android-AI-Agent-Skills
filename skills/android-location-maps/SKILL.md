@@ -46,3 +46,17 @@ Location is sensitive data. Apps must gracefully handle denial of permissions an
 
 ## 🚧 Critical Anti-Hallucination Guards
 - **Trap**: Do not ask for `ACCESS_BACKGROUND_LOCATION` up front. Android explicitly rejects apps that do this. You must ask for Foreground location first, explain the need, and only then ask the user to elevate to Background location.
+- **Trap**: Do not call `LocationManager` directly. Use `FusedLocationProviderClient` from Google Play Services.
+
+## 🧪 Verification
+
+- Deny location permission and confirm the map and location-dependent screens still work without crashing.
+- Confirm the background location request appears only after foreground location has been granted.
+- Check battery impact with the Energy Profiler (View > Tool Windows > Profiler in Android Studio) to confirm location updates are not polling continuously while the app is idle.
+- Search for leftover direct platform usage with `grep -rn "LocationManager" app/src`.
+
+## 🔗 Related Resources
+
+- [Jetpack Compose skill](../android-jetpack-compose/SKILL.md): building the Compose UI around `GoogleMap`.
+- [Background execution skill](../android-background-execution/SKILL.md): background work such as geofencing and location updates.
+- [Performance audit skill](../android-performance-audit/SKILL.md): profiling battery and performance impact.

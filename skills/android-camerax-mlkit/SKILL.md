@@ -28,3 +28,17 @@ Efficient real-time image analysis.
 
 ## 🚧 Critical Anti-Hallucination Guards
 - **Trap**: NEVER hold references to `ImageProxy` outside the analyzer scope to avoid out-of-memory errors!
+
+## 🧪 Verification
+
+- **Lifecycle binding**: Confirm the `ImageAnalysis` use case is bound to the lifecycle, not created outside it.
+- **Frame release**: Confirm `imageProxy.close()` runs in the `.addOnCompleteListener` for every analyzed frame, including failures.
+- **No leaked frames**: Confirm no `ImageProxy` is stored in fields or captured by callbacks that outlive the analyzer.
+- **Compile**: Run `./gradlew assembleDebug`.
+- **Memory**: Run the app with a live camera preview and watch memory in the Android Studio Profiler (View > Tool Windows > Profiler). Memory should stay flat over time; steady growth points to unclosed frames.
+
+## 🔗 Related Resources
+
+- [Media & Image Expert](../android-media-and-image-expert/SKILL.md)
+- [Coroutines & Concurrency Expert](../android-coroutines-expert/SKILL.md)
+- [Performance Audit](../android-performance-audit/SKILL.md)

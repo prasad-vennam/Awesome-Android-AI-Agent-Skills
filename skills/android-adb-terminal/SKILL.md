@@ -27,7 +27,7 @@ Expert commands and scripts for seamless Android device interaction and debuggin
 - **Screen Captures**: Taking screenshots or recording videos.
 - **Port Forwarding**: Connecting local servers to the device.
 
-## 🛠️ Essential Commands
+## 🏗️ Core Rules / Pillars
 
 ### 1. Device Discovery
 
@@ -78,6 +78,21 @@ adb logcat -v time *:E # All errors with timestamps
 adb logcat MyTag:D *:S # Show 'MyTag' debug only, silent for everything else
 ```
 
+## 🚧 Critical Anti-Hallucination Guards
+
+- **Trap**: `adb shell input tap 500 500` is a hardcoded coordinate that is specific to one screen size. Read `adb shell wm size` first and compute positions for the target device.
+- **Trap**: `adb shell input text` does not accept literal spaces. Encode them as `%s`, for example `"Hello%sAgent"`. Non-ASCII text may not type correctly.
+- **Trap**: `adb shell input keyevent 82` is listed as "Unlock Device", but it is not a reliable unlock on a device protected by a PIN, pattern, or password.
+- **Trap**: `adb shell pm clear <package_name>` erases all app data, including any signed-in session. Use it only when a clean state is intended.
+
+## 🧪 Verification
+
+- **Device connected**: `adb devices` should list the target serial with state `device`.
+- **Package present**: After an install, confirm it with `adb shell pm list packages | grep <filter>`.
+- **Errors**: After launching or interacting with the app, check for errors with `adb logcat -v time *:E`.
+- **Screen state**: Capture the screen with `adb shell screencap -p /sdcard/screen.png`, then `adb pull` it to inspect the result.
+- **Coordinates**: Confirm the screen size with `adb shell wm size` before running any tap.
+
 ## 🧪 Scripting Patterns
 
 ### Wait for Device Online
@@ -101,5 +116,6 @@ adb pull /sdcard/screen.png ./screenshot.png
 
 ## 🔗 Related Resources
 
-- [Android UI Verification Skill](../android_ui_verification/SKILL.md)
+- [Maestro E2E Skill](../android-maestro-e2e/SKILL.md)
+- [Screenshot Testing Skill](../android-screenshot-testing/SKILL.md)
 - [Official ADB Guide](https://developer.android.com/tools/adb)

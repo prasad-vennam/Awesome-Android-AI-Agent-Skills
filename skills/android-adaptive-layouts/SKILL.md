@@ -25,34 +25,22 @@ Professional strategies for building flexible, responsive Android applications t
 - **ChromeOS Support**: Adapting for resizable desktop-style windows.
 - **Dynamic Orientation**: Handling rotations without losing state.
 
-## 🏗️ The 3 Window Size Classes
+## 🏗️ Core Rules / Pillars
 
-1.  **Compact (Phone)**: 0-599dp width. Single column.
-2.  **Medium (Small Tablet/Large Phone)**: 600-839dp width. Navigation rail or multi-pane.
-3.  **Expanded (Large Tablet/Desktop)**: 840dp+ width. Fixed navigation drawer or complex dashboards.
+### 1. Window Size Classes
+- **Compact (Phone)**: 0-599dp width. Single column.
+- **Medium (Small Tablet/Large Phone)**: 600-839dp width. Navigation rail or multi-pane.
+- **Expanded (Large Tablet/Desktop)**: 840dp+ width. Fixed navigation drawer or complex dashboards.
 
-## 🛠️ Canonical Layouts (Google Standard)
+### 2. Canonical Layouts (Google Standard)
+- **List-Detail**: Compact shows the list, then navigates to the detail screen. Expanded shows the list and detail side by side (always visible).
+- **Supporting Pane**: Expanded shows a central work area with a persistent tool or info pane beside it.
+- **Feed/Grid**: Compact uses 1-2 columns. Expanded uses 4-6 columns with responsive grid margins.
 
-### 1. List-Detail
-- **Compact**: Shows list, then navigate to detail screen.
-- **Expanded**: Side-by-side list and detail (always visible).
-
-### 2. Supporting Pane
-- **Expanded**: Central work area with a persistent tool or info pane beside it.
-
-### 3. Feed/Grid
-- **Compact**: 1-2 columns.
-- **Expanded**: 4-6 columns with responsive grid margins.
-
-## 🚀 Adaptive Layout Tools
-
-### 1. `WindowSizeClass` (Material 3)
-- **Benefit**: Automatically categorizes the current window size.
-- **Use Case**: Decide which UI to show based on `calculateWindowSizeClass()`.
-
-### 2. `TwoPaneLayout` (Foldable Support)
-- **Benefit**: Automatically handles display on single-screen vs dual-screen/foldable devices.
-- **Rule**: Give content weights (e.g., list = 1, detail = 2).
+### 3. Adaptive Layout Tools
+- **`WindowSizeClass` (Material 3)**: Automatically categorizes the current window size. Use it to decide which UI to show based on `calculateWindowSizeClass()`.
+- **`WindowAdaptiveInfo` + `calculatePaneScaffoldDirective()` (Foldable Support)**: `WindowAdaptiveInfo` combines the `WindowSizeClass` with the device posture (folding features and hinges). `calculatePaneScaffoldDirective(windowAdaptiveInfo, verticalHingePolicy)` returns the recommended pane layout for single-screen vs dual-screen/foldable devices. Both are `ExperimentalMaterial3AdaptiveApi`, so opt in explicitly.
+  - **Rule**: Drive the pane count from the directive result, not from device type checks.
 
 ## 📐 Layout Execution Best Practices
 
@@ -61,7 +49,15 @@ Professional strategies for building flexible, responsive Android applications t
 - [ ] **Modal Bottom Sheets**: Convert `ModalBottomSheet` (Phone) into `NavigationDrawer` or `ModalNavigationDrawer` (Tablet).
 - [ ] **Fixed Content Width**: For text content, avoid full-screen width on tablets (Keep it between 400dp and 600dp for readability).
 
-## 🧪 Testing and Previews
+## 🚧 Critical Anti-Hallucination Guards
+
+- **Trap**: Losing app state (navigation, scroll position, media playback) when the device is rotated, folded or unfolded, or resized. The file expects state to persist across these changes.
+- **Trap**: Stretching text content to full screen width on tablets. Keep it between 400dp and 600dp.
+- **Trap**: Keeping `ModalBottomSheet` as the navigation pattern on tablets. The file's guidance is `NavigationDrawer` or `ModalNavigationDrawer` there.
+- **Trap**: Assuming touch-only input. Check that the UI also works with a mouse, keyboard, or stylus.
+- **Trap**: Ignoring ultra-wide or ultra-narrow (split-screen) windows.
+
+## 🧪 Verification
 
 - **`@PreviewScreenSizes`**: Use this annotation to see your UI on every standard device.
 - **`@PreviewFontScales`**: Check how your responsive layout handles large accessibility fonts.
