@@ -62,6 +62,10 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **Scope**: Use when adding deep links, verified App Links, or custom URI schemes to an Android app, including intent filters, Navigation Compose deep links, assetlinks.json hosting, and link verification.
 - **File Path**: `skills/android-deep-links-app-links/SKILL.md`
 
+## android-dependency-injection-hilt
+- **Scope**: Use when setting up or changing dependency injection in an Android app with Hilt: Application and Activity setup, ViewModel injection, modules, bindings, scopes, and Hilt tests.
+- **File Path**: `skills/android-dependency-injection-hilt/SKILL.md`
+
 ## android-design-system-m3
 - **Scope**: Use when creating Material 3 design systems, custom themes, or dynamic color implementations in Android apps with Jetpack Compose.
 - **File Path**: `skills/android-design-system-m3/SKILL.md`
@@ -166,6 +170,10 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **Scope**: Use when creating advanced Compose animations, shared element transitions, or physics-based motions for Android.
 - **File Path**: `skills/android-motion-animations/SKILL.md`
 
+## android-navigation-3
+- **Scope**: Use when building Android navigation with Jetpack Navigation 3 (androidx.navigation3): NavKey routes, the back stack as state, entry providers, NavDisplay, and migrating from Navigation Compose. Pre-release library; check the version before you use it.
+- **File Path**: `skills/android-navigation-3/SKILL.md`
+
 ## android-navigation-expert
 - **Scope**: Use when scaffolding or debugging Jetpack Compose Navigation. Enforces Type-Safe navigation with Kotlin Serialization instead of legacy String routes.
 - **File Path**: `skills/android-navigation-expert/SKILL.md`
@@ -173,6 +181,10 @@ You are an expert Android developer. When the user asks you to implement a speci
 ## android-networking-retrofit
 - **Scope**: Use when building or fixing the HTTP/REST layer of an Android app with Retrofit, OkHttp, and kotlinx.serialization, including auth headers, token refresh, timeouts, error mapping, and logging.
 - **File Path**: `skills/android-networking-retrofit/SKILL.md`
+
+## android-notifications
+- **Scope**: Use when posting notifications in Android apps: notification channels, the POST_NOTIFICATIONS runtime permission on Android 13+, PendingIntent mutability, notification styles, and full-screen intent restrictions.
+- **File Path**: `skills/android-notifications/SKILL.md`
 
 ## android-offline-first
 - **Scope**: Use when implementing local data persistence, offline synchronization, or background data fetching for Android.
@@ -193,6 +205,10 @@ You are an expert Android developer. When the user asks you to implement a speci
 ## android-rag-local
 - **Scope**: Implement local Retrieval-Augmented Generation using Room and Vector embeddings.
 - **File Path**: `skills/android-rag-local/SKILL.md`
+
+## android-room-datastore
+- **Scope**: Use when implementing local persistence in Android with Room databases (entities, DAOs, migrations, Flow queries) or DataStore (Preferences and Proto) for settings and small structured data.
+- **File Path**: `skills/android-room-datastore/SKILL.md`
 
 ## android-screenshot-testing
 - **Scope**: Use when implementing visual regression tests, verifying UI layouts, or using Paparazzi/Roborazzi for Android.
@@ -221,6 +237,10 @@ You are an expert Android developer. When the user asks you to implement a speci
 ## android-wear-os-compose
 - **Scope**: Jetpack Compose for Wear OS, rotary input, and ambient modes.
 - **File Path**: `skills/android-wear-os-compose/SKILL.md`
+
+## android-webview
+- **Scope**: Use when embedding a WebView in an Android app, including Compose AndroidView wrappers, WebView security settings, Safe Browsing, URL allowlists, SSL error handling, serving local web content, and JavaScript bridges.
+- **File Path**: `skills/android-webview/SKILL.md`
 
 ## android-xr-jetpack-compose
 - **Scope**: Use when building Android XR headset apps with the Jetpack XR SDK and Jetpack Compose for XR, including spatial panels, subspace layouts, spatial input, and XR permissions. Display glasses are out of scope.

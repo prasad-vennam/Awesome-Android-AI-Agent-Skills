@@ -54,6 +54,7 @@ Standard patterns for architecting professional-grade Android applications that 
 - Use **Kotlin Flows** for observing database changes.
 - Use **Transactions** for atomic operations.
 - Always implement **Migrations** for schema changes.
+- See the [Room and DataStore skill](../android-room-datastore/SKILL.md) for entities, DAOs, and migration tests.
 
 ### 2. WorkManager (Guaranteed Execution)
 - Use for tasks that MUST complete even if the app closes (e.g., uploading a post).

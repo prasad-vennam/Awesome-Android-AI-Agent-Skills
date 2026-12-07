@@ -91,3 +91,4 @@ NavHost(navController = navController, startDestination = HomeRoute) {
 
 - [Jetpack Compose Skill](../android-jetpack-compose/SKILL.md)
 - [Deep Links and App Links Skill](../android-deep-links-app-links/SKILL.md)
+- [Navigation 3 Skill](../android-navigation-3/SKILL.md) (pre-release library, for new back-stack-as-state navigation)
