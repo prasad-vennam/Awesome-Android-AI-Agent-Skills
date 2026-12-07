@@ -24,7 +24,7 @@ Standardized formatting rules for Android developers based on the official Kotli
 - **CI/CD Configuration**: Setting up a gatekeeper for code style.
 - **New Project Setup**: Initializing a project with the correct `.editorconfig`.
 
-## 🏗️ Core Rules (Android Style)
+## 🏗️ Core Rules / Pillars
 
 ### 1. Indentation
 - Use **4 spaces** for indentation.
@@ -77,8 +77,16 @@ ij_kotlin_allow_trailing_comma=true
 - [ ] **Trailing Comma**: Use trailing commas for all multi-line collections and arguments for better diffs.
 - [ ] **Imports Cleanup**: Periodically run `Alt+Enter` → "Optimize Imports".
 
-## 🧪 Verification Checklist
+## 🚧 Critical Anti-Hallucination Guards
 
+- **Trap**: Wildcard imports (`import com.example.*`) are forbidden. Keep every import explicit.
+- **Trap**: TAB characters are not allowed. Indent with 4 spaces only.
+- **Trap**: Trailing whitespace and multiple consecutive blank lines are not allowed.
+- **Trap**: Redundant semicolons are not allowed.
+
+## 🧪 Verification
+
+- [ ] **Gradle check passes**: `./gradlew ktlintCheck` reports no violations.
 - [ ] **No Wildcards**: All imports are explicit.
 - [ ] **No Tabs**: Only spaces.
 - [ ] **EndOfLine**: File ends with exactly one newline.

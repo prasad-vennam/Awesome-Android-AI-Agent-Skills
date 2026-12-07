@@ -26,43 +26,72 @@ A rigorous framework for AI agents and developers to perform high-quality, profe
 - **Security Audit**: Spotting sensitive data exposure or insecure networking.
 - **Performance Audit**: Detecting potential memory leaks or UI jank.
 
-## 🏗️ Review Checklist
+## 🏗️ Core Rules / Pillars
 
-### 1. Architecture & Design
+### 1. Clean Architecture
+- **Guiderail**: Is logic properly separated into Domain/Data/Presentation?
 
-- [ ] **Clean Architecture**: Is logic properly separated into Domain/Data/Presentation?
-- [ ] **State Flow**: Does the ViewModel expose `StateFlow`? Is state properly hoisted?
-- [ ] **Dependency Injection**: Are dependencies injected via Hilt/Koin? No manual `new Class()` for dependencies.
-- [ ] **Manifest Scaffolding**: Are required permissions (like `INTERNET` for Coil/Retrofit) actually defined? Is the `@HiltAndroidApp` class correctly designated in `AndroidManifest.xml` via `android:name`?
-- [ ] **Type-Safe Navigation**: Is the app using Compose `NavHost` with Kotlin Serialization (type-safe routes) instead of anti-pattern manual state swapping?
-- [ ] **Modularity**: Is the code placed in the correct module?
+### 2. State Flow
+- **Guiderail**: Does the ViewModel expose `StateFlow`? Is state properly hoisted?
 
-### 2. Jetpack Compose (UI)
+### 3. Dependency Injection
+- **Guiderail**: Are dependencies injected via Hilt/Koin?
+- **Anti-Pattern**: No manual `new Class()` for dependencies.
 
-- [ ] **Recomposition**: Are there expensive calculations inside `@Composable`? Use `remember`.
-- [ ] **Previews**: Does the new component have `@Preview` for light/dark mode and accessibility?
-- [ ] **Stability**: Are domain models marked `@Stable` or `@Immutable`?
-- [ ] **Material 3**: Is the code using the theme's `MaterialTheme.colorScheme` instead of hardcoded hex values?
-- [ ] **Theme Bridge**: If XML resources are used (e.g. `res/`), is the **Material Components XML Bridge** correctly set up in themes?
+### 4. Manifest Scaffolding
+- **Guiderail**: Are required permissions (like `INTERNET` for Coil/Retrofit) actually defined? Is the `@HiltAndroidApp` class correctly designated in `AndroidManifest.xml` via `android:name`?
 
-### 3. Stability & Networking
+### 5. Type-Safe Navigation
+- **Guiderail**: Is the app using Compose `NavHost` with Kotlin Serialization (type-safe routes) instead of anti-pattern manual state swapping?
 
-- [ ] **Error Handling**: Are network calls wrapped in `Result` or `try/catch` with proper UI feedback?
-- [ ] **Coroutine Scopes**: Use `viewModelScope` for ViewModels and `lifecycleScope` for Fragments/Activities.
-- [ ] **Flow Lifecycle**: Is `collectAsStateWithLifecycle()` used instead of base `collectAsState()`? (Critical for avoiding resource leaks when the app goes into the background).
-- [ ] **Room TypeConverters**: If caching domain models with complex definitions (e.g. `LocalDateTime`, `List<String>`), did you verify a `@TypeConverter` is written and registered on the Database? ROOM WILL CRASH without this.
+### 6. Modularity
+- **Guiderail**: Is the code placed in the correct module?
 
-### 4. Performance & Memory
+### 7. Recomposition
+- **Guiderail**: Are there expensive calculations inside `@Composable`? Use `remember`.
 
-- [ ] **Memory Leaks**: Are there references to `Context` held in long-lived objects?
-- [ ] **Lazy Lists**: Are `key` parameters provided for `items()` in `LazyColumn`/`LazyRow`?
-- [ ] **Heavy Work**: Is heavy computation moved to `Dispatchers.Default`?
+### 8. Previews
+- **Guiderail**: Does the new component have `@Preview` for light/dark mode and accessibility?
 
-### 5. Security & Privacy
+### 9. Stability
+- **Guiderail**: Are domain models marked `@Stable` or `@Immutable`?
 
-- [ ] **Sensitive Data**: Ensure NO passwords, keys, or PII are logged or stored in plain text.
-- [ ] **Networking**: Is all communication over HTTPS? No `cleartextTraffic` allowed.
-- [ ] **Permissions**: Is the app requesting minimum necessary permissions?
+### 10. Material 3
+- **Guiderail**: Is the code using the theme's `MaterialTheme.colorScheme` instead of hardcoded hex values?
+
+### 11. Theme Bridge
+- **Guiderail**: If XML resources are used (e.g. `res/`), is the **Material Components XML Bridge** correctly set up in themes?
+
+### 12. Error Handling
+- **Guiderail**: Are network calls wrapped in `Result` or `try/catch` with proper UI feedback?
+
+### 13. Coroutine Scopes
+- **Pattern**: Use `viewModelScope` for ViewModels and `lifecycleScope` for Fragments/Activities.
+
+### 14. Flow Lifecycle
+- **Guiderail**: Is `collectAsStateWithLifecycle()` used instead of base `collectAsState()`? (Critical for avoiding resource leaks when the app goes into the background).
+
+### 15. Room TypeConverters
+- **Guiderail**: If caching domain models with complex definitions (e.g. `LocalDateTime`, `List<String>`), did you verify a `@TypeConverter` is written and registered on the Database? ROOM WILL CRASH without this.
+
+### 16. Memory Leaks
+- **Guiderail**: Are there references to `Context` held in long-lived objects?
+
+### 17. Lazy Lists
+- **Guiderail**: Are `key` parameters provided for `items()` in `LazyColumn`/`LazyRow`?
+
+### 18. Heavy Work
+- **Guiderail**: Is heavy computation moved to `Dispatchers.Default`?
+
+### 19. Sensitive Data
+- **Anti-Pattern**: Ensure NO passwords, keys, or PII are logged or stored in plain text.
+
+### 20. Networking
+- **Guiderail**: Is all communication over HTTPS?
+- **Anti-Pattern**: No cleartextTraffic allowed.
+
+### 21. Permissions
+- **Guiderail**: Is the app requesting minimum necessary permissions?
 
 ## 📜 Reviewer Best Practices
 
@@ -70,7 +99,18 @@ A rigorous framework for AI agents and developers to perform high-quality, profe
 - **Prioritize**: Distinguish between "Critical" (security, crashes) and "Nitpick" (formatting, naming).
 - **Compliment**: Acknowledge good code, elegant solutions, and clear documentation.
 
-## 🧪 Verification Commands (For Agents)
+## 🚧 Critical Anti-Hallucination Guards
+
+- **Trap**: Base `collectAsState()` in Compose UI. Use `collectAsStateWithLifecycle()`; the base version keeps collecting in the background and wastes resources.
+- **Trap**: Manual `new Class()` construction of dependencies. Dependencies must come from Hilt/Koin.
+- **Trap**: Manual state swapping for navigation. Use Compose `NavHost` with Kotlin Serialization (type-safe routes).
+- **Trap**: Caching domain models with complex types (e.g., `LocalDateTime`, `List<String>`) without a `@TypeConverter` registered on the Database. Room will crash.
+- **Trap**: Hardcoded hex colors in Compose. Use the theme's `MaterialTheme.colorScheme`.
+- **Trap**: Holding `Context` references in long-lived objects (memory leak).
+- **Trap**: `items()` in `LazyColumn`/`LazyRow` without `key` parameters.
+- **Trap**: Logging or storing passwords, keys, or PII in plain text, or allowing `cleartextTraffic`.
+
+## 🧪 Verification
 
 ### Check Lint
 

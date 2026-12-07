@@ -25,7 +25,7 @@ Advanced strategies for high-performance, pixel-level custom UI components, data
 - **Dynamic Graphics**: Hand-drawn signatures or interactive shapes.
 - **Particle Systems**: Drawing lightweight, dynamic visual effects.
 
-## 🏗️ Drawing with `Canvas`
+## 🏗️ Core Rules / Pillars
 
 - **Rule**: Use `Modifier.drawBehind { ... }` or `Canvas(modifier = ...) { ... }`.
 - **Coordinate System**: (0,0) is TOP-LEFT.
@@ -70,7 +70,14 @@ Canvas(modifier = Modifier.size(100.dp)) {
 - **Interactivity**: Use `detectDragGestures` or `detectTapGestures` to make your custom drawings interactive.
 - **Smoothness**: Use `animateFloatAsState` to animate chart values during transitions.
 
-## 🧪 Testing and Verification
+## 🚧 Critical Anti-Hallucination Guards
+
+- **Trap**: Creating `Paint`, `Path`, or `Brush` objects inside `drawBehind { ... }` or `Canvas { ... }`. This allocates on every draw. Create them with `remember` outside the drawing block.
+- **Trap**: Assuming the origin is the center of the component. Coordinates start at (0,0) in the TOP-LEFT corner.
+- **Trap**: Using `RuntimeShader` (AGSL) on every Android version. The file scopes AGSL shaders to Android 13+.
+- **Trap**: Drawing complex labels with `drawText`. Use `Text` composables with `Layout` instead.
+
+## 🧪 Verification
 
 - **Screenshot Testing**: ALWAYS use screenshot tests for custom Canvas components to catch pixel-level regressions.
 - **Layout Inspector**: Verify that your Canvas component isn't causing excessive recompositions.

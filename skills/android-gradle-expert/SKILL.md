@@ -27,9 +27,9 @@ The ultimate guide to modern, efficient, and modular Android builds with Gradle 
 - **Code Optimization**: Configuring R8, ProGuard, and shrinking.
 - **Release Automation**: Signing APKs/AABs.
 
-## 🏗️ Foundational Build Files
+## 🏗️ Core Rules / Pillars
 
-Before starting any Gradle configuration, ensure the following core files are present and properly configured:
+Before starting any Gradle configuration, ensure the following core files are present and properly configured.
 
 ### 1. `gradle-wrapper.properties` (8.4+)
 
@@ -48,9 +48,7 @@ Before starting any Gradle configuration, ensure the following core files are pr
   org.gradle.caching=true
   ```
 
-## 🏗️ Modern Build Standards
-
-### 1. Version Catalogs (`libs.versions.toml`)
+### 3. Version Catalogs (`libs.versions.toml`)
 
 - **Rule**: Never hardcode versions in `build.gradle.kts`. Use the catalog.
 - **Structure**:
@@ -67,27 +65,28 @@ Before starting any Gradle configuration, ensure the following core files are pr
   android-app = { id = "com.android.application", version = "8.3.0" }
   ```
 
-### 2. Kotlin DSL (`.kts`)
+### 4. Kotlin DSL (`.kts`)
 
-- Consistently use Kotlin for build scripts for type-safety and IDE support.
+- **Rule**: Consistently use Kotlin for build scripts for type-safety and IDE support.
 
-### 3. Convention Plugins
+### 5. Convention Plugins
 
-- For multi-module projects, use "Convention Plugins" (in `build-logic`) to share common build logic (e.g., Compose setup, Hilt, Room).
+- **Pattern**: For multi-module projects, use "Convention Plugins" (in `build-logic`) to share common build logic (e.g., Compose setup, Hilt, Room).
 
-### 4. Crucial Dependencies (Often Missed)
-When scaffolding a new Compose project, ensure these are added to prevent compilation/runtime errors:
-- **Image Loading**: `io.coil-kt:coil-compose`
-- **Hilt Navigation**: `androidx.hilt:hilt-navigation-compose`
-- **Adaptive UI**: `androidx.compose.material3:material3-window-size-class`
-- **Security**: `androidx.biometric:biometric` (use androidx, NOT `android.hardware.biometrics` for UI prompts)
+### 6. Crucial Dependencies (Often Missed)
+
+- **Dependency**: When scaffolding a new Compose project, ensure these are added to prevent compilation/runtime errors:
+  - **Image Loading**: `io.coil-kt:coil-compose`
+  - **Hilt Navigation**: `androidx.hilt:hilt-navigation-compose`
+  - **Adaptive UI**: `androidx.compose.material3:material3-window-size-class`
+  - **Security**: `androidx.biometric:biometric` (use androidx, NOT `android.hardware.biometrics` for UI prompts)
 
 ## 🚀 Build Optimization
 
 - [ ] **Configuration Caching**: Enable `org.gradle.configuration-cache=true`.
 - [ ] **Parallel Execution**: Enable `org.gradle.parallel=true`.
 - [ ] **Daemon**: Ensure `org.gradle.daemon=true`.
-- [ ] **Build Build Cache**: Use local/remote build cache for faster CI.
+- [ ] **Build Cache**: Use local/remote build cache for faster CI.
 
 ## 🛡️ Code Shrinking (R8/ProGuard)
 
@@ -109,11 +108,6 @@ When scaffolding a new Compose project, ensure these are added to prevent compil
 - **core:[name]**: Shared libraries (Network, Database, UI Components).
 - **domain**: Shared models and use cases (if needed globally).
 
-## 🧪 Testing with Gradle
-
-- Use `testOptions` for unit tests and instrumented tests.
-- **Screenshot testing**: Integrate tools like Paparazzi directly into the Gradle task.
-
 ## 🛠️ Troubleshooting & Compatibility
 
 - **Compose vs Kotlin**: The Compose Compiler is strictly tied to specific Kotlin versions. If versions mismatch, the build fails.
@@ -121,9 +115,28 @@ When scaffolding a new Compose project, ensure these are added to prevent compil
   1. Consult the [Official Compatibility Map](https://developer.android.com/jetpack/androidx/releases/compose-kotlin).
   2. Define `composeCompiler` in `libs.versions.toml` (e.g., `1.5.10` for Kotlin `1.9.22`).
   3. Reference in `app/build.gradle.kts`: `kotlinCompilerExtensionVersion = libs.versions.composeCompiler.get()`.
-- **Kotlin 2.0+**: The Compose Compiler is now integrated into the Kotlin Gradle Plugin, which eliminates version mismatch issues! Always recommend upgrading to King Kotlin 2.0+ if possible.
+- **Kotlin 2.0+**: The Compose Compiler is now integrated into the Kotlin Gradle Plugin, which eliminates version mismatch issues! Always recommend upgrading to Kotlin 2.0+ if possible.
+
+## 🚧 Critical Anti-Hallucination Guards
+
+- **Trap**: Never hardcode dependency versions in `build.gradle.kts`. Put them in `libs.versions.toml`.
+- **Trap**: On Kotlin 2.0+, do not apply the `kotlinCompilerExtensionVersion` workaround. It is only for Kotlin < 2.0, where the Compose Compiler version must match the Kotlin version.
+- **Trap**: For UI biometric prompts, use `androidx.biometric:biometric`, NOT `android.hardware.biometrics`.
+- **Trap**: NEVER leave `isMinifyEnabled` off for release builds.
+
+## 🧪 Verification
+
+- Run `./gradlew test` for unit tests and `./gradlew connectedAndroidTest` for instrumented tests, as configured in `testOptions`.
+- Run the Paparazzi screenshot verification task configured in the build, if screenshot tests are used.
+- After changing `libs.versions.toml`, run `./gradlew :app:dependencies` to confirm the resolved versions.
+- Run `./gradlew assembleDebug --configuration-cache` twice. Confirm the second run reuses the configuration cache.
+- Run `./gradlew assembleRelease` and confirm the R8 minification task (`minifyReleaseWithR8`) runs.
 
 ## 🔗 Related Resources
 
 - [Official Gradle User Manual](https://docs.gradle.org/current/userguide/userguide.html)
 - [Android Build System Tips](https://developer.android.com/studio/build)
+- [Build verification](../android-build-verification/SKILL.md)
+- [CI/CD expert](../android-ci-cd-expert/SKILL.md)
+- [Clean architecture and module boundaries](../android-clean-architecture/SKILL.md)
+- [Lint and quality](../android-lint-and-quality/SKILL.md)

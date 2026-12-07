@@ -25,11 +25,12 @@ Standard patterns for architecting professional-grade Android applications that 
 - **Reliable Data Fetching**: Building "SSOT" (Single Source of Truth) repositories.
 - **Conflict Resolution**: Managing data versioning between local and remote.
 
-## 🏗️ The Single Source of Truth (SSOT)
+## 🏗️ Core Rules / Pillars
 
-- **Rule**: The UI ALWAYS reads from the Local Database (Room).
-- **Rule**: The Network Layer ALWAYS writes to the Local Database (Room).
-- **Architecture**:
+### 1. Single Source of Truth (SSOT)
+- **Pattern**: The UI ALWAYS reads from the Local Database (Room).
+- **Pattern**: The Network Layer ALWAYS writes to the Local Database (Room).
+- **Implementation**:
   ```kotlin
   class MyRepository(
       private val localSource: RoomDao,
@@ -43,7 +44,9 @@ Standard patterns for architecting professional-grade Android applications that 
       }
   }
   ```
-- **Advanced (Paging 3)**: For large lists, you MUST use `RemoteMediator`. The RemoteMediator intercepts the pagination request, fetches the remote page, dumps it into Room, and signals the `PagingSource` to re-read from the DB.
+
+### 2. Paging 3 with RemoteMediator
+- **Guiderail**: For large lists, you MUST use `RemoteMediator`. The RemoteMediator intercepts the pagination request, fetches the remote page, dumps it into Room, and signals the `PagingSource` to re-read from the DB.
 
 ## 🛠️ Essential Tools
 
@@ -73,7 +76,16 @@ Standard patterns for architecting professional-grade Android applications that 
 - [ ] **Data Expiration**: Add `timestamp` to local entries to decide when to refresh from the network.
 - [ ] **Conflict Resolution**: Use `onConflict = OnConflictStrategy.REPLACE` or custom logic based on "last modified" fields.
 
-## 🧪 Testing and Verification
+## 🚧 Critical Anti-Hallucination Guards
+
+- **Trap**: Do not let the UI or ViewModel read network responses directly. The UI reads only from Room, and the network layer only writes to Room.
+- **Trap**: Large paginated lists must go through `RemoteMediator`, not a hand-written fetch-and-append in the ViewModel.
+- **Trap**: Work that MUST complete even if the app closes belongs in WorkManager, not in a `viewModelScope` coroutine.
+- **Trap**: Every Room schema change needs a `Migration`. Do not bump the database version without one.
+- **Trap**: Do not default to `OnConflictStrategy.REPLACE` when local edits are unsynced. Compare the "last modified" fields first.
+- **Trap**: Do not treat every failure the same. Network errors should retry later, and server errors should alert the user.
+
+## 🧪 Verification
 
 - **Room Tests**: Test migrations and DAO queries in a separate `androidTest`.
 - **WorkManager Tests**: Use `WorkManagerTestInitHelper` for unit testing workers.

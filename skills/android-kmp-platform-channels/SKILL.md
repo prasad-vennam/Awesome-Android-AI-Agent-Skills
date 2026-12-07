@@ -31,3 +31,14 @@ When the common Kotlin standard library falls short, you must write native platf
 
 ## 🚧 Critical Anti-Hallucination Guards
 - **Trap**: Do not attempt to use `java.util.UUID` or `java.time` anywhere in `commonMain`! Native Java libraries simply DO NOT compile to iOS and will immediately break the KMP build. Instead use `kotlinx.datetime` and `uuid` libraries.
+
+## 🧪 Verification
+
+- **No JVM-only APIs in commonMain**: `grep -rn "java.util.UUID\|java.time" <shared-module>/src/commonMain` returns no matches.
+- **iOS targets still compile**: `./gradlew build` succeeds, since a `java.*` dependency in `commonMain` breaks the iOS build.
+- **Swift call sites**: If SKIE is applied, confirm iOS callers use the async/await style rather than completion-handler signatures.
+
+## 🔗 Related Resources
+
+- [KMP shared modules](../android-kmp-shared/SKILL.md)
+- [KMP Compose UI edge cases](../android-kmp-compose-ui/SKILL.md)

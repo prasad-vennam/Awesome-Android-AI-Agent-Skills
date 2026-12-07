@@ -28,3 +28,15 @@ Sharing Compose UI across Android, iOS, and Web.
 
 ## 🚧 Critical Anti-Hallucination Guards
 - **Trap**: Do NOT hallucinate Android-specific imports (like `androidx.compose.ui.platform.LocalContext`) in the completely `commonMain` UI layers.
+
+## 🧪 Verification
+
+- **No Android imports in shared UI**: Search the shared UI module, e.g. `grep -rn "androidx.compose.ui.platform" <shared-module>/src/commonMain`. Expect no matches.
+- **Expect/actual pairs are complete**: Every `expect` declaration for system UI (such as the WindowInsets bridge) has an `actual` in both `androidMain` and `iosMain`.
+- **Multiplatform build**: `./gradlew build` succeeds across the configured targets.
+
+## 🔗 Related Resources
+
+- [KMP shared modules](../android-kmp-shared/SKILL.md)
+- [KMP native bridging (expect/actual, platform APIs)](../android-kmp-platform-channels/SKILL.md)
+- [Jetpack Compose UI patterns](../android-jetpack-compose/SKILL.md)

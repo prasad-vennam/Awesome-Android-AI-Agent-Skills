@@ -27,7 +27,7 @@ Standardized architectural patterns for scalable, testable, and maintainable And
 - **UI Architecture**: Choosing between MVI, MVVM, or custom patterns.
 - **State Management**: Consuming data from Flow/StateFlow in ViewModels.
 
-## 🏗️ The Three Pillars
+## 🏗️ Core Rules / Pillars
 
 ### 1. Presentation Layer (UI & ViewModels)
 
@@ -35,7 +35,7 @@ Standardized architectural patterns for scalable, testable, and maintainable And
 - **State**: Use `MutableStateFlow` in ViewModel. In Compose UI, ALWAYS collect using `collectAsStateWithLifecycle()` (requires `androidx.lifecycle:lifecycle-runtime-compose`). NEVER use `collectAsState()` as it wastes resources in the background.
 - **MVI/MVVM**: Prefer **State + Events + Effects** for complex screens.
 - **Anti-Pattern (No Stubs)**: NEVER generate stubbed empty callbacks (e.g., `onClicked = { /* Future implementation */ }`) when scaffolding. If tasked to build a feature, ALWAYS implement the full event flow from UI to ViewModel to Repository.
-- **Navigation**: Use **Compose Navigation** with Safe Args (Type-safe routing via Kotlinx Serialization) instead of manual screen swapping.
+- **Navigation**: Use **Compose Navigation** (Navigation 2.8.0+) with type-safe routes defined as `@Serializable` objects or classes (Kotlin Serialization plugin) instead of manual screen swapping.
 
 ### 2. Domain Layer (The Core)
 
@@ -78,7 +78,17 @@ Hilt is the standard DI library. Ensure the following foundational setup is ALWA
 - Use `@Inject constructor` for Use Cases and Repositories.
 - Create `@Module` and `@InstallIn(SingletonComponent::class)` for platform dependencies.
 
-## 🧪 Testing Strategy
+## 🚧 Critical Anti-Hallucination Guards
+
+- **Trap**: NEVER guess the properties of a domain data class (e.g., assuming `TodoItem` has a `dueDate`). Read the classes in `domain/model/` before writing ViewModel or Repository mapping logic.
+- **Trap**: NEVER generate stubbed empty callbacks (e.g., `onClicked = { /* Future implementation */ }`). Implement the full event flow from UI to ViewModel to Repository.
+- **Trap**: NEVER use `collectAsState()` in Compose UI. Use `collectAsStateWithLifecycle()`.
+- **Trap**: Room cannot natively store `LocalDateTime`, Enums, or custom objects. Without a `@TypeConverter` class registered on the `@Database` class, the code will not work.
+- **Trap**: The Domain Layer must have NO Android dependencies (except maybe `@Inject`). Keep it pure Kotlin.
+- **Trap**: NEVER pass DTOs into the Domain Layer. Map them to Domain Models first.
+- **Trap**: Without `android:name=".BaseApplication"` in `AndroidManifest.xml`, the `@HiltAndroidApp` class is never used.
+
+## 🧪 Verification
 
 - **Unit Tests**: Place in `test/`. Use **MockK** for mocking interfaces.
 - **Test Coroutines**: Use `runTest` and `TestDispatcher`.
@@ -87,10 +97,12 @@ Hilt is the standard DI library. Ensure the following foundational setup is ALWA
 ## 🚀 Modern Reactive Flows
 
 - [ ] **StateFlow**: For state that needs initial value and persistence.
-- [ ] **SharedFlow**: For one-off events (e.g., Navigation, Snackbar).
+- [ ] **Channel + `receiveAsFlow()`**: For one-off events (e.g., Navigation, Snackbar). Do not use `SharedFlow` with `replay = 0` or `MutableStateFlow` for these. See the [Coroutines & Concurrency Expert](../android-coroutines-expert/SKILL.md) skill.
 - [ ] **Error Handling**: Use a `Result` wrapper or `Resource` object to encapsulate Success/Error states.
 
 ## 🔗 Related Resources
 
 - [Google Official Architecture Guide](https://developer.android.com/topic/architecture)
 - [Compose Skill](../android-jetpack-compose/SKILL.md)
+- [Coroutines & Concurrency Expert](../android-coroutines-expert/SKILL.md)
+- [Unit Testing Skill](../android-unit-testing/SKILL.md)

@@ -23,17 +23,20 @@ A strict guideline prohibiting legacy string-based navigation in Jetpack Compose
 - **Passing Arguments**: Sending IDs, details, or objects between screens.
 - **Refactoring Navigation**: Upgrading a codebase from string-based routes to Type-Safe routes.
 
-## 🚫 The Anti-Pattern (String Routes)
-**NEVER DO THIS.** AI Agents trained on older data routinely hallucinate this pattern. It is fragile, cannot pass complex objects easily, and crashes frequently if strings are mismatched:
+## 🏗️ Core Rules / Pillars
+
+**ALWAYS DO THIS.** Use Compose Navigation 2.8.0+ and `kotlinx.serialization`.
+
+### 1. No String Routes
+
+- **Anti-Pattern**: **NEVER DO THIS.** AI Agents trained on older data routinely hallucinate this pattern. It is fragile, cannot pass complex objects easily, and crashes frequently if strings are mismatched:
 ```kotlin
 // BAD - DO NOT USE
 navController.navigate("profile/${user.id}")
 ```
 
-## ✅ The Standard (Type-Safe Navigation)
-**ALWAYS DO THIS.** Use Compose Navigation 2.8.0+ and `kotlinx.serialization`.
-
-### 1. Define Routes as Data Objects/Classes
+### 2. Define Routes as Data Objects/Classes
+- **Pattern**: Define each route as a `@Serializable` object or data class.
 In your presentation layer, define the screens using `@Serializable`.
 ```kotlin
 import kotlinx.serialization.Serializable
@@ -45,7 +48,8 @@ object HomeRoute
 data class ProfileRoute(val userId: String, val isLoggedIn: Boolean)
 ```
 
-### 2. Scaffold the NavHost
+### 3. Scaffold the NavHost
+- **Pattern**: Pass the route objects or classes to `NavHost`, `composable<T>`, and `navigate()`. Read arguments with `toRoute()`.
 Use the objects/classes directly in the `NavHost` builder.
 ```kotlin
 NavHost(navController = navController, startDestination = HomeRoute) {
@@ -64,7 +68,26 @@ NavHost(navController = navController, startDestination = HomeRoute) {
 }
 ```
 
-### 3. Agent Guardrails for Navigation
+### 4. Agent Guardrails for Navigation
 1. **Dependencies**: Ensure `androidx.navigation:navigation-compose:2.8.+` and `org.jetbrains.kotlinx:kotlinx-serialization-json` are in the `build.gradle.kts`.
 2. **Plugins**: Ensure `alias(libs.plugins.kotlin.serialization)` is applied in the module-level `build.gradle.kts`.
 3. **No Strings Attached**: If you type `"/"` or `"?"` inside a `navigate()` call, you are breaking the rules of this workspace. Use `@Serializable` data classes.
+
+## 🚧 Critical Anti-Hallucination Guards
+
+- **Trap**: `navController.navigate("profile/${user.id}")` is a string route. Do not generate it. Use a `@Serializable` route type.
+- **Trap**: A `"/"` or `"?"` inside a `navigate()` call means a string route slipped in. Replace it with a route class.
+- **Trap**: Type-safe `composable<Route>` and `toRoute()` depend on Compose Navigation 2.8.0+. Do not use them with older navigation versions.
+- **Trap**: `@Serializable` routes do not work without the `kotlin.serialization` plugin and `kotlinx-serialization-json`. Check both before writing route code.
+
+## 🧪 Verification
+
+- [ ] **Dependencies**: `build.gradle.kts` includes `androidx.navigation:navigation-compose:2.8.+` and `org.jetbrains.kotlinx:kotlinx-serialization-json`, and `alias(libs.plugins.kotlin.serialization)` is applied in the module.
+- [ ] **No string routes**: `grep -rn 'navigate("' --include=*.kt .` returns no matches.
+- [ ] **Build**: `./gradlew assembleDebug` succeeds.
+- [ ] **Arguments**: Navigate to a screen with arguments and confirm `backStackEntry.toRoute()` yields the expected values in the Android Studio debugger or Logcat.
+
+## 🔗 Related Resources
+
+- [Jetpack Compose Skill](../android-jetpack-compose/SKILL.md)
+- [Deep Links and App Links Skill](../android-deep-links-app-links/SKILL.md)

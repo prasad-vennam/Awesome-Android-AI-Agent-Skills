@@ -26,12 +26,12 @@ Expert guidance for building modern, high-performance Android UI with Jetpack Co
 - **Performance Fixes**: Debugging recomposition issues or laggy lists.
 - **Animations**: Adding smooth transitions and micro-interactions.
 
-## 🏗️ Core Principles
+## 🏗️ Core Rules / Pillars
 
 ### 1. State Management (Hoisting)
 
-- **Rule**: Composables should be stateless where possible. Hoist state to the caller.
-- **Bad**:
+- **Pattern**: Composables should be stateless where possible. Hoist state to the caller.
+- **Anti-Pattern**: Local state in a reusable component, as below.
   ```kotlin
   @Composable
   fun SearchBar() {
@@ -39,7 +39,7 @@ Expert guidance for building modern, high-performance Android UI with Jetpack Co
       TextField(value = text.value, onValueChange = { text.value = it })
   }
   ```
-- **Good**:
+- **Implementation**:
   ```kotlin
   @Composable
   fun SearchBar(
@@ -52,7 +52,8 @@ Expert guidance for building modern, high-performance Android UI with Jetpack Co
 
 ### 2. Slot API Pattern
 
-- For complex components, use "Slots" (content parameters) to increase flexibility.
+- **Pattern**: For complex components, use "Slots" (content parameters) to increase flexibility.
+- **Implementation**:
   ```kotlin
   @Composable
   fun AppHeader(
@@ -63,8 +64,8 @@ Expert guidance for building modern, high-performance Android UI with Jetpack Co
 
 ### 3. Material 3 (M3)
 
-- Always prefer `androidx.compose.material3` components.
-- Use `ColorScheme`, `Typography`, and `Shapes` from the theme.
+- **Pattern**: Always prefer `androidx.compose.material3` components.
+- **Guiderail**: Use `ColorScheme`, `Typography`, and `Shapes` from the theme.
 
 ## 🚀 Performance Checklist
 
@@ -80,13 +81,28 @@ Expert guidance for building modern, high-performance Android UI with Jetpack Co
 - `Transition`: For complex, multi-state animations.
 - `Lottie`: Use `lottie-compose` for complex vector animations.
 
-## 🧪 Testing and Previews
+## 🚧 Critical Anti-Hallucination Guards
 
-- **Previews**: Use `@Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)` for dark mode testing.
-- **Multi-device Previews**: Use `@PreviewScreenSizes` and `@PreviewFontScales`.
-- **UI Testing**: Use `createComposeRule()` and `onNodeWithTag()`.
+- **Trap**: Do NOT keep state local in a reusable component. Hoist it to the caller with a value and an `onValueChange`-style callback.
+- **Trap**: Do NOT capture unstable variables in lambdas. Use method references (`::onAction`) or bound lambdas instead.
+- **Trap**: Do NOT use `remember` without the correct keys. It can return stale data.
+- **Trap**: Do NOT omit `key` in `items` for `LazyColumn` / `LazyRow`.
+- **Trap**: Do NOT hardcode colors, typography, or shapes. Use `ColorScheme`, `Typography`, and `Shapes` from the theme.
+
+## 🧪 Verification
+
+- **Previews**: Use `@Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)` to check dark mode in the Android Studio preview pane.
+- **Multi-device Previews**: Use `@PreviewScreenSizes` and `@PreviewFontScales` to check layouts across screen sizes and font scales.
+- **UI Testing**: Use `createComposeRule()` and `onNodeWithTag()` in instrumented tests, run with `./gradlew connectedAndroidTest`.
+- **Recomposition**: Use the Layout Inspector in Android Studio to check recomposition counts when debugging laggy UI.
+- **Lists**: Review each `items(...)` call in `LazyColumn` / `LazyRow` to confirm a `key` is provided.
 
 ## 🔗 Related Resources
 
 - [Google Official Compose Samples](https://github.com/android/nowinandroid)
 - [Clean Architecture Skill](../android-clean-architecture/SKILL.md)
+- [Motion and animations](../android-motion-animations/SKILL.md)
+- [Design system with Material 3](../android-design-system-m3/SKILL.md)
+- [Compose UI testing](../android-compose-ui-testing/SKILL.md)
+- [Screenshot testing](../android-screenshot-testing/SKILL.md)
+- [Performance audit](../android-performance-audit/SKILL.md)

@@ -26,10 +26,30 @@ Professional strategies for high-performance image loading, video streaming, and
 - **Image Optimization**: Sizing, Caching, and format support (WebP, AVIF).
 - **Audio Playback**: Playing background music or voice notes.
 
+## 🏗️ Core Rules / Pillars
+
+### 1. Image Loading with Coil
+- **Pattern**: ALWAYS use **Coil** for Compose. It's lightweight, efficient, and uses Coroutines.
+- **Anti-Pattern**: NEVER load the full image if displayed in a small box.
+- **Implementation**: See "Image Loading with Coil" below for the `AsyncImage` composable, size limits, and caching best practices.
+
+### 2. Video Playback with Media3
+- **Pattern**: Use the **Media3** library as the modern wrapper for ExoPlayer.
+- **Guiderail**: Ensure the player is released in `onDispose` to avoid memory leaks and battery drain.
+- **Implementation**: See "Video Playback" below for the basic player setup.
+
+### 3. Media Optimization
+- **Pattern**: Prefer WebP or AVIF over JPEG for small payloads, downsample bitmaps to the resolution actually needed, and enable hardware decoding for 4K/HDR video.
+- **Implementation**: See "Media Optimization Checklist" below.
+
+### 4. UI Performance & UX
+- **Pattern**: Show a themed shimmer while media loads, provide a Retry button or clear error icon on failure, and respect audio focus.
+- **Implementation**: See "UI Performance & UX" below.
+
 ## 🖼️ Image Loading with Coil (The Android Standard)
 
 - **Rule**: ALWAYS use **Coil** for Compose. It's lightweight, efficient, and uses Coroutines.
-- **Rule**: NEVER load the full image if displayed in a small box. Use `size(Size.ORIGINAL)` or explicit `size()`.
+- **Rule**: NEVER load the full image if displayed in a small box. Use an explicit `size()`. `Size.ORIGINAL` disables downsampling, so it loads the image at full resolution.
 
 ### 1. The `AsyncImage` Composable
 ```kotlin
@@ -88,7 +108,14 @@ AndroidView(
 - **Error States**: Always provide a "Retry" button or clear error icon for failed media.
 - **Audio Focus**: Ensure your app respects other audio sources (Pause media when music starts elsewhere).
 
-## 🧪 Testing and Verification
+## 🚧 Critical Anti-Hallucination Guards
+
+- **Trap**: `Size.ORIGINAL` disables downsampling. Do not use it for images shown in small boxes; pass an explicit `size()` instead.
+- **Trap**: Do not leave an ExoPlayer instance alive after its screen leaves composition. Release it in `onDispose`. The basic player sample above does not show this cleanup; wrap the player lifecycle in a `DisposableEffect` that calls `release()`.
+- **Trap**: The `AsyncImage` sample passes `contentDescription = null`. That is only appropriate for decorative images; meaningful images need a description.
+- **Trap**: Do not keep playing audio over another audio source. Respect audio focus and pause when another source starts.
+
+## 🧪 Verification
 
 - **Slow Network Testing**: Use ADB or a proxy to test UI behavior under poor network conditions.
 - **Memory Profiler**: Verify that media is being cleared from the heap when screens are closed.
@@ -98,3 +125,6 @@ AndroidView(
 - [Android Media3 Guide](https://developer.android.com/guide/topics/media/media3)
 - [Coil Documentation](https://coil-kt.github.io/coil/)
 - [Image Optimization FAQ](https://developer.android.com/topic/performance/graphics)
+- [Media3 & ExoPlayer skill](../android-media3-exoplayer/SKILL.md): playback, audio focus, and background playback.
+- [Storage & media access skill](../android-storage-media-access/SKILL.md): reading and picking user photos and videos.
+- [Accessibility skill](../android-accessibility/SKILL.md): content descriptions and TalkBack for media.

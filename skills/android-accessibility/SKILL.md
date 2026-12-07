@@ -25,12 +25,19 @@ Standard practices for creating inclusive, easy-to-use Android applications that
 - **Screen Reader Support**: Optimizing navigation with TalkBack.
 - **Touch Target Sizes**: Ensuring buttons and links are easy to hit.
 
-## 🏗️ The 4 Principles (POUR)
+## 🏗️ Core Rules / Pillars
 
-1.  **Perceivable**: Users can perceive all info via sight, sound, or touch.
-2.  **Operable**: Users can interact with the app via various methods.
-3.  **Understandable**: UI and navigation are predictable.
-4.  **Robust**: Compatible with many assistive tools.
+### 1. Perceivable
+- **Pattern**: Users can perceive all info via sight, sound, or touch.
+
+### 2. Operable
+- **Pattern**: Users can interact with the app via various methods.
+
+### 3. Understandable
+- **Pattern**: UI and navigation are predictable.
+
+### 4. Robust
+- **Pattern**: Compatible with many assistive tools.
 
 ## 🛠️ Compose Semantics Essentials
 
@@ -58,16 +65,26 @@ Standard practices for creating inclusive, easy-to-use Android applications that
 - **Touch Targets**: Minimum size of **48dp x 48dp**.
 - **Dynamic Type**: Ensure layouts resize correctly for large font scales (`@PreviewFontScales`).
 
-## 🧪 Testing and Verification
+## 🚧 Critical Anti-Hallucination Guards
+
+- **Trap**: `contentDescription = "icon"` or `null` on a meaningful icon. Use a description of its purpose, such as "Search for products"; `null` is only for purely decorative items.
+- **Trap**: Generic labels such as "Delete" on actionable items. State the purpose, such as "Delete Comment".
+- **Trap**: Dynamic updates (e.g., "Added to cart") left unannounced. In Compose, use `Modifier.semantics { liveRegion = LiveRegionMode.Polite }`; in Views, call `View.announceForAccessibility(CharSequence)`.
+- **Trap**: Touch targets smaller than **48dp x 48dp**.
+- **Trap**: Text contrast below 4.5:1 for normal text or 3:1 for large text.
+- **Trap**: Focus order that does not follow a logical left-to-right, top-to-bottom order.
+
+## 🧪 Verification
 
 - **Accessibility Scanner**: Use the Google app to automatically scan screens for common issues.
 - **TalkBack**: Manually test with the screen reader enabled on a physical device.
-- **Lint Checks**: Enable `@LintRule` for missing `contentDescription`.
+- **Automated Scan**: Run the Accessibility Scanner app on the device to flag missing labels, touch-target, and contrast issues. Its checks use the Accessibility Test Framework, which the testing docs describe.
+- **Android Lint**: The `ContentDescription` issue ("Missing `contentDescription` attribute on image") flags XML `ImageView` and `ImageButton` views that lack the attribute. This check was confirmed in the Lint `lint-checks` 32.6.0-alpha08 jar; I did not confirm a Lint check that covers Compose `Image` or `IconButton`.
 
 ## 📜 Checklist for Developers
 
 - [ ] **Descriptive Labels**: All actionable items state their purpose (e.g., "Delete Comment" vs "Delete").
-- [ ] **State Announcements**: Use `liveRegion` or `AnnounceAccessibilityEvent` for dynamic updates (e.g., "Added to cart").
+- [ ] **State Announcements**: Use `liveRegion` (Compose) or `announceForAccessibility` (Views) for dynamic updates (e.g., "Added to cart").
 - [ ] **Navigation Order**: Ensure focus moves in a logical left-to-right, top-to-bottom order.
 - [ ] **Role Identification**: Mark elements as buttons, checkboxes, or headers.
 

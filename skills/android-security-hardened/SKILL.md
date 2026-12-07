@@ -25,51 +25,55 @@ Professional security practices for protecting sensitive user data, identity, an
 - **Root/Emulator Detection**: Verifying device integrity for high-risk apps.
 - **Certificate Pinning**: Hardening HTTPS via network security config.
 
-## 🏗️ The 5 Pillars of Security
+## 🏗️ Core Rules / Pillars
 
-1.  **Identity**: Strong authentication (OIDC, Biometrics).
-2.  **Confidentiality**: Encrypting data at rest and in transit.
-3.  **Integrity**: Preventing tampering (App signing, Root check).
-4.  **Available**: Ensuring resilience (DDoS protection, Offline access control).
-5.  **Audit**: Logging security-relevant events safely.
+### 1. Identity
+- **Pattern**: Strong authentication (OIDC, Biometrics).
+- **Implementation**: Use the **androidx.biometric** library (BiometricPrompt) for consistent UI across devices.
+- **Guiderail**: **Class 3 (Strong)**: Highest security, requires biological match.
+- **Guiderail**: **Class 2 (Weak)**: Fallback for older devices.
 
-## 🔑 KeyStore & Cryptography
+### 2. Confidentiality
+- **Pattern**: Encrypting data at rest and in transit.
+- **Anti-Pattern**: NEVER store encryption keys in resources or hardcoded.
+- **Implementation**: In the Android Keystore System, use `KeyGenerator` initialized with a `KeyGenParameterSpec` built from `KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT` and `setBlockModes(KeyProperties.BLOCK_MODE_GCM)`.
+- **Guiderail**: Use **GCM (Galois/Counter Mode)** for authenticated encryption.
+- **Deprecated (verify before use)**: `androidx.security:security-crypto` (`EncryptedSharedPreferences`, `MasterKey`) is deprecated. Its release notes for 1.1.0-beta01 (June 4, 2025) say: "Deprecated all APIs in favour of existing platform APIs and direct use of Android Keystore." The maven metadata checked on 2026-12-07 still lists 1.1.0 (July 30, 2025) as the latest release. Re-check the release notes before adding the dependency. The release notes name no specific replacement artifact; they point to existing platform APIs and direct use of the Android Keystore System.
+- **Legacy example (deprecated library)**: Use `Jetpack Security` to encrypt standard `SharedPreferences` (EncryptedSharedPreferences). Do not copy this into new code without checking the status above:
+```kotlin
+val masterKey = MasterKey.Builder(context).setKeyScheme(AES256_GCM).build()
+val sharedPrefs = EncryptedSharedPreferences.create(
+    context, "secret_prefs", masterKey, AES256_SIV, AES256_GCM
+)
+```
+- **Implementation** (No Backup): Use `android:allowBackup="false"` for sensitive data.
+- **Guiderail**: Always use **HTTPS** (TLS 1.2+).
+- **Implementation** (Cleartext Traffic): Use `android:usesCleartextTraffic="false"` in the manifest.
+- **Implementation** (Certificate Pinning): Use the `network-security-config.xml` to limit trusted CAs.
 
-### 1. Android Keystore System
-- **Rule**: NEVER store encryption keys in resources or hardcoded.
-- Use `KeyGenerator` with `purpose(PURPOSE_ENCRYPT | PURPOSE_DECRYPT)` and `blockMode(BLOCK_MODE_GCM)`.
-- Use **GCM (Galois/Counter Mode)** for authenticated encryption.
+### 3. Integrity
+- **Pattern**: Preventing tampering (App signing, Root check).
+- **Implementation** (Root Detection): Use libraries like `RootBeer` or `Google Play Integrity API`.
+- **Implementation** (Emulator Detection): Verify system properties (`ro.product.model`, `ro.hardware`).
+- **Implementation** (ProGuard/R8): Obfuscate sensitive classes and strings. **CRITICAL WARNING**: Misconfigured R8 rules *will* crash the app if reflection relies on stripped classes. (See [CI/CD Expert Skill](../android-ci-cd-expert/SKILL.md) for R8 configuration guidelines).
+- **Guiderail**: Sanitize all external inputs (Intents, WebViews).
 
-### 2. EncryptedSharedPreferences
-- **Rule**: Use `Jetpack Security` to encrypt standard `SharedPreferences`.
-  ```kotlin
-  val masterKey = MasterKey.Builder(context).setKeyScheme(AES256_GCM).build()
-  val sharedPrefs = EncryptedSharedPreferences.create(
-      context, "secret_prefs", masterKey, AES256_SIV, AES256_GCM
-  )
-  ```
+### 4. Available
+- **Pattern**: Ensuring resilience (DDoS protection, Offline access control).
 
-## 🔐 Biometric Auth (BiometricPrompt)
+### 5. Audit
+- **Pattern**: Logging security-relevant events safely.
 
-- Use the **androidx.biometric** library for consistent UI across devices.
-- **Class 3 (Strong)**: Highest security, requires biological match.
-- **Class 2 (Weak)**: Fallback for older devices.
+## 🚧 Critical Anti-Hallucination Guards
 
-## 🛡️ Device Integrity & Hardening
+- **Trap**: NEVER store encryption keys in resources or hardcode them. Keep keys in the Android Keystore System.
+- **Trap**: `androidx.security:security-crypto` is deprecated (see Confidentiality). Confirm its current status before adding the dependency.
+- **Trap**: Misconfigured R8 rules *will* crash the app if reflection relies on stripped classes. Review R8 rules as described in the [CI/CD Expert Skill](../android-ci-cd-expert/SKILL.md).
+- **Trap**: Do NOT leave backups enabled for sensitive data. Set `android:allowBackup="false"`.
+- **Trap**: Do NOT allow cleartext traffic. Set `android:usesCleartextTraffic="false"` and use HTTPS (TLS 1.2+).
+- **Trap**: Do NOT pass external inputs (Intents, WebViews) into sensitive logic without sanitizing them.
 
-- [ ] **Root Detection**: Use libraries like `RootBeer` or `Google Play Integrity API`.
-- [ ] **Emulator Detection**: Verify system properties (`ro.product.model`, `ro.hardware`).
-- [ ] **Certificate Pinning**: Use the `network-security-config.xml` to limit trusted CAs.
-- [ ] **ProGuard/R8**: Obfuscate sensitive classes and strings. **CRITICAL WARNING**: Misconfigured R8 rules *will* crash the app if reflection relies on stripped classes. (See [CI/CD Expert Skill](../android-ci-cd-expert/SKILL.md) for R8 configuration guidelines).
-- [ ] **No Backup**: Use `android:allowBackup="false"` for sensitive data.
-
-## 📐 Networking Best Practices
-
-- Always use **HTTPS** (TLS 1.2+).
-- Use `android:usesCleartextTraffic="false"` in the manifest.
-- Sanitize all external inputs (Intents, WebViews).
-
-## 🧪 Testing and Verification
+## 🧪 Verification
 
 - **MobSF**: Use Mobile Security Framework to scan for vulnerabilities.
 - **Runtime Checks**: Use ADB to verify private data is NOT accessible to other apps.
@@ -79,3 +83,6 @@ Professional security practices for protecting sensitive user data, identity, an
 - [Android Security Best Practices](https://developer.android.com/topic/security/best-practices)
 - [Jetpack Security (Crypto)](https://developer.android.com/topic/security/data)
 - [Play Integrity API](https://developer.android.com/google/play/integrity)
+- [CI/CD Expert Skill](../android-ci-cd-expert/SKILL.md)
+- [Enterprise Security Skill](../android-enterprise-security/SKILL.md)
+- [Networking (Retrofit) Skill](../android-networking-retrofit/SKILL.md)

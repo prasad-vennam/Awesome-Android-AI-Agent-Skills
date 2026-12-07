@@ -25,26 +25,40 @@ Advanced strategies for detecting hidden logic errors, structural flaws, and cod
 - **Refactoring Strategy**: Identifying the most "complex" files that need simplification first.
 - **CI/CD Quality Gate**: Failing a build based on logic violations.
 
-## 🏗️ Core Categories
+## 🏗️ Core Rules / Pillars
 
-### 1. Complexity
-- **TooManyFunctions**: Aim for < 11 functions per class.
-- **LongMethod**: Aim for < 20 lines per function.
-- **NestedBlockDepth**: Aim for < 4 levels of nesting.
+### 1. TooManyFunctions
+- **Guiderail**: Aim for < 11 functions per class.
 
-### 2. Formatting (Logic-Based)
-- **OptionalUnit**: Don't return `Unit` explicitly.
-- **UnusedPrivateMember**: Delete unused variables and functions.
-- **RedundantVisibilityModifier**: Keep it clean if defaults are sufficient.
+### 2. LongMethod
+- **Guiderail**: Aim for < 20 lines per function.
 
-### 3. Potential Bugs
-- **EqualsWithHashCode**: Always override both together.
-- **UnreachableCode**: Remove code that can't be executed.
-- **UnsafeCallOnNullableType**: Avoid using `!!` operator.
+### 3. NestedBlockDepth
+- **Guiderail**: Aim for < 4 levels of nesting.
 
-### 4. Style & Naming
-- **ForbiddenMethodCall**: Block usage of certain libraries (e.g., `java.util.Date` in favor of `java.time` or `kotlinx-datetime`).
-- **ForbiddenImport**: Prevent importing internal or deprecated classes.
+### 4. OptionalUnit
+- **Guiderail**: Don't return `Unit` explicitly.
+
+### 5. UnusedPrivateMember
+- **Guiderail**: Delete unused variables and functions.
+
+### 6. RedundantVisibilityModifier
+- **Guiderail**: Keep it clean if defaults are sufficient.
+
+### 7. EqualsWithHashCode
+- **Guiderail**: Always override both together.
+
+### 8. UnreachableCode
+- **Guiderail**: Remove code that can't be executed.
+
+### 9. UnsafeCallOnNullableType
+- **Anti-Pattern**: Using the `!!` operator. Avoid it.
+
+### 10. ForbiddenMethodCall
+- **Guiderail**: Block usage of certain libraries (e.g., `java.util.Date` in favor of `java.time` or `kotlinx-datetime`).
+
+### 11. ForbiddenImport
+- **Guiderail**: Prevent importing internal or deprecated classes.
 
 ## 🛠️ Essential Commands
 
@@ -80,7 +94,16 @@ complexity:
 - [ ] **Baseline Files**: Use `detekt-baseline.xml` for large existing projects to prioritize fixing new issues.
 - [ ] **IDE Integration**: Install the "Detekt" plugin in Android Studio/IntelliJ.
 
-## 🧪 Verification Checklist
+## 🚧 Critical Anti-Hallucination Guards
+
+- **Trap**: Using the `!!` operator to silence nullability. Detekt flags it as `UnsafeCallOnNullableType`; handle the null case instead.
+- **Trap**: Returning `Unit` explicitly. Detekt flags it as `OptionalUnit`.
+- **Trap**: Overriding `equals` without `hashCode`. Detekt flags `EqualsWithHashCode`; override both together.
+- **Trap**: Calling `viewModelScope.launch` outside a ViewModel. The file treats this as an architectural violation to enforce with a rule.
+- **Trap**: Leaving unused private members or unreachable code in place. Detekt flags `UnusedPrivateMember` and `UnreachableCode`; delete them.
+- **Trap**: Using `java.util.Date` in new code. The file's `ForbiddenMethodCall` example steers toward `java.time` or `kotlinx-datetime`.
+
+## 🧪 Verification
 
 - [ ] **No Complex Functions**: Logic is broken down into small, testable units.
 - [ ] **No Dead Code**: All private members are used or deleted.
