@@ -1,6 +1,6 @@
 ---
 name: android-local-stt-tts
-description: "Patterns for local Speech-to-Text and Text-to-Speech without cloud latency."
+description: "Use when adding on-device Speech-to-Text or Text-to-Speech without cloud latency."
 category: ai-native
 risk: low
 source: community

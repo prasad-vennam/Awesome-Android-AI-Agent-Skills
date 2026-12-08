@@ -1,6 +1,6 @@
 ---
 name: android-media3-exoplayer
-description: "Background playing, Audio focus, and PiP mode using Media3."
+description: "Use when implementing background playback, audio focus, or Picture-in-Picture mode with Media3."
 category: core-android
 risk: medium
 source: community

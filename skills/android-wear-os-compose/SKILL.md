@@ -1,6 +1,6 @@
 ---
 name: android-wear-os-compose
-description: "Jetpack Compose for Wear OS, rotary input, and ambient modes."
+description: "Use when building Jetpack Compose for Wear OS, including rotary input and ambient modes."
 category: hardware-form-factors
 risk: medium
 source: community

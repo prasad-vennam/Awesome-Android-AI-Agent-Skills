@@ -65,10 +65,10 @@ We have **65 specialized skills** categorized by their role in the development l
 | Skill | Description |
 | :--- | :--- |
 | [android-appfunctions](skills/android-appfunctions/SKILL.md) | Use when exposing app actions to AI agents and system assistants with AppFunctions (androidx.appfunctions): declaring functions and serializable types, registering the AppFunctionService, gating functions at runtime, and verifying them with adb. |
-| [android-camerax-mlkit](skills/android-camerax-mlkit/SKILL.md) | Seamless integration of CameraX with Google ML Kit for vision tasks. |
+| [android-camerax-mlkit](skills/android-camerax-mlkit/SKILL.md) | Use when integrating CameraX with Google ML Kit for vision tasks. |
 | [android-gemini-nano](skills/android-gemini-nano/SKILL.md) | Use when integrating Google Gemini Nano via AICore for on-device ML. |
-| [android-local-stt-tts](skills/android-local-stt-tts/SKILL.md) | Patterns for local Speech-to-Text and Text-to-Speech without cloud latency. |
-| [android-rag-local](skills/android-rag-local/SKILL.md) | Implement local Retrieval-Augmented Generation using Room and Vector embeddings. |
+| [android-local-stt-tts](skills/android-local-stt-tts/SKILL.md) | Use when adding on-device Speech-to-Text or Text-to-Speech without cloud latency. |
+| [android-rag-local](skills/android-rag-local/SKILL.md) | Use when implementing local Retrieval-Augmented Generation using Room and vector embeddings. |
 
 ### Architecture
 | Skill | Description |
@@ -87,15 +87,15 @@ We have **65 specialized skills** categorized by their role in the development l
 | :--- | :--- |
 | [android-background-execution](skills/android-background-execution/SKILL.md) | Use when implementing background work in Android apps (API 30+), including WorkManager tasks, foreground services, and exact alarms, while respecting Doze mode and background execution limits. |
 | [android-connectivity](skills/android-connectivity/SKILL.md) | Use when checking or observing network connectivity in Android apps with ConnectivityManager: detecting the online state, reacting to network changes with NetworkCallback, choosing Wi-Fi or cellular, and requesting a specific network. |
-| [android-media3-exoplayer](skills/android-media3-exoplayer/SKILL.md) | Background playing, Audio focus, and PiP mode using Media3. |
+| [android-media3-exoplayer](skills/android-media3-exoplayer/SKILL.md) | Use when implementing background playback, audio focus, or Picture-in-Picture mode with Media3. |
 | [android-notifications](skills/android-notifications/SKILL.md) | Use when posting notifications in Android apps: notification channels, the POST_NOTIFICATIONS runtime permission on Android 13+, PendingIntent mutability, notification styles, and full-screen intent restrictions. |
 | [android-webview](skills/android-webview/SKILL.md) | Use when embedding a WebView in an Android app, including Compose AndroidView wrappers, WebView security settings, Safe Browsing, URL allowlists, SSL error handling, serving local web content, and JavaScript bridges. |
 
 ### Cross-Platform
 | Skill | Description |
 | :--- | :--- |
-| [android-kmp-compose-ui](skills/android-kmp-compose-ui/SKILL.md) | Expanding KMP shared UI to cover Compose Multiplatform edge-cases. |
-| [android-kmp-platform-channels](skills/android-kmp-platform-channels/SKILL.md) | Bridging Native iOS and Desktop APIs back into KMP. |
+| [android-kmp-compose-ui](skills/android-kmp-compose-ui/SKILL.md) | Use when expanding shared UI in a Kotlin Multiplatform project to cover Compose Multiplatform edge cases. |
+| [android-kmp-platform-channels](skills/android-kmp-platform-channels/SKILL.md) | Use when bridging native iOS and Desktop APIs back into a Kotlin Multiplatform shared module. |
 
 ### Development
 | Skill | Description |
@@ -113,11 +113,11 @@ We have **65 specialized skills** categorized by their role in the development l
 | Skill | Description |
 | :--- | :--- |
 | [android-automotive-apps](skills/android-automotive-apps/SKILL.md) | Use when building apps for Android Auto or Android Automotive OS, including Car App Library templates, car media apps with Media3, host validation, and driver-distraction rules. |
-| [android-bluetooth-ble](skills/android-bluetooth-ble/SKILL.md) | Handling Bluetooth Low Energy, flow wrappers, and Android 12+ permissions. |
-| [android-location-maps](skills/android-location-maps/SKILL.md) | Google Maps SDK, FusedLocationProvider, and Background GeoFencing. |
+| [android-bluetooth-ble](skills/android-bluetooth-ble/SKILL.md) | Use when implementing Bluetooth Low Energy features, wrapping BLE callbacks in Flows, or handling Android 12+ Bluetooth permissions. |
+| [android-location-maps](skills/android-location-maps/SKILL.md) | Use when integrating the Google Maps SDK, FusedLocationProvider, or background GeoFencing. |
 | [android-sensors](skills/android-sensors/SKILL.md) | Use when reading device hardware sensors with SensorManager: accelerometer, gyroscope, rotation vector, step counter, significant motion, and ambient sensors. |
 | [android-tv-compose](skills/android-tv-compose/SKILL.md) | Use when building an Android TV or Google TV app with Compose for TV (androidx.tv), including D-pad focus, remote navigation, TV-safe layouts, launcher setup, and moving a Leanback app to Compose. |
-| [android-wear-os-compose](skills/android-wear-os-compose/SKILL.md) | Jetpack Compose for Wear OS, rotary input, and ambient modes. |
+| [android-wear-os-compose](skills/android-wear-os-compose/SKILL.md) | Use when building Jetpack Compose for Wear OS, including rotary input and ambient modes. |
 | [android-xr-jetpack-compose](skills/android-xr-jetpack-compose/SKILL.md) | Use when building Android XR headset apps with the Jetpack XR SDK and Jetpack Compose for XR, including spatial panels, subspace layouts, spatial input, and XR permissions. |
 
 ### Integrations
@@ -139,14 +139,14 @@ We have **65 specialized skills** categorized by their role in the development l
 ### Performance
 | Skill | Description |
 | :--- | :--- |
-| [android-coroutines-expert](skills/android-coroutines-expert/SKILL.md) | Use to enforce safe concurrency, correct Dispatcher usage, and proper Channel vs StateFlow patterns in ViewModels. |
+| [android-coroutines-expert](skills/android-coroutines-expert/SKILL.md) | Use when enforcing safe concurrency, correct Dispatcher usage, and proper Channel vs StateFlow patterns in ViewModels. |
 | [android-macrobenchmark](skills/android-macrobenchmark/SKILL.md) | Use when evaluating App Startup Time, frame timing, and writing Baseline Profiles. |
 | [android-performance-audit](skills/android-performance-audit/SKILL.md) | Use when profiling Android apps, debugging memory leaks, optimizing Compose UI, or improving app startup time. |
 
 ### Quality
 | Skill | Description |
 | :--- | :--- |
-| [android-build-verification](skills/android-build-verification/SKILL.md) | MANDATORY verification skill to run after EVERY file change. |
+| [android-build-verification](skills/android-build-verification/SKILL.md) | Use when you change any file in an Android project and need to confirm it still compiles. |
 | [android-code-review-expert](skills/android-code-review-expert/SKILL.md) | Use when performing a code review for Android pull requests, focusing on architecture, memory safety, and UI excellence. |
 | [android-detekt-expert](skills/android-detekt-expert/SKILL.md) | Use when performing logic-based static analysis, detecting code smells, or configuring Detekt for Android. |
 | [android-ktlint-formatting](skills/android-ktlint-formatting/SKILL.md) | Use when formatting Kotlin code, enforcing the Android style guide, or configuring KtLint for Android. |
@@ -155,7 +155,7 @@ We have **65 specialized skills** categorized by their role in the development l
 ### Security
 | Skill | Description |
 | :--- | :--- |
-| [android-enterprise-security](skills/android-enterprise-security/SKILL.md) | Hardening Android release builds against reverse engineering and tampering, covering R8 and ProGuard keep rules, root and tamper detection with the Play Integrity API, and removal of deprecated SafetyNet attestation calls. |
+| [android-enterprise-security](skills/android-enterprise-security/SKILL.md) | Use when hardening Android release builds against reverse engineering and tampering, covering R8 and ProGuard keep rules, root and tamper detection with the Play Integrity API, and removal of deprecated SafetyNet attestation calls. |
 | [android-passkeys-credential-manager](skills/android-passkeys-credential-manager/SKILL.md) | Use when adding passkeys, saved passwords, or Sign in with Google to an Android app with Credential Manager, including Digital Asset Links setup and server-side WebAuthn verification. |
 | [android-security-hardened](skills/android-security-hardened/SKILL.md) | Use when securing Android applications, implementing Biometric auth, or encrypting sensitive data locally. |
 
@@ -163,7 +163,7 @@ We have **65 specialized skills** categorized by their role in the development l
 | Skill | Description |
 | :--- | :--- |
 | [android-compose-ui-testing](skills/android-compose-ui-testing/SKILL.md) | Use when writing or fixing Jetpack Compose UI tests with ComposeTestRule, including finders, semantics, test tags, synchronization, and Hilt-enabled instrumented tests. |
-| [android-hardware-testing](skills/android-hardware-testing/SKILL.md) | Automated UIAutomator tests and Hardware mocking setup. |
+| [android-hardware-testing](skills/android-hardware-testing/SKILL.md) | Use when writing automated UIAutomator tests or setting up hardware mocking for Android tests. |
 | [android-maestro-e2e](skills/android-maestro-e2e/SKILL.md) | Use when writing end-to-end Android UI flows with Maestro YAML, running them on emulators or devices, or adding them to CI alongside Compose and Espresso tests. |
 | [android-screenshot-testing](skills/android-screenshot-testing/SKILL.md) | Use when implementing visual regression tests, verifying UI layouts, or using Paparazzi/Roborazzi for Android. |
 | [android-unit-testing](skills/android-unit-testing/SKILL.md) | Use when writing or fixing unit tests, mocking objects, or testing reactive flows in Android. |
@@ -191,3 +191,12 @@ Point your agent (Antigravity, Claude Code, etc.) to the `skills/` directory.
 > "I want to build a feature that syncs tasks with Google Calendar. Use the patterns in `skills/android-google-workspace-expert/SKILL.md` and ensure concurrency follows `skills/android-coroutines-expert/SKILL.md`."
 
 Built with ❤️ for the Android Community.
+
+## 📄 Project Docs
+
+- [Contributing guide](./CONTRIBUTING.md): how to add or update a skill.
+- [Code of Conduct](./CODE_OF_CONDUCT.md): expected behavior in this community.
+- [Security policy](./SECURITY.md): how to report a vulnerability privately.
+- [Changelog](./CHANGELOG.md): notable changes to skills and tooling.
+- [License](./LICENSE): MIT.
+

@@ -30,7 +30,23 @@ metadata:
 ---
 ```
 
-## 🛠️ Step-by-Step Contribution Guide
+#### Frontmatter Fields
+- **`name`**: must match the folder name exactly (for example, `android-bluetooth-expert`).
+- **`description`**: say when the agent should use the skill. Start with "Use when" so agents can match the skill by trigger.
+- **`category`**: one of the values listed under Categories below.
+- **`risk`**: `low`, `medium`, or `high`. Use `high` for skills that touch security, data loss, or billing.
+- **`source`**: `community` for contributed skills.
+- **`date_added`**: the date you add the skill, in quotes as `"YYYY-MM-DD"`.
+- **`metadata.triggers`**: keywords and `@` handles that help the agent find the skill.
+
+## 🏷️ Categories
+
+Use one of these values for `category`:
+
+`accessibility`, `ai-native`, `architecture`, `core-android`, `cross-platform`, `development`, `devops`, `hardware-form-factors`, `integrations`, `operations`, `performance`, `quality`, `security`, `testing`, `ui-ux`
+
+If your skill does not fit any of them, open an issue to discuss a new category before you submit the pull request.
+
 
 1. **Check for duplicates**: Browse the [Skill Catalog](./SKILLS.md) to ensure your idea hasn't already been covered.
 2. **Copy the template**: Duplicate the `TEMPLATE.md` file from `skills/TEMPLATE.md`.
@@ -39,7 +55,28 @@ metadata:
    * **Be Specific**: Vague instructions confuse agents. Instead of "Write clean code", say "Use a distinct StateFlow for the UI state and separate SharedFlow for one-off events".
    * **Add Guardrails**: Use explicit headers like "CRITICAL ANTI-HALLUCINATION GUARD" if the AI tends to make up APIs in this specific domain.
 5. **Add visuals (Optional but loved)**: Add a `docs/` folder in your skill directory to include architecture diagrams or mockups. 
-6. **Submit a Pull Request**: Submit your PR with a brief description of what the skill adds and why the patterns you've provided are standard.
+6. **Submit a Pull Request**: Submit your PR with a brief description of what the skill adds and why the patterns you've provided are standard. The PR template includes a checklist; fill it in.
+
+## ✅ Before You Open a Pull Request
+
+Run these from the repository root:
+
+```bash
+python3 scripts/validate_skills.py          # checks that every skill has SKILL.md and the required frontmatter keys
+python3 scripts/generate_skills_catalog.py  # regenerates SKILLS.md from the skill front matter
+python3 scripts/generate_copilot_rules.py   # regenerates .github/copilot-instructions.md
+python3 scripts/generate_readme_matrix.py   # regenerates the skill count badge and the matrix in README.md
+```
+
+- The validator only checks that the `name:`, `description:`, and `category:` keys are present. It does not check values, so review them yourself.
+- Commit the regenerated `SKILLS.md`, `.github/copilot-instructions.md`, and `README.md` with your skill. The `skill_validation.yml` workflow runs the validator on every pull request to `main`.
+- The matrix uses the first sentence of your `description`, so write that sentence to say when to use the skill.
+
+## 🧰 For Maintainers
+
+- Use [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) entries in `CHANGELOG.md` under `Unreleased` for every merged pull request that changes a skill, a script, or the repository layout.
+- Report security problems and conduct issues through the processes in [SECURITY.md](./SECURITY.md) and [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
 
 ## 🤝 Code of Conduct
-Please be respectful and constructive in issues and reviews. Our goal is to build an inclusive community for Android and AI enthusiasts.
+This project follows the [Code of Conduct](./CODE_OF_CONDUCT.md). Please be respectful and constructive in issues and reviews. Our goal is to build an inclusive community for Android and AI enthusiasts.
+

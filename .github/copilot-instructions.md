@@ -27,15 +27,15 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **File Path**: `skills/android-background-execution/SKILL.md`
 
 ## android-bluetooth-ble
-- **Scope**: Handling Bluetooth Low Energy, flow wrappers, and Android 12+ permissions.
+- **Scope**: Use when implementing Bluetooth Low Energy features, wrapping BLE callbacks in Flows, or handling Android 12+ Bluetooth permissions.
 - **File Path**: `skills/android-bluetooth-ble/SKILL.md`
 
 ## android-build-verification
-- **Scope**: MANDATORY verification skill to run after EVERY file change. Automatically triggers an Android build (assembledDebug) to check for compilation or schema errors.
+- **Scope**: Use when you change any file in an Android project and need to confirm it still compiles. MANDATORY after every change: run an assembledDebug build to catch compilation or schema errors.
 - **File Path**: `skills/android-build-verification/SKILL.md`
 
 ## android-camerax-mlkit
-- **Scope**: Seamless integration of CameraX with Google ML Kit for vision tasks.
+- **Scope**: Use when integrating CameraX with Google ML Kit for vision tasks.
 - **File Path**: `skills/android-camerax-mlkit/SKILL.md`
 
 ## android-ci-cd-expert
@@ -59,7 +59,7 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **File Path**: `skills/android-connectivity/SKILL.md`
 
 ## android-coroutines-expert
-- **Scope**: Use to enforce safe concurrency, correct Dispatcher usage, and proper Channel vs StateFlow patterns in ViewModels.
+- **Scope**: Use when enforcing safe concurrency, correct Dispatcher usage, and proper Channel vs StateFlow patterns in ViewModels.
 - **File Path**: `skills/android-coroutines-expert/SKILL.md`
 
 ## android-custom-drawing-canvas
@@ -91,7 +91,7 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **File Path**: `skills/android-edge-to-edge-predictive-back/SKILL.md`
 
 ## android-enterprise-security
-- **Scope**: Hardening Android release builds against reverse engineering and tampering, covering R8 and ProGuard keep rules, root and tamper detection with the Play Integrity API, and removal of deprecated SafetyNet attestation calls.
+- **Scope**: Use when hardening Android release builds against reverse engineering and tampering, covering R8 and ProGuard keep rules, root and tamper detection with the Play Integrity API, and removal of deprecated SafetyNet attestation calls.
 - **File Path**: `skills/android-enterprise-security/SKILL.md`
 
 ## android-firebase-engagement
@@ -111,7 +111,7 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **File Path**: `skills/android-gradle-expert/SKILL.md`
 
 ## android-hardware-testing
-- **Scope**: Automated UIAutomator tests and Hardware mocking setup.
+- **Scope**: Use when writing automated UIAutomator tests or setting up hardware mocking for Android tests.
 - **File Path**: `skills/android-hardware-testing/SKILL.md`
 
 ## android-health-connect
@@ -127,11 +127,11 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **File Path**: `skills/android-jetpack-compose/SKILL.md`
 
 ## android-kmp-compose-ui
-- **Scope**: Expanding KMP shared UI to cover Compose Multiplatform edge-cases.
+- **Scope**: Use when expanding shared UI in a Kotlin Multiplatform project to cover Compose Multiplatform edge cases.
 - **File Path**: `skills/android-kmp-compose-ui/SKILL.md`
 
 ## android-kmp-platform-channels
-- **Scope**: Bridging Native iOS and Desktop APIs back into KMP.
+- **Scope**: Use when bridging native iOS and Desktop APIs back into a Kotlin Multiplatform shared module.
 - **File Path**: `skills/android-kmp-platform-channels/SKILL.md`
 
 ## android-kmp-shared
@@ -147,7 +147,7 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **File Path**: `skills/android-lint-and-quality/SKILL.md`
 
 ## android-local-stt-tts
-- **Scope**: Patterns for local Speech-to-Text and Text-to-Speech without cloud latency.
+- **Scope**: Use when adding on-device Speech-to-Text or Text-to-Speech without cloud latency.
 - **File Path**: `skills/android-local-stt-tts/SKILL.md`
 
 ## android-localization-per-app-language
@@ -155,7 +155,7 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **File Path**: `skills/android-localization-per-app-language/SKILL.md`
 
 ## android-location-maps
-- **Scope**: Google Maps SDK, FusedLocationProvider, and Background GeoFencing.
+- **Scope**: Use when integrating the Google Maps SDK, FusedLocationProvider, or background GeoFencing.
 - **File Path**: `skills/android-location-maps/SKILL.md`
 
 ## android-macrobenchmark
@@ -171,7 +171,7 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **File Path**: `skills/android-media-and-image-expert/SKILL.md`
 
 ## android-media3-exoplayer
-- **Scope**: Background playing, Audio focus, and PiP mode using Media3.
+- **Scope**: Use when implementing background playback, audio focus, or Picture-in-Picture mode with Media3.
 - **File Path**: `skills/android-media3-exoplayer/SKILL.md`
 
 ## android-motion-animations
@@ -211,7 +211,7 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **File Path**: `skills/android-play-billing/SKILL.md`
 
 ## android-rag-local
-- **Scope**: Implement local Retrieval-Augmented Generation using Room and Vector embeddings.
+- **Scope**: Use when implementing local Retrieval-Augmented Generation using Room and vector embeddings.
 - **File Path**: `skills/android-rag-local/SKILL.md`
 
 ## android-room-datastore
@@ -251,7 +251,7 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **File Path**: `skills/android-view-compose-interop/SKILL.md`
 
 ## android-wear-os-compose
-- **Scope**: Jetpack Compose for Wear OS, rotary input, and ambient modes.
+- **Scope**: Use when building Jetpack Compose for Wear OS, including rotary input and ambient modes.
 - **File Path**: `skills/android-wear-os-compose/SKILL.md`
 
 ## android-webview

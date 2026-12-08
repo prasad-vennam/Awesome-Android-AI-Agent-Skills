@@ -1,6 +1,6 @@
 ---
 name: android-kmp-platform-channels
-description: "Bridging Native iOS and Desktop APIs back into KMP."
+description: "Use when bridging native iOS and Desktop APIs back into a Kotlin Multiplatform shared module."
 category: cross-platform
 risk: high
 source: community

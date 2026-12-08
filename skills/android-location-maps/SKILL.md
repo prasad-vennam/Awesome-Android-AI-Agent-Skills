@@ -1,6 +1,6 @@
 ---
 name: android-location-maps
-description: "Google Maps SDK, FusedLocationProvider, and Background GeoFencing."
+description: "Use when integrating the Google Maps SDK, FusedLocationProvider, or background GeoFencing."
 category: hardware-form-factors
 risk: medium
 source: community
