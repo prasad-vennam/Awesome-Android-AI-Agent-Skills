@@ -23,11 +23,16 @@ By pointing your agent to these skills, you ensure your code is not just "functi
 
 ## 📦 Install
 
-Run this in your Android project to copy the skills into `.claude/skills`:
+You need Node.js 18 or newer.
 
-```bash
-npx awesome-android-ai-agent-skills install
-```
+1. Open a terminal in the root folder of your Android project.
+2. Run the installer:
+
+   ```bash
+   npx awesome-android-ai-agent-skills install
+   ```
+
+3. The skills are copied into `.claude/skills/`. Your AI agent (Claude Code, etc.) reads them from there.
 
 Other commands:
 
