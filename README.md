@@ -1,7 +1,7 @@
 # Awesome Android AI Agent Skills 🤖📱
 
 <div align="center">
-  <img src="./assets/banner.png" alt="Awesome Android AI Agent Skills Banner" width="100%" />
+  <img src="./assets/social-preview.png" alt="Awesome Android AI Agent Skills Banner" width="100%" />
 </div>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
