@@ -66,6 +66,7 @@ python3 scripts/validate_skills.py          # checks that every skill has SKILL.
 python3 scripts/generate_skills_catalog.py  # regenerates SKILLS.md from the skill front matter
 python3 scripts/generate_copilot_rules.py   # regenerates .github/copilot-instructions.md
 python3 scripts/generate_readme_matrix.py   # regenerates the skill count badge and the matrix in README.md
+npm test                                    # runs the CLI tests in test/cli.test.js
 ```
 
 - The validator only checks that the `name:`, `description:`, and `category:` keys are present. It does not check values, so review them yourself.
