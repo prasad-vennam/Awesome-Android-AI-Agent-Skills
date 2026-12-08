@@ -183,47 +183,6 @@ We have **65 specialized skills** categorized by their role in the development l
 
 ---
 
-## 🏅 Case Study: Building the Example App with AI
-
-We used these exact AI Agent Skills to build the included `example-todo-app`. By enforcing these strict guidelines, the AI autonomously delivered a production-grade Android application without hallucinating legacy APIs.
-
-* **Architecture:** Guided by `android-clean-architecture` and `android-offline-first`, the AI built a robust Room Database, mapping strictly to domain models.
-* **UI & Aesthetics:** Through `android-design-system-m3` and `android-motion-animations`, the app features Dynamic Material You coloring and smooth FAB transformations, ensuring visual excellence.
-* **Concurrency:** Using `android-coroutines-expert`, the AI correctly handled Dispatchers and avoided memory leaks.
-
----
-
-## 🏗️ Project Setup (`example-todo-app`)
-
-The `example-todo-app/` directory contains a reference implementation using many of these skills.
-
-### Prerequisites
-- **Android Studio Ladybug** (or newer)
-- **JDK 17+**
-- **Git**
-
-### Step-by-Step Setup
-1. **Clone the Repo**
-   ```bash
-   git clone https://github.com/vennamprasad/Awesome-Android-AI-Agent-Skills.git
-   cd Awesome-Android-AI-Agent-Skills/example-todo-app
-   ```
-2. **Configure SDK Path**
-   Create a `local.properties` file in `example-todo-app/` (or let Android Studio generate it):
-   ```properties
-   sdk.dir=/path/to/your/android/sdk
-   ```
-3. **Build the Project**
-   ```bash
-   ./gradlew assembleDebug
-   ```
-4. **Run Unit Tests**
-   ```bash
-   ./gradlew test
-   ```
-
----
-
 ## 🤝 How to use with your AI Agent
 
 Point your agent (Antigravity, Claude Code, etc.) to the `skills/` directory.
