@@ -1,7 +1,7 @@
 ---
 name: android-short-name
 description: "Briefly explain when the AI agent should use this skill (e.g., 'Use when setting up Bluetooth scanning...')"
-category: module-specific
+category: "one-of-the-categories-in-CONTRIBUTING.md"
 risk: low
 source: community
 date_added: "YYYY-MM-DD"

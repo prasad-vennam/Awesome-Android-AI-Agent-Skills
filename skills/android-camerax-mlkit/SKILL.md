@@ -1,6 +1,6 @@
 ---
 name: android-camerax-mlkit
-description: "Seamless integration of CameraX with Google ML Kit for vision tasks."
+description: "Use when integrating CameraX with Google ML Kit for vision tasks."
 category: ai-native
 risk: medium
 source: community

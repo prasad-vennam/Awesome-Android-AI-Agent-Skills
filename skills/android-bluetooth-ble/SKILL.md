@@ -1,6 +1,6 @@
 ---
 name: android-bluetooth-ble
-description: "Handling Bluetooth Low Energy, flow wrappers, and Android 12+ permissions."
+description: "Use when implementing Bluetooth Low Energy features, wrapping BLE callbacks in Flows, or handling Android 12+ Bluetooth permissions."
 category: hardware-form-factors
 risk: high
 source: community

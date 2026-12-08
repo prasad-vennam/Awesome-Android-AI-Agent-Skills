@@ -1,6 +1,6 @@
 ---
 name: android-coroutines-expert
-description: "Use to enforce safe concurrency, correct Dispatcher usage, and proper Channel vs StateFlow patterns in ViewModels."
+description: "Use when enforcing safe concurrency, correct Dispatcher usage, and proper Channel vs StateFlow patterns in ViewModels."
 category: performance
 risk: medium
 source: community

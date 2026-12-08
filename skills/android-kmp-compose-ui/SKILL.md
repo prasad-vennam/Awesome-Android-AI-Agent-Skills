@@ -1,6 +1,6 @@
 ---
 name: android-kmp-compose-ui
-description: "Expanding KMP shared UI to cover Compose Multiplatform edge-cases."
+description: "Use when expanding shared UI in a Kotlin Multiplatform project to cover Compose Multiplatform edge cases."
 category: cross-platform
 risk: medium
 source: community

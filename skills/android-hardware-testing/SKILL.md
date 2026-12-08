@@ -1,6 +1,6 @@
 ---
 name: android-hardware-testing
-description: "Automated UIAutomator tests and Hardware mocking setup."
+description: "Use when writing automated UIAutomator tests or setting up hardware mocking for Android tests."
 category: testing
 risk: medium
 source: community

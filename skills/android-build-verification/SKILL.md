@@ -1,6 +1,6 @@
 ---
 name: android-build-verification
-description: "MANDATORY verification skill to run after EVERY file change. Automatically triggers an Android build (assembledDebug) to check for compilation or schema errors."
+description: "Use when you change any file in an Android project and need to confirm it still compiles. MANDATORY after every change: run an assembledDebug build to catch compilation or schema errors."
 category: quality
 risk: medium
 source: community

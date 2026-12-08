@@ -1,6 +1,6 @@
 ---
 name: android-rag-local
-description: "Implement local Retrieval-Augmented Generation using Room and Vector embeddings."
+description: "Use when implementing local Retrieval-Augmented Generation using Room and vector embeddings."
 category: ai-native
 risk: high
 source: community
