@@ -1,0 +1,44 @@
+{
+  "name": "awesome-android-ai-agent-skills",
+  "version": "0.1.0",
+  "description": "A curated collection of AI agent skills for modern Android development, with a CLI to install them into your project.",
+  "keywords": [
+    "android",
+    "ai-agent",
+    "agent-skills",
+    "kotlin",
+    "jetpack-compose",
+    "claude-code"
+  ],
+  "author": "Prasad Vennam",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vennamprasad/Awesome-Android-AI-Agent-Skills.git"
+  },
+  "homepage": "https://github.com/vennamprasad/Awesome-Android-AI-Agent-Skills#readme",
+  "bugs": {
+    "url": "https://github.com/vennamprasad/Awesome-Android-AI-Agent-Skills/issues"
+  },
+  "bin": {
+    "awesome-android-ai-agent-skills": "cli/index.js"
+  },
+  "files": [
+    "cli/",
+    "skills/",
+    "!skills/TEMPLATE.md",
+    "SKILLS.md",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/cli.test.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

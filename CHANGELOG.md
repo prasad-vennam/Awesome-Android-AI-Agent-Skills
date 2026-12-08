@@ -2,12 +2,16 @@
 
 All notable changes to this project are documented in this file.
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The project does not use version numbers yet; entries are grouped under `Unreleased` until the first tagged release.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). New changes are grouped under `Unreleased` until the next tagged release.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-08
+
 ### Added
 
+- npm package `awesome-android-ai-agent-skills` with a zero-dependency CLI: `install` (with `--dir`, `--skill`, and `--force`), `list`, `--help`, and `--version`.
+- GitHub Actions workflow that publishes to npm with provenance on `v*` tags.
 - Four Android skills: `android-appfunctions`, `android-connectivity`, `android-sensors`, and `android-view-compose-interop`.
 - Skills for Hilt, Room and DataStore, notifications, Navigation 3, and WebView.
 - Server-Driven UI skill, `android-sdui-compose`, and a roadmap phase for it.

@@ -21,6 +21,24 @@ An **AI Agent Skill** is a structured directory that provides an AI agent with:
 
 By pointing your agent to these skills, you ensure your code is not just "functional," but follows elite engineering standards.
 
+## 📦 Install
+
+Run this in your Android project to copy the skills into `.claude/skills`:
+
+```bash
+npx awesome-android-ai-agent-skills install
+```
+
+Other commands:
+
+```bash
+npx awesome-android-ai-agent-skills list                                  # show every skill
+npx awesome-android-ai-agent-skills install --skill android-coroutines-expert
+npx awesome-android-ai-agent-skills install --dir path/to/skills --force  # custom folder, overwrite existing skills
+```
+
+Existing skills are skipped unless you pass `--force`.
+
 ## 🏗️ How to build any Android App (Agentic Workflow)
 
 Follow this 5-phase workflow to build a production-ready app from scratch using this library:
