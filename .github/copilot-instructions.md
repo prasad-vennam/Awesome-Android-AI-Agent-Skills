@@ -14,6 +14,10 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **Scope**: Use when interacting with Android emulators or physical devices via ADB (Android Debug Bridge).
 - **File Path**: `skills/android-adb-terminal/SKILL.md`
 
+## android-appfunctions
+- **Scope**: Use when exposing app actions to AI agents and system assistants with AppFunctions (androidx.appfunctions): declaring functions and serializable types, registering the AppFunctionService, gating functions at runtime, and verifying them with adb. Experimental preview; check the version before you use it.
+- **File Path**: `skills/android-appfunctions/SKILL.md`
+
 ## android-automotive-apps
 - **Scope**: Use when building apps for Android Auto or Android Automotive OS, including Car App Library templates, car media apps with Media3, host validation, and driver-distraction rules.
 - **File Path**: `skills/android-automotive-apps/SKILL.md`
@@ -50,6 +54,10 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **Scope**: Use when writing or fixing Jetpack Compose UI tests with ComposeTestRule, including finders, semantics, test tags, synchronization, and Hilt-enabled instrumented tests.
 - **File Path**: `skills/android-compose-ui-testing/SKILL.md`
 
+## android-connectivity
+- **Scope**: Use when checking or observing network connectivity in Android apps with ConnectivityManager: detecting the online state, reacting to network changes with NetworkCallback, choosing Wi-Fi or cellular, and requesting a specific network. Covers validated internet access, metered networks, location redaction, and deprecated APIs.
+- **File Path**: `skills/android-connectivity/SKILL.md`
+
 ## android-coroutines-expert
 - **Scope**: Use to enforce safe concurrency, correct Dispatcher usage, and proper Channel vs StateFlow patterns in ViewModels.
 - **File Path**: `skills/android-coroutines-expert/SKILL.md`
@@ -61,6 +69,10 @@ You are an expert Android developer. When the user asks you to implement a speci
 ## android-deep-links-app-links
 - **Scope**: Use when adding deep links, verified App Links, or custom URI schemes to an Android app, including intent filters, Navigation Compose deep links, assetlinks.json hosting, and link verification.
 - **File Path**: `skills/android-deep-links-app-links/SKILL.md`
+
+## android-dependency-injection-hilt
+- **Scope**: Use when setting up or changing dependency injection in an Android app with Hilt: Application and Activity setup, ViewModel injection, modules, bindings, scopes, and Hilt tests.
+- **File Path**: `skills/android-dependency-injection-hilt/SKILL.md`
 
 ## android-design-system-m3
 - **Scope**: Use when creating Material 3 design systems, custom themes, or dynamic color implementations in Android apps with Jetpack Compose.
@@ -166,6 +178,10 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **Scope**: Use when creating advanced Compose animations, shared element transitions, or physics-based motions for Android.
 - **File Path**: `skills/android-motion-animations/SKILL.md`
 
+## android-navigation-3
+- **Scope**: Use when building Android navigation with Jetpack Navigation 3 (androidx.navigation3): NavKey routes, the back stack as state, entry providers, NavDisplay, and migrating from Navigation Compose. Pre-release library; check the version before you use it.
+- **File Path**: `skills/android-navigation-3/SKILL.md`
+
 ## android-navigation-expert
 - **Scope**: Use when scaffolding or debugging Jetpack Compose Navigation. Enforces Type-Safe navigation with Kotlin Serialization instead of legacy String routes.
 - **File Path**: `skills/android-navigation-expert/SKILL.md`
@@ -173,6 +189,10 @@ You are an expert Android developer. When the user asks you to implement a speci
 ## android-networking-retrofit
 - **Scope**: Use when building or fixing the HTTP/REST layer of an Android app with Retrofit, OkHttp, and kotlinx.serialization, including auth headers, token refresh, timeouts, error mapping, and logging.
 - **File Path**: `skills/android-networking-retrofit/SKILL.md`
+
+## android-notifications
+- **Scope**: Use when posting notifications in Android apps: notification channels, the POST_NOTIFICATIONS runtime permission on Android 13+, PendingIntent mutability, notification styles, and full-screen intent restrictions.
+- **File Path**: `skills/android-notifications/SKILL.md`
 
 ## android-offline-first
 - **Scope**: Use when implementing local data persistence, offline synchronization, or background data fetching for Android.
@@ -194,6 +214,10 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **Scope**: Implement local Retrieval-Augmented Generation using Room and Vector embeddings.
 - **File Path**: `skills/android-rag-local/SKILL.md`
 
+## android-room-datastore
+- **Scope**: Use when implementing local persistence in Android with Room databases (entities, DAOs, migrations, Flow queries) or DataStore (Preferences and Proto) for settings and small structured data.
+- **File Path**: `skills/android-room-datastore/SKILL.md`
+
 ## android-screenshot-testing
 - **Scope**: Use when implementing visual regression tests, verifying UI layouts, or using Paparazzi/Roborazzi for Android.
 - **File Path**: `skills/android-screenshot-testing/SKILL.md`
@@ -205,6 +229,10 @@ You are an expert Android developer. When the user asks you to implement a speci
 ## android-security-hardened
 - **Scope**: Use when securing Android applications, implementing Biometric auth, or encrypting sensitive data locally.
 - **File Path**: `skills/android-security-hardened/SKILL.md`
+
+## android-sensors
+- **Scope**: Use when reading device hardware sensors with SensorManager: accelerometer, gyroscope, rotation vector, step counter, significant motion, and ambient sensors. Covers registration lifecycle, sampling rates, background limits, coordinate systems, and manifest feature declarations.
+- **File Path**: `skills/android-sensors/SKILL.md`
 
 ## android-storage-media-access
 - **Scope**: Use when reading, picking, or saving user photos, videos, audio, and documents on Android, including the Photo Picker, MediaStore, scoped storage rules, and the Storage Access Framework.
@@ -218,9 +246,17 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **Scope**: Use when writing or fixing unit tests, mocking objects, or testing reactive flows in Android.
 - **File Path**: `skills/android-unit-testing/SKILL.md`
 
+## android-view-compose-interop
+- **Scope**: Use when mixing Android Views and Jetpack Compose: hosting Compose in a View or Fragment with ComposeView, hosting a View in Compose with AndroidView or AndroidViewBinding, embedding a Fragment with AndroidFragment, and bridging framework state such as Context, Configuration, and broadcast receivers into Compose.
+- **File Path**: `skills/android-view-compose-interop/SKILL.md`
+
 ## android-wear-os-compose
 - **Scope**: Jetpack Compose for Wear OS, rotary input, and ambient modes.
 - **File Path**: `skills/android-wear-os-compose/SKILL.md`
+
+## android-webview
+- **Scope**: Use when embedding a WebView in an Android app, including Compose AndroidView wrappers, WebView security settings, Safe Browsing, URL allowlists, SSL error handling, serving local web content, and JavaScript bridges.
+- **File Path**: `skills/android-webview/SKILL.md`
 
 ## android-xr-jetpack-compose
 - **Scope**: Use when building Android XR headset apps with the Jetpack XR SDK and Jetpack Compose for XR, including spatial panels, subspace layouts, spatial input, and XR permissions. Display glasses are out of scope.

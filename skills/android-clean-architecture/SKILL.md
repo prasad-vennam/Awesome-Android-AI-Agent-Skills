@@ -77,6 +77,7 @@ Hilt is the standard DI library. Ensure the following foundational setup is ALWA
 - Use `@AndroidEntryPoint` for Activities/Fragments (if any).
 - Use `@Inject constructor` for Use Cases and Repositories.
 - Create `@Module` and `@InstallIn(SingletonComponent::class)` for platform dependencies.
+- For scopes, `@Binds` versus `@Provides`, and Hilt tests, see the [Hilt skill](../android-dependency-injection-hilt/SKILL.md).
 
 ## 🚧 Critical Anti-Hallucination Guards
 

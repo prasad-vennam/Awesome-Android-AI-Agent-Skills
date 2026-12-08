@@ -37,5 +37,8 @@ With the rise of on-device ML and Edge AI, agents need to know how to integrate 
 - [x] **KMP Native Bridging**: Bridging iOS dependencies and native APIs with Kotlin `expect`/`actual`.
 - [x] **System & Hardware Testing**: Automated UIAutomator tests and Hardware mimicking setup.
 
+## 🏗️ Phase 7: Advanced Architectures
+- [x] **Server-Driven UI (SDUI)**: Dynamic Compose rendering, polymorphic JSON, and Component Registry patterns.
+
 ---
 *Got ideas for the roadmap? Open an issue or start a discussion to propose a new direction!*
