@@ -328,6 +328,7 @@ Built with ❤️ for the Android Community.
 - [Code of Conduct](./CODE_OF_CONDUCT.md): expected behavior in this community.
 - [Security policy](./SECURITY.md): how to report a vulnerability privately.
 - [Roadmap](./ROADMAP.md): planned skills and phases.
+- [Skill audit](./docs/skill-audit.json): machine-readable audit of every skill, with each finding's severity and whether it was verified against upstream sources.
 - [Changelog](./CHANGELOG.md): notable changes to skills and tooling.
 - [License](./LICENSE): MIT.
 
