@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). New
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-09
+
 ### Added
 
 - `install --agent <name>` option with five adapters in `cli/agents.js`: `claude` (default, `.claude/skills/`), `copilot` (`.github/skills/` plus `.github/copilot-instructions.md`), `cursor` (`.cursor/skills/` plus `.cursor/rules/android-skills.mdc`), `antigravity` (`.agent/skills/`), and `other` (`.agents/skills/` plus `AGENTS.md`). Index files keep any text outside their managed block.
