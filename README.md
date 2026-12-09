@@ -36,9 +36,9 @@ You need Node.js 18 or newer.
 
 Using another agent? Pass `--agent` with one of these names:
 
-- `copilot`: GitHub Copilot. Skills go into `.github/skills/`, and `.github/copilot-instructions.md` gets a list of them. Text you wrote in that file is kept.
-- `cursor`: Cursor. Skills go into `.cursor/skills/`, and `.cursor/rules/android-skills.mdc` gets a list of them.
-- `antigravity`: Antigravity. Skills are copied into `.agent/skills/`.
+- `copilot`: GitHub Copilot. Skills go into `.github/skills/`, and `.github/copilot-instructions.md` gets a list of them.
+- `cursor`: Cursor. Skills go into `.cursor/skills/`, and `.cursor/rules/android-skills.mdc` gets a list of them. The path is not yet verified against Cursor's docs.
+- `antigravity`: Antigravity. Skills are copied into `.agent/skills/`. The path is not yet verified against Antigravity's docs.
 - `other`: any tool that reads `AGENTS.md`. Skills go into `.agents/skills/`, and `AGENTS.md` gets a list of them.
 
 Other commands:
@@ -50,7 +50,7 @@ npx awesome-android-ai-agent-skills install --agent copilot               # GitH
 npx awesome-android-ai-agent-skills install --dir path/to/skills --force  # custom folder, overwrite existing skills
 ```
 
-`--agent` accepts `claude` (default), `copilot`, `cursor`, `antigravity`, or `other`. Existing skills are skipped unless you pass `--force`.
+`--agent` accepts `claude` (default), `copilot`, `cursor`, `antigravity`, or `other`. Existing skills are skipped unless you pass `--force`. Index files keep any text you wrote outside their managed block.
 
 ```mermaid
 flowchart LR
