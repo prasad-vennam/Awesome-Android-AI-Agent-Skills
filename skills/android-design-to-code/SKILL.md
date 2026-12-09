@@ -47,9 +47,8 @@ Professional strategies for translating high-fidelity design specifications into
 ## 🛠️ Translation Workflow
 
 ### 1. Spacing & Grids (The 8dp Rule)
-- **Rule**: Most modern Android designs use an **8dp grid**.
-- Use `8.dp`, `16.dp`, `24.dp`, etc.
-- In Compose: `Spacer(Modifier.height(16.dp))` or `PaddingValues(16.dp)`.
+- **Rule**: Most modern Android designs use an **8dp grid**. Read each spacing value from the design, then map it to an `AppSpacing` token (for example, `AppSpacing.medium`). Use a raw `dp` value only when no token fits, and add a token for it. See the [Compose Design Token Enforcement](../android-compose-design-system/SKILL.md) skill.
+- In Compose: `Spacer(Modifier.height(AppSpacing.medium))` or `Modifier.padding(AppSpacing.medium)`.
 
 ### 2. Colors & Typography
 - Don't just copy the `0xFFAABBCC`. Check if it's already in the `colorScheme.primary` or `surface`.

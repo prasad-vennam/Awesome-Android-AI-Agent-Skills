@@ -31,7 +31,7 @@ metadata:
 ```
 
 #### Frontmatter Fields
-- **`name`**: must match the folder name exactly (for example, `android-bluetooth-expert`).
+- **`name`**: must match the folder name exactly (for example, `android-bluetooth-expert`). Android skills start with `android-`. Agent-engineering skills start with `agent-`.
 - **`description`**: say when the agent should use the skill. Start with "Use when" so agents can match the skill by trigger.
 - **`category`**: one of the values listed under Categories below.
 - **`risk`**: `low`, `medium`, or `high`. Use `high` for skills that touch security, data loss, or billing.
@@ -44,6 +44,8 @@ metadata:
 Use one of these values for `category`:
 
 `accessibility`, `ai-native`, `architecture`, `core-android`, `cross-platform`, `development`, `devops`, `hardware-form-factors`, `integrations`, `operations`, `performance`, `quality`, `security`, `testing`, `ui-ux`
+
+Use `ai-native` for skills about how an AI agent works on code, such as planning, context, verification, and regression analysis. Name those skills with the `agent-` prefix instead of `android-`.
 
 If your skill does not fit any of them, open an issue to discuss a new category before you submit the pull request.
 

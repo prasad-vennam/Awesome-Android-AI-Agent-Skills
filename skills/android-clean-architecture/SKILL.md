@@ -79,8 +79,24 @@ Hilt is the standard DI library. Ensure the following foundational setup is ALWA
 - Create `@Module` and `@InstallIn(SingletonComponent::class)` for platform dependencies.
 - For scopes, `@Binds` versus `@Provides`, and Hilt tests, see the [Hilt skill](../android-dependency-injection-hilt/SKILL.md).
 
+## 🧭 Architecture Decisions
+
+Record each structural decision where the team will see it, such as an ADR file in `docs/adr/`, with the context, the options considered, and the choice made.
+
+### When to Add a Layer
+
+- **Use case**: Add one when a business rule combines more than one repository, or when several ViewModels share the rule. For a single pass-through call, have the ViewModel call the repository.
+- **Module split**: Split by feature when teams work in parallel or features have separate dependencies. Keep the layer rules inside each feature module.
+- **Thin apps**: A CRUD screen with no business rules doesn't need a domain layer. Add one when the first rule appears, not in advance.
+
+### Dependency Direction
+
+- Presentation depends on domain. Data depends on domain. Domain depends on nothing Android.
+- Check the direction in the build files. A domain module with an Android dependency is a violation.
+
 ## 🚧 Critical Anti-Hallucination Guards
 
+- **Trap**: Adding a use case that only forwards one repository call. It adds a file without adding a rule.
 - **Trap**: NEVER guess the properties of a domain data class (e.g., assuming `TodoItem` has a `dueDate`). Read the classes in `domain/model/` before writing ViewModel or Repository mapping logic.
 - **Trap**: NEVER generate stubbed empty callbacks (e.g., `onClicked = { /* Future implementation */ }`). Implement the full event flow from UI to ViewModel to Repository.
 - **Trap**: NEVER use `collectAsState()` in Compose UI. Use `collectAsStateWithLifecycle()`.

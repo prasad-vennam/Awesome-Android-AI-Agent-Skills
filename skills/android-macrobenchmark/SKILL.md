@@ -56,6 +56,27 @@ App Startup Time and UI performance are crucial. Macrobenchmark allows us to wri
   }
   ```
 
+### 3. Measuring App Startup
+
+- **Pattern**: Use `StartupTimingMetric` with `StartupMode.COLD` to measure a cold start. Call `reportFullyDrawn()` on the first screen once it shows usable content, so the benchmark can report time to full display.
+- Run the benchmark with and without a Baseline Profile, and compare the medians.
+  ```kotlin
+  @get:Rule
+  val benchmarkRule = MacrobenchmarkRule()
+
+  @Test
+  fun startup() = benchmarkRule.measureRepeated(
+      packageName = "com.example.app",
+      metrics = listOf(StartupTimingMetric()),
+      iterations = 5,
+      startupMode = StartupMode.COLD,
+  ) {
+      pressHome()
+      startActivityAndWait()
+  }
+  ```
+- `timeToInitialDisplayMs` is the first frame. `timeToFullDisplayMs` is reported only when the app calls `reportFullyDrawn()`.
+
 ## 🚧 Critical Anti-Hallucination Guards
 
 - **Trap**: Baseline Profiles generation requires a rooted device OR a device running **Android 13 (API 33)**+. 

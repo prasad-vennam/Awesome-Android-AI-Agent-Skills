@@ -1,11 +1,11 @@
 # Awesome Android AI Agent Skills 🤖📱
 
 <div align="center">
-  <img src="./assets/social-preview.png" alt="Awesome Android AI Agent Skills Banner" width="100%" />
+  <img src="./assets/social-preview.png" alt="Awesome Android AI Agent Skills" width="100%" />
 </div>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Skills Count](https://img.shields.io/badge/Skills-66-brightgreen.svg)]()
+[![Skills Count](https://img.shields.io/badge/Skills-82-brightgreen.svg)]()
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
 A curated collection of industrial-grade **AI Agent Skills** designed for modern Android development. These skills empower AI agents (like Antigravity, Claude Code, or custom subagents) to build, test, and maintain Android applications from scratch using Google's latest recommended practices.
@@ -77,7 +77,7 @@ Verify the build and ensure elite code quality.
 
 ## 🛠️ Available Skill Matrix
 
-We have **66 specialized skills** categorized by their role in the development lifecycle:
+We have **82 specialized skills** categorized by their role in the development lifecycle:
 
 ### Accessibility
 | Skill | Description |
@@ -87,6 +87,12 @@ We have **66 specialized skills** categorized by their role in the development l
 ### AI-Native
 | Skill | Description |
 | :--- | :--- |
+| [agent-codebase-navigation](skills/agent-codebase-navigation/SKILL.md) | Use when an agent must find the files relevant to a change and trace how a symbol, route, or data flow connects across modules, including its definitions, callers, dependencies, and tests. |
+| [agent-context-engineering](skills/agent-context-engineering/SKILL.md) | Use when an agent must work in a large codebase or a long session and should retrieve only the context the current step needs, instead of loading every file or relying on memory of earlier reads. |
+| [agent-regression-analysis](skills/agent-regression-analysis/SKILL.md) | Use when an agent must identify what a code change could break, by finding its callers, public API changes, shared state, and the tests that cover the affected behavior, either before or after the change. |
+| [agent-task-planning](skills/agent-task-planning/SKILL.md) | Use when breaking a requirement into ordered milestones before implementing it, so that each milestone has an exit condition that can be verified. |
+| [agent-technical-documentation](skills/agent-technical-documentation/SKILL.md) | Use when an agent must write architecture or implementation documentation for a codebase, grounded in the code it has read, with file citations, explicit open questions, and no claims that the code does not support. |
+| [agent-verification-gates](skills/agent-verification-gates/SKILL.md) | Use when an agent is about to report a change as complete, fixed, or passing, so that the claim is backed by named checks that were actually run and whose results are reported as they came out. |
 | [android-appfunctions](skills/android-appfunctions/SKILL.md) | Use when exposing app actions to AI agents and system assistants with AppFunctions (androidx.appfunctions): declaring functions and serializable types, registering the AppFunctionService, gating functions at runtime, and verifying them with adb. |
 | [android-camerax-mlkit](skills/android-camerax-mlkit/SKILL.md) | Use when integrating CameraX with Google ML Kit for vision tasks. |
 | [android-gemini-nano](skills/android-gemini-nano/SKILL.md) | Use when integrating Google Gemini Nano via AICore for on-device ML. |
@@ -102,16 +108,19 @@ We have **66 specialized skills** categorized by their role in the development l
 | [android-navigation-3](skills/android-navigation-3/SKILL.md) | Use when building Android navigation with Jetpack Navigation 3 (androidx.navigation3): NavKey routes, the back stack as state, entry providers, NavDisplay, and migrating from Navigation Compose. |
 | [android-navigation-expert](skills/android-navigation-expert/SKILL.md) | Use when scaffolding or debugging Jetpack Compose Navigation. |
 | [android-offline-first](skills/android-offline-first/SKILL.md) | Use when implementing local data persistence, offline synchronization, or background data fetching for Android. |
+| [android-repo-exploration](skills/android-repo-exploration/SKILL.md) | Use when starting work in an unfamiliar Android repository and you need to identify modules, dependencies, navigation, architecture, conventions, or how a feature flows across modules before making changes. |
 | [android-room-datastore](skills/android-room-datastore/SKILL.md) | Use when implementing local persistence in Android with Room databases (entities, DAOs, migrations, Flow queries) or DataStore (Preferences and Proto) for settings and small structured data. |
 | [android-sdui-compose](skills/android-sdui-compose/SKILL.md) | Server-Driven UI (SDUI) architecture patterns for Jetpack Compose apps. |
 
 ### Core Android
 | Skill | Description |
 | :--- | :--- |
+| [android-api-compatibility](skills/android-api-compatibility/SKILL.md) | Use when code calls Android APIs newer than the app's minSdk, when raising minSdk or targetSdk, or when fixing NewApi and ObsoleteSdkInt lint issues by guarding calls or choosing AndroidX and desugared alternatives. |
 | [android-background-execution](skills/android-background-execution/SKILL.md) | Use when implementing background work in Android apps (API 30+), including WorkManager tasks, foreground services, and exact alarms, while respecting Doze mode and background execution limits. |
 | [android-connectivity](skills/android-connectivity/SKILL.md) | Use when checking or observing network connectivity in Android apps with ConnectivityManager: detecting the online state, reacting to network changes with NetworkCallback, choosing Wi-Fi or cellular, and requesting a specific network. |
 | [android-media3-exoplayer](skills/android-media3-exoplayer/SKILL.md) | Use when implementing background playback, audio focus, or Picture-in-Picture mode with Media3. |
 | [android-notifications](skills/android-notifications/SKILL.md) | Use when posting notifications in Android apps: notification channels, the POST_NOTIFICATIONS runtime permission on Android 13+, PendingIntent mutability, notification styles, and full-screen intent restrictions. |
+| [android-process-lifecycle](skills/android-process-lifecycle/SKILL.md) | Use when state must survive activity recreation or process death, when choosing between ViewModel, SavedStateHandle, rememberSaveable, and persistent storage, or when testing how the app restores after the system kills it in the background. |
 | [android-webview](skills/android-webview/SKILL.md) | Use when embedding a WebView in an Android app, including Compose AndroidView wrappers, WebView security settings, Safe Browsing, URL allowlists, SSL error handling, serving local web content, and JavaScript bridges. |
 
 ### Cross-Platform
@@ -123,14 +132,17 @@ We have **66 specialized skills** categorized by their role in the development l
 ### Development
 | Skill | Description |
 | :--- | :--- |
+| [android-feature-implementation](skills/android-feature-implementation/SKILL.md) | Use when implementing a new Android feature end to end in an existing project: clarifying requirements, identifying affected modules, planning, implementing UI, domain, and data layers, adding tests, and verifying the build. |
 | [android-gradle-expert](skills/android-gradle-expert/SKILL.md) | Use when configuring Gradle builds, managing dependencies, or modularizing Android applications. |
 | [android-jetpack-compose](skills/android-jetpack-compose/SKILL.md) | Use when creating, refactoring, or optimizing Android UI components using Jetpack Compose. |
+| [android-modernization](skills/android-modernization/SKILL.md) | Use when migrating an existing Android project to newer tooling or architecture, such as Java to Kotlin, XML to Jetpack Compose, RxJava to Coroutines and Flow, Dagger to Hilt, legacy architecture to Clean Architecture, or Gradle and Android Gradle Plugin upgrades, without changing app behavior. |
 | [android-storage-media-access](skills/android-storage-media-access/SKILL.md) | Use when reading, picking, or saving user photos, videos, audio, and documents on Android, including the Photo Picker, MediaStore, scoped storage rules, and the Storage Access Framework. |
 
 ### DevOps
 | Skill | Description |
 | :--- | :--- |
 | [android-ci-cd-expert](skills/android-ci-cd-expert/SKILL.md) | Use when setting up continuous integration/deployment (GitHub Actions), Gradle Play Publisher, Fastlane, or R8 Proguard rules for Release builds. |
+| [android-release-readiness](skills/android-release-readiness/SKILL.md) | Use when preparing an Android app release for Google Play, checking version codes, release signing, release build behavior, native library alignment, staged rollout, and the crash, ANR, and privacy checks that must pass before upload. |
 
 ### Hardware & Form Factors
 | Skill | Description |
@@ -171,6 +183,8 @@ We have **66 specialized skills** categorized by their role in the development l
 | :--- | :--- |
 | [android-build-verification](skills/android-build-verification/SKILL.md) | Use when you change any file in an Android project and need to confirm it still compiles. |
 | [android-code-review-expert](skills/android-code-review-expert/SKILL.md) | Use when performing a code review for Android pull requests, focusing on architecture, memory safety, and UI excellence. |
+| [android-debugging-expert](skills/android-debugging-expert/SKILL.md) | Use when diagnosing an Android crash, ANR, lifecycle bug, or coroutine or Flow failure, where the fix must start from logcat, stack traces, and a reproduction rather than trial-and-error code changes. |
+| [android-dependency-audit](skills/android-dependency-audit/SKILL.md) | Use when auditing Gradle dependencies for outdated versions, known vulnerabilities, version conflicts, and unused libraries before a release or a dependency upgrade. |
 | [android-detekt-expert](skills/android-detekt-expert/SKILL.md) | Use when performing logic-based static analysis, detecting code smells, or configuring Detekt for Android. |
 | [android-ktlint-formatting](skills/android-ktlint-formatting/SKILL.md) | Use when formatting Kotlin code, enforcing the Android style guide, or configuring KtLint for Android. |
 | [android-lint-and-quality](skills/android-lint-and-quality/SKILL.md) | Use when setting up static analysis, enforcing coding standards, or configuring Detekt/KtLint for Android. |
@@ -180,6 +194,7 @@ We have **66 specialized skills** categorized by their role in the development l
 | :--- | :--- |
 | [android-enterprise-security](skills/android-enterprise-security/SKILL.md) | Use when hardening Android release builds against reverse engineering and tampering, covering R8 and ProGuard keep rules, root and tamper detection with the Play Integrity API, and removal of deprecated SafetyNet attestation calls. |
 | [android-passkeys-credential-manager](skills/android-passkeys-credential-manager/SKILL.md) | Use when adding passkeys, saved passwords, or Sign in with Google to an Android app with Credential Manager, including Digital Asset Links setup and server-side WebAuthn verification. |
+| [android-privacy-compliance](skills/android-privacy-compliance/SKILL.md) | Use when auditing or implementing privacy and data protection in an Android app: sensitive data storage, permission scope, logging of personal data, backup and export exposure, data leakage, and alignment of the Play Data safety form with the app's actual behavior. |
 | [android-security-hardened](skills/android-security-hardened/SKILL.md) | Use when securing Android applications, implementing Biometric auth, or encrypting sensitive data locally. |
 
 ### Testing
@@ -189,6 +204,7 @@ We have **66 specialized skills** categorized by their role in the development l
 | [android-hardware-testing](skills/android-hardware-testing/SKILL.md) | Use when writing automated UIAutomator tests or setting up hardware mocking for Android tests. |
 | [android-maestro-e2e](skills/android-maestro-e2e/SKILL.md) | Use when writing end-to-end Android UI flows with Maestro YAML, running them on emulators or devices, or adding them to CI alongside Compose and Espresso tests. |
 | [android-screenshot-testing](skills/android-screenshot-testing/SKILL.md) | Use when implementing visual regression tests, verifying UI layouts, or using Paparazzi/Roborazzi for Android. |
+| [android-test-strategy](skills/android-test-strategy/SKILL.md) | Use when deciding which layer of an Android app should test a behavior, which test tool fits each layer, how much coverage to aim for, and how to keep the suite fast and reliable enough to run on every pull request. |
 | [android-unit-testing](skills/android-unit-testing/SKILL.md) | Use when writing or fixing unit tests, mocking objects, or testing reactive flows in Android. |
 
 ### UI & UX

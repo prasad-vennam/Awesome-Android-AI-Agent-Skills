@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). New
 
 ## [Unreleased]
 
+### Added
+
+- Android skills: `android-repo-exploration`, `android-debugging-expert`, `android-modernization`, `android-feature-implementation`, `android-privacy-compliance`, `android-compose-design-system`.
+- Android skills: `android-process-lifecycle`, `android-release-readiness`, `android-dependency-audit`, `android-api-compatibility`, `android-test-strategy`.
+- Agent-engineering skills in the `ai-native` category: `agent-task-planning`, `agent-context-engineering`, `agent-codebase-navigation`, `agent-verification-gates`, `agent-regression-analysis`, `agent-technical-documentation`.
+
+### Changed
+
+- Folded related guidance into existing skills: memory-leak diagnosis into `android-performance-audit`, app startup measurement into `android-macrobenchmark`, the accessibility audit procedure into `android-accessibility`, app size budgets into `android-ci-cd-expert` and shrinking guidance into `android-enterprise-security`, and architecture decisions into `android-clean-architecture`.
+- `CONTRIBUTING.md` documents the `agent-` prefix and the `ai-native` category.
+- Regenerated `SKILLS.md`, `.github/copilot-instructions.md`, and `README.md`.
+
 ## [1.0.0] - 2026-12-08
 
 ### Changed

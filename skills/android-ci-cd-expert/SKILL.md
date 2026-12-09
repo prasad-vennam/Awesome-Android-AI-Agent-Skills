@@ -72,6 +72,13 @@ When generating `.github/workflows/android.yml`, adhere to the following Senior 
 - **Guiderail**: If using **Fastlane**, store the `play-store-credentials.json` via GitHub secrets and inject it securely.
 - **Pattern**: Automate track progression (Internal -> Alpha -> Beta -> Production).
 
+### 4. App Size Budget
+
+- **Pattern**: Publish an Android App Bundle with `bundleRelease`. Play generates per-device APKs, so users download less than the universal APK would contain.
+- **Pattern**: Enable shrinking for release with `isMinifyEnabled = true` and `isShrinkResources = true` in the release build type.
+- **Pattern**: Drop ABIs only when no target device needs them, using `ndk { abiFilters += listOf(...) }` in `defaultConfig`.
+- **Measure in CI**: After `bundleRelease`, build an APK set with `bundletool build-apks`, run `bundletool get-size total --apks=<file>.apks`, and fail or warn when the size exceeds a budget the team has set.
+
 ## 🚧 Critical Anti-Hallucination Guards
 
 - **Trap**: NEVER commit `.jks` keystore files directly to Git.

@@ -81,6 +81,18 @@ Standard practices for creating inclusive, easy-to-use Android applications that
 - **Automated Scan**: Run the Accessibility Scanner app on the device to flag missing labels, touch-target, and contrast issues. Its checks use the Accessibility Test Framework, which the testing docs describe.
 - **Android Lint**: The `ContentDescription` issue ("Missing `contentDescription` attribute on image") flags XML `ImageView` and `ImageButton` views that lack the attribute. This check was confirmed in the Lint `lint-checks` 32.6.0-alpha08 jar; I did not confirm a Lint check that covers Compose `Image` or `IconButton`.
 
+## 🔎 Accessibility Audit Procedure
+
+Run these steps for each screen, in order:
+
+1. **Scan**: Run Accessibility Scanner on the screen and record each finding.
+2. **TalkBack pass**: Turn on TalkBack and move through the screen by swiping. Each control should announce its purpose and state, in a logical order.
+3. **Large font**: Set the font scale to the largest setting, and check that no text is clipped or overlapped.
+4. **Contrast and targets**: Check text contrast and the size of every tappable target against the rules above.
+5. **Record**: List each issue with its screen, element, and the rule it breaks.
+
+A screen passes when the scanner reports no new findings and TalkBack can complete the screen's main task.
+
 ## 📜 Checklist for Developers
 
 - [ ] **Descriptive Labels**: All actionable items state their purpose (e.g., "Delete Comment" vs "Delete").

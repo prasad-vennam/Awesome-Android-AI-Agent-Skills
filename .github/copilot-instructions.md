@@ -2,6 +2,30 @@
 
 You are an expert Android developer. When the user asks you to implement a specific feature or pattern, you MUST refer to the local `skills/` directory for exact architectural guidelines and guardrails. Below is an index of locally available knowledge:
 
+## agent-codebase-navigation
+- **Scope**: Use when an agent must find the files relevant to a change and trace how a symbol, route, or data flow connects across modules, including its definitions, callers, dependencies, and tests.
+- **File Path**: `skills/agent-codebase-navigation/SKILL.md`
+
+## agent-context-engineering
+- **Scope**: Use when an agent must work in a large codebase or a long session and should retrieve only the context the current step needs, instead of loading every file or relying on memory of earlier reads.
+- **File Path**: `skills/agent-context-engineering/SKILL.md`
+
+## agent-regression-analysis
+- **Scope**: Use when an agent must identify what a code change could break, by finding its callers, public API changes, shared state, and the tests that cover the affected behavior, either before or after the change.
+- **File Path**: `skills/agent-regression-analysis/SKILL.md`
+
+## agent-task-planning
+- **Scope**: Use when breaking a requirement into ordered milestones before implementing it, so that each milestone has an exit condition that can be verified.
+- **File Path**: `skills/agent-task-planning/SKILL.md`
+
+## agent-technical-documentation
+- **Scope**: Use when an agent must write architecture or implementation documentation for a codebase, grounded in the code it has read, with file citations, explicit open questions, and no claims that the code does not support.
+- **File Path**: `skills/agent-technical-documentation/SKILL.md`
+
+## agent-verification-gates
+- **Scope**: Use when an agent is about to report a change as complete, fixed, or passing, so that the claim is backed by named checks that were actually run and whose results are reported as they came out.
+- **File Path**: `skills/agent-verification-gates/SKILL.md`
+
 ## android-accessibility
 - **Scope**: Use when improving app accessibility, ensuring WCAG compliance, or fixing TalkBack navigation for Android.
 - **File Path**: `skills/android-accessibility/SKILL.md`
@@ -13,6 +37,10 @@ You are an expert Android developer. When the user asks you to implement a speci
 ## android-adb-terminal
 - **Scope**: Use when interacting with Android emulators or physical devices via ADB (Android Debug Bridge).
 - **File Path**: `skills/android-adb-terminal/SKILL.md`
+
+## android-api-compatibility
+- **Scope**: Use when code calls Android APIs newer than the app's minSdk, when raising minSdk or targetSdk, or when fixing NewApi and ObsoleteSdkInt lint issues by guarding calls or choosing AndroidX and desugared alternatives.
+- **File Path**: `skills/android-api-compatibility/SKILL.md`
 
 ## android-appfunctions
 - **Scope**: Use when exposing app actions to AI agents and system assistants with AppFunctions (androidx.appfunctions): declaring functions and serializable types, registering the AppFunctionService, gating functions at runtime, and verifying them with adb. Experimental preview; check the version before you use it.
@@ -70,9 +98,17 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **Scope**: Use when creating custom UI components, charts, shaders, or hardware-accelerated drawing in Android with Jetpack Compose Canvas.
 - **File Path**: `skills/android-custom-drawing-canvas/SKILL.md`
 
+## android-debugging-expert
+- **Scope**: Use when diagnosing an Android crash, ANR, lifecycle bug, or coroutine or Flow failure, where the fix must start from logcat, stack traces, and a reproduction rather than trial-and-error code changes.
+- **File Path**: `skills/android-debugging-expert/SKILL.md`
+
 ## android-deep-links-app-links
 - **Scope**: Use when adding deep links, verified App Links, or custom URI schemes to an Android app, including intent filters, Navigation Compose deep links, assetlinks.json hosting, and link verification.
 - **File Path**: `skills/android-deep-links-app-links/SKILL.md`
+
+## android-dependency-audit
+- **Scope**: Use when auditing Gradle dependencies for outdated versions, known vulnerabilities, version conflicts, and unused libraries before a release or a dependency upgrade.
+- **File Path**: `skills/android-dependency-audit/SKILL.md`
 
 ## android-dependency-injection-hilt
 - **Scope**: Use when setting up or changing dependency injection in an Android app with Hilt: Application and Activity setup, ViewModel injection, modules, bindings, scopes, and Hilt tests.
@@ -97,6 +133,10 @@ You are an expert Android developer. When the user asks you to implement a speci
 ## android-enterprise-security
 - **Scope**: Use when hardening Android release builds against reverse engineering and tampering, covering R8 and ProGuard keep rules, root and tamper detection with the Play Integrity API, and removal of deprecated SafetyNet attestation calls.
 - **File Path**: `skills/android-enterprise-security/SKILL.md`
+
+## android-feature-implementation
+- **Scope**: Use when implementing a new Android feature end to end in an existing project: clarifying requirements, identifying affected modules, planning, implementing UI, domain, and data layers, adding tests, and verifying the build.
+- **File Path**: `skills/android-feature-implementation/SKILL.md`
 
 ## android-firebase-engagement
 - **Scope**: Use when adding Firebase Cloud Messaging push notifications, Crashlytics crash reporting, Firebase Analytics events, or Remote Config flags to an Android app.
@@ -178,6 +218,10 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **Scope**: Use when implementing background playback, audio focus, or Picture-in-Picture mode with Media3.
 - **File Path**: `skills/android-media3-exoplayer/SKILL.md`
 
+## android-modernization
+- **Scope**: Use when migrating an existing Android project to newer tooling or architecture, such as Java to Kotlin, XML to Jetpack Compose, RxJava to Coroutines and Flow, Dagger to Hilt, legacy architecture to Clean Architecture, or Gradle and Android Gradle Plugin upgrades, without changing app behavior.
+- **File Path**: `skills/android-modernization/SKILL.md`
+
 ## android-motion-animations
 - **Scope**: Use when creating advanced Compose animations, shared element transitions, or physics-based motions for Android.
 - **File Path**: `skills/android-motion-animations/SKILL.md`
@@ -214,9 +258,25 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **Scope**: Use when implementing in-app products or subscriptions with the Google Play Billing Library, including connection, product queries, purchase flow, acknowledgment, consumption, restore, and server verification.
 - **File Path**: `skills/android-play-billing/SKILL.md`
 
+## android-privacy-compliance
+- **Scope**: Use when auditing or implementing privacy and data protection in an Android app: sensitive data storage, permission scope, logging of personal data, backup and export exposure, data leakage, and alignment of the Play Data safety form with the app's actual behavior.
+- **File Path**: `skills/android-privacy-compliance/SKILL.md`
+
+## android-process-lifecycle
+- **Scope**: Use when state must survive activity recreation or process death, when choosing between ViewModel, SavedStateHandle, rememberSaveable, and persistent storage, or when testing how the app restores after the system kills it in the background.
+- **File Path**: `skills/android-process-lifecycle/SKILL.md`
+
 ## android-rag-local
 - **Scope**: Use when implementing local Retrieval-Augmented Generation using Room and vector embeddings.
 - **File Path**: `skills/android-rag-local/SKILL.md`
+
+## android-release-readiness
+- **Scope**: Use when preparing an Android app release for Google Play, checking version codes, release signing, release build behavior, native library alignment, staged rollout, and the crash, ANR, and privacy checks that must pass before upload.
+- **File Path**: `skills/android-release-readiness/SKILL.md`
+
+## android-repo-exploration
+- **Scope**: Use when starting work in an unfamiliar Android repository and you need to identify modules, dependencies, navigation, architecture, conventions, or how a feature flows across modules before making changes.
+- **File Path**: `skills/android-repo-exploration/SKILL.md`
 
 ## android-room-datastore
 - **Scope**: Use when implementing local persistence in Android with Room databases (entities, DAOs, migrations, Flow queries) or DataStore (Preferences and Proto) for settings and small structured data.
@@ -241,6 +301,10 @@ You are an expert Android developer. When the user asks you to implement a speci
 ## android-storage-media-access
 - **Scope**: Use when reading, picking, or saving user photos, videos, audio, and documents on Android, including the Photo Picker, MediaStore, scoped storage rules, and the Storage Access Framework.
 - **File Path**: `skills/android-storage-media-access/SKILL.md`
+
+## android-test-strategy
+- **Scope**: Use when deciding which layer of an Android app should test a behavior, which test tool fits each layer, how much coverage to aim for, and how to keep the suite fast and reliable enough to run on every pull request.
+- **File Path**: `skills/android-test-strategy/SKILL.md`
 
 ## android-tv-compose
 - **Scope**: Use when building an Android TV or Google TV app with Compose for TV (androidx.tv), including D-pad focus, remote navigation, TV-safe layouts, launcher setup, and moving a Leanback app to Compose.

@@ -30,6 +30,11 @@ Hardening Android apps against reverse engineering and runtime modifications.
 ### 2. Root & Tamper Detection
 - **Pattern**: Use Google Play Integrity API instead of hand-written root-checking scripts that look for `su` binaries.
 
+### 3. Shrinking and Obfuscation
+
+- **Pattern**: Enable `isMinifyEnabled = true` and `isShrinkResources = true` for release. Shrinking removes unused code and resources, which also reduces the app's size.
+- **Limit**: Obfuscation raises the cost of reading the code. It does not protect secrets. Never ship API keys or signing material in the app; keep secrets on the server.
+
 ## 🚧 Critical Anti-Hallucination Guards
 - **Trap**: Do NOT use outdated SafetyNet APIs. SafetyNet is deprecated. Use Play Integrity API.
 

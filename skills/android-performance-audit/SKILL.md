@@ -52,6 +52,20 @@ Profile first, change code second, and re-measure with the same tool.
 - **Lazy Initialization**: Use `Lazy` or `Hilt` entry points to avoid unnecessary object creation during `Application.onCreate`.
 - **App Startup Library**: Utilize `androidx.startup` for organized component initialization.
 
+## 🔍 Memory Leak Diagnosis
+
+1. **Reproduce**: In the debug build, open and close the screen several times.
+2. **Read the LeakCanary trace**: It names the leaking object and the reference chain that keeps it alive. Fix the chain, not the symptom.
+3. **Heap dump fallback**: If LeakCanary reports nothing but memory still grows, capture a heap dump in the Memory Profiler and look for instances of the screen's classes after the screen has closed.
+
+Common causes:
+- A static field or singleton holding an `Activity`, `View`, or `Context`.
+- A listener, callback, or receiver that is registered and never unregistered.
+- A coroutine or `Handler` that outlives its owner.
+- A non-static inner class or lambda that captures the `Activity`.
+
+Don't declare a leak fixed from one run. Repeat the open-and-close cycle and confirm LeakCanary reports nothing.
+
 ## 📦 Memory Management Checklist
 
 - [ ] **Context Leaks**: Ensure no long-lived references to `Activity` context (use `ApplicationContext` if possible).
