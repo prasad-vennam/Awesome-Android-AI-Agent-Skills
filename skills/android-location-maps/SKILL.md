@@ -43,6 +43,7 @@ Location is sensitive data. Apps must gracefully handle denial of permissions an
       )
   }
   ```
+- **API key**: Declare the Maps key in `AndroidManifest.xml` inside `<application>` as `<meta-data android:name="com.google.android.geo.API_KEY" android:value="YOUR_API_KEY" />`. Inject the value from local properties or secrets, and never hardcode it in source.
 
 ## 🚧 Critical Anti-Hallucination Guards
 - **Trap**: Do not ask for `ACCESS_BACKGROUND_LOCATION` up front. Android explicitly rejects apps that do this. You must ask for Foreground location first, explain the need, and only then ask the user to elevate to Background location.

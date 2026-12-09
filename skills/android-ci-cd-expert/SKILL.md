@@ -30,7 +30,7 @@ A masterclass framework for configuring flawless Android CI/CD pipelines, automa
 
 ### 1. R8 Obfuscation & ProGuard Rules (Critical)
 
-- **Pattern**: R8 is enabled by default in release builds (`isMinifyEnabled = true`). It strips unused code and renames classes to single letters, which **will crash your app** if you use Reflection or JSON serialization (like Gson/Moshi) without proper rules.
+- **Pattern**: R8 is not enabled by default in release builds; set `isMinifyEnabled = true` explicitly in the release build type. It strips unused code and renames classes to single letters, which **will crash your app** if you use Reflection or JSON serialization (like Gson/Moshi) without proper rules.
 - **Implementation** (Architect's checklist for R8):
   1. **Data Models**: If using a local DB (Room) or Network API (Retrofit), you MUST add `@Keep` annotations to your Domain Models / DTOs, or add `-keep class com.example.model.** { *; }` to `proguard-rules.pro`.
   2. **JNI / C++**: If using NDK, you must keep native methods using `-keepclasseswithmembernames class * { native <methods>; }`.

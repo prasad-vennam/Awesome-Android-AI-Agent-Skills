@@ -25,14 +25,14 @@ Hardening Android apps against reverse engineering and runtime modifications.
 ## 🏗️ Core Rules / Pillars
 
 ### 1. ProGuard / R8 Rules
-- **Pattern**: Always explicitly keep domains, GSON/Moshi models, and JNI bridges. Use `-keepattributes *Annotation*`.
+- **Pattern**: Keep only the classes that reflection or JNI needs, using narrow rules for serialization models and JNI bridges. Avoid package-wide keeps. Use `-keepattributes *Annotation*`.
 
 ### 2. Root & Tamper Detection
 - **Pattern**: Use Google Play Integrity API instead of hand-written root-checking scripts that look for `su` binaries.
 
 ### 3. Shrinking and Obfuscation
 
-- **Pattern**: Enable `isMinifyEnabled = true` and `isShrinkResources = true` for release. Shrinking removes unused code and resources, which also reduces the app's size.
+- **Pattern**: Enable shrinking for release. On AGP 9.3 and higher, use `optimization { enable = true }`. Before 9.3, set `isMinifyEnabled = true` and `isShrinkResources = true`. Shrinking removes unused code and resources, which also reduces the app's size.
 - **Limit**: Obfuscation raises the cost of reading the code. It does not protect secrets. Never ship API keys or signing material in the app; keep secrets on the server.
 
 ## 🚧 Critical Anti-Hallucination Guards
@@ -40,7 +40,7 @@ Hardening Android apps against reverse engineering and runtime modifications.
 
 ## 🧪 Verification
 
-- [ ] **Keep rules**: Confirm domain models, GSON/Moshi models, and JNI bridges are explicitly kept, and `-keepattributes *Annotation*` is present in the ProGuard/R8 rules.
+- [ ] **Keep rules**: Confirm each keep rule is narrow and matches only classes that reflection or JNI needs. Confirm `-keepattributes *Annotation*` is present in the ProGuard/R8 rules.
 - [ ] **Release build**: Run `./gradlew assembleRelease` and confirm the app still runs and reflection-based serialization still works with R8 enabled.
 - [ ] **Integrity**: Run `grep -rn "SafetyNet" .` to find leftover SafetyNet references, and confirm root and tamper checks use the Play Integrity API.
 

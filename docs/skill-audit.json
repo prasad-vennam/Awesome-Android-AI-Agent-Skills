@@ -1,0 +1,1783 @@
+{
+  "generated_by": "scripts/merge_audit.py (outside repo)",
+  "scope": {
+    "skill_folders": 82,
+    "skills_audited": 82,
+    "note": "The brief said 65 skills; the repo has 82 skill folders. All 82 were audited."
+  },
+  "totals": {
+    "findings": 98,
+    "by_status": {
+      "pass": 42,
+      "needs-fix": 40
+    },
+    "by_severity": {
+      "low": 37,
+      "medium": 56,
+      "high": 5
+    },
+    "by_type": {
+      "incorrect_recommendation": 44,
+      "missing_reference": 19,
+      "outdated_api": 15,
+      "compatibility": 13,
+      "overlap": 7
+    },
+    "verified_against_upstream": 39,
+    "model_knowledge_only": 59
+  },
+  "validation_problems": [
+    "android-edge-to-edge-predictive-back:19 verified=true but evidence not found: '/tmp/audit/overlap.txt maps this skill to system/edge-to-edge and navigation/navigation-event'; downgraded",
+    "android-enterprise-security:17 verified=true but evidence not found: '/tmp/audit/overlap.txt maps this skill to security/android-permissions-security and security/android-intent-security'; downgraded",
+    "android-gemini-nano:77 verified=true but evidence not found: '/tmp/audit/overlap.txt maps this skill to device-ai/ml-kit-genai-prompt-api and device-ai/ml-kit-genai-decision'; downgraded",
+    "android-media-and-image-expert:80 verified=true but evidence not found: 'model knowledge'; downgraded",
+    "android-media3-exoplayer:3 verified=true but evidence not found: 'model knowledge'; downgraded"
+  ],
+  "skills": [
+    {
+      "skill": "agent-codebase-navigation",
+      "category": "ai-native",
+      "file": "skills/agent-codebase-navigation/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "agent-context-engineering",
+      "category": "ai-native",
+      "file": "skills/agent-context-engineering/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "agent-regression-analysis",
+      "category": "ai-native",
+      "file": "skills/agent-regression-analysis/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "agent-task-planning",
+      "category": "ai-native",
+      "file": "skills/agent-task-planning/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "agent-technical-documentation",
+      "category": "ai-native",
+      "file": "skills/agent-technical-documentation/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "agent-verification-gates",
+      "category": "ai-native",
+      "file": "skills/agent-verification-gates/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-accessibility",
+      "category": "accessibility",
+      "file": "skills/android-accessibility/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "low",
+          "line": 66,
+          "claim": "Dynamic Type: Ensure layouts resize correctly for large font scales (@PreviewFontScales).",
+          "issue": "Dynamic Type is the iOS term. On Android the same behavior is controlled by the user's font scale setting, and sp text sizes are what respond to it.",
+          "suggested_fix": "Rename the bullet to Font scale and keep the @PreviewFontScales guidance.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-adaptive-layouts",
+      "category": "ui-ux",
+      "file": "skills/android-adaptive-layouts/SKILL.md",
+      "overlap_upstream": [
+        "jetpack-compose/adaptive"
+      ],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 49,
+          "claim": "Convert ModalBottomSheet (Phone) into NavigationDrawer or ModalNavigationDrawer (Tablet).",
+          "issue": "The upstream adaptive guide replaces the Scaffold that holds the navigation bar with NavigationSuiteScaffold and supplies navigationItems, so the navigation area adapts to the window size (bar, rail, or drawer). Swapping a modal sheet for a drawer on tablets is not the upstream pattern and points readers away from the navigation-area component.",
+          "suggested_fix": "Replace the rule with NavigationSuiteScaffold guidance: the navigation area adapts by window size class, and the modal sheet is not a navigation container.",
+          "evidence": "/tmp/android-skills/jetpack-compose/adaptive/SKILL.md lines 116-117",
+          "verified": true
+        },
+        {
+          "type": "missing_reference",
+          "severity": "low",
+          "line": 41,
+          "claim": "Use calculateWindowSizeClass() to decide which UI to show.",
+          "issue": "The skill names calculateWindowSizeClass() but not the artifact that provides it (androidx.compose.material3:material3-window-size-class), so the call cannot be added from this text alone.",
+          "suggested_fix": "Name the dependency next to the function, and note the experimental opt-in for the adaptive APIs on line 42.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-adb-terminal",
+      "category": "operations",
+      "file": "skills/android-adb-terminal/SKILL.md",
+      "overlap_upstream": [
+        "devtools/android-cli"
+      ],
+      "status": "pass",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "low",
+          "line": 51,
+          "claim": "Unlock Device: adb shell input keyevent 82",
+          "issue": "The command table lists keyevent 82 as an unlock command with no caveat. Line 85 later says it is not a reliable unlock on PIN, pattern, or password devices, so the table is misleading on its own.",
+          "suggested_fix": "Label the row as wake or dismiss a swipe lock only, and cross-reference the caveat on line 85.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-api-compatibility",
+      "category": "core-android",
+      "file": "skills/android-api-compatibility/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-appfunctions",
+      "category": "ai-native",
+      "file": "skills/android-appfunctions/SKILL.md",
+      "overlap_upstream": [
+        "device-ai/appfunctions"
+      ],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "outdated_api",
+          "severity": "medium",
+          "line": 115,
+          "claim": "@AppFunctionDeclaration(isEnabled = false, isDescribedByKDoc = true)",
+          "issue": "The upstream migration guide records the removal of AppFunctionMetadata.isEnabled in 1.0.0-alpha11, replaced by AppFunctionManager.getAppFunctionStates. The guide does not confirm that the isEnabled parameter on @AppFunctionDeclaration still exists, so the sample may not compile against the current library.",
+          "suggested_fix": "Check the isEnabled parameter against the androidx.appfunctions 1.0.0-rc01 API. If it was removed, drop it and read function state with AppFunctionManager.getAppFunctionStates.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-automotive-apps",
+      "category": "hardware-form-factors",
+      "file": "skills/android-automotive-apps/SKILL.md",
+      "overlap_upstream": [
+        "cars/android-for-cars-parked-apps"
+      ],
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-background-execution",
+      "category": "core-android",
+      "file": "skills/android-background-execution/SKILL.md",
+      "overlap_upstream": [],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "outdated_api",
+          "severity": "high",
+          "line": 114,
+          "claim": "Guiderail: Check canScheduleExactAlarms() before you schedule an exact alarm.",
+          "issue": "AlarmManager.canScheduleExactAlarms() was added in API 31, but the skill is scoped to API 30 and above (lines 3 and 19) and the guidance has no SDK_INT check. On API 30 the call fails with NoSuchMethodError or a NewApi lint error.",
+          "suggested_fix": "Guard the call with Build.VERSION.SDK_INT >= Build.VERSION_CODES.S (or @RequiresApi(31)), and state that on API 30 exact alarms need no runtime check.",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "missing_reference",
+          "severity": "medium",
+          "line": 113,
+          "claim": "Pattern: Use setExactAndAllowWhileIdle() only for high-precision needs.",
+          "issue": "The skill never names the SCHEDULE_EXACT_ALARM permission or its manifest declaration. On API 31 and above that permission is what the canScheduleExactAlarms() guard on line 114 checks, so the guidance is incomplete.",
+          "suggested_fix": "Add the SCHEDULE_EXACT_ALARM manifest declaration, and mention USE_EXACT_ALARM for alarm-clock and calendar apps.",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 97,
+          "claim": "NotificationCompat.Builder(this, CHANNEL_ID)",
+          "issue": "CHANNEL_ID is never defined and the snippet never creates a NotificationChannel. On API 26 and above an unknown or missing channel can stop the notification from showing or cause startForeground to fail, so following the snippet as written does not produce a working foreground service.",
+          "suggested_fix": "Define CHANNEL_ID and create the NotificationChannel (for example in Application or before startForeground) before the service starts.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-bluetooth-ble",
+      "category": "hardware-form-factors",
+      "file": "skills/android-bluetooth-ble/SKILL.md",
+      "overlap_upstream": [],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "missing_reference",
+          "severity": "medium",
+          "line": 26,
+          "claim": "Use BLUETOOTH_CONNECT and BLUETOOTH_SCAN permissions in the manifest.",
+          "issue": "Line 17 covers GATT servers, but the permission list omits BLUETOOTH_ADVERTISE, which is required to advertise as a peripheral (BluetoothLeAdvertiser). A GATT-server implementation that follows this list will fail to start advertising.",
+          "suggested_fix": "Add BLUETOOTH_ADVERTISE to the manifest and to the permission-request flow for peripheral mode.",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "compatibility",
+          "severity": "medium",
+          "line": 24,
+          "claim": "The Android 12+ Permission Shift: Use BLUETOOTH_CONNECT and BLUETOOTH_SCAN.",
+          "issue": "The section gives only the Android 12 and later permissions and never states minSdk or the pre-12 path. Devices at API 30 and below need BLUETOOTH and BLUETOOTH_ADMIN, with maxSdkVersion set, and location permission for scanning. The skill does not cover those devices.",
+          "suggested_fix": "Add the pre-12 permission set with maxSdkVersion, state the minSdk the BLE code supports, and note that location is still required for scanning below API 31.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-build-verification",
+      "category": "quality",
+      "file": "skills/android-build-verification/SKILL.md",
+      "overlap_upstream": null,
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "outdated_api",
+          "severity": "medium",
+          "line": 64,
+          "claim": "'Hilt Error': Ensure the @AndroidEntryPoint or @Module classes have the correct annotations and that `kapt` is active.",
+          "issue": "Assumes Hilt is processed by kapt. Upstream recommends KSP over KAPT for Hilt, so for a KSP project this check points the user back to kapt and does not help diagnose the error.",
+          "suggested_fix": "Tell the user to check which processor the module applies (ksp for the Hilt compiler, or kapt only if the module still uses it), and recommend KSP.",
+          "evidence": "migration/ios-to-android/references/dependency-injection-hilt.md:9-10 and :182",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "skill": "android-camerax-mlkit",
+      "category": "ai-native",
+      "file": "skills/android-camerax-mlkit/SKILL.md",
+      "overlap_upstream": [
+        "camera/camerax"
+      ],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 27,
+          "claim": "Pipe the `ImageProxy` directly to an `InputImage` for ML Kit, ensuring you call `imageProxy.close()` inside the `.addOnCompleteListener`.",
+          "issue": "Teaches hand-wired ImageProxy to InputImage plumbing for ML Kit. Upstream recommends MlKitAnalyzer for ML Kit barcode, face, and text analysis. The manual path duplicates that work and is easy to get wrong when close() is missed.",
+          "suggested_fix": "Recommend MlKitAnalyzer on a CameraX ImageAnalysis use case bound to the lifecycle. Keep manual InputImage wiring as a fallback only, and keep the close() rule.",
+          "evidence": "camera/camerax/SKILL.md:101; camera/camerax/references/modern-apis.md:8; camera/camerax/references/camera2-to-camerax.md:233-234",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "skill": "android-ci-cd-expert",
+      "category": "devops",
+      "file": "skills/android-ci-cd-expert/SKILL.md",
+      "overlap_upstream": null,
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 33,
+          "claim": "R8 is enabled by default in release builds (`isMinifyEnabled = true`).",
+          "issue": "Minification is not on by default. The release build type must set isMinifyEnabled = true explicitly. Stating it as a default hides the setting the user has to change.",
+          "suggested_fix": "State that release minification must be enabled explicitly with isMinifyEnabled = true, then verify it in the release build.",
+          "evidence": "performance/r8-analyzer/references/android/topic/performance/app-optimization/enable-app-optimization.md:106",
+          "verified": true
+        },
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 35,
+          "claim": "you MUST add `@Keep` annotations to your Domain Models / DTOs, or add `-keep class com.example.model.** { *; }` to `proguard-rules.pro`.",
+          "issue": "Overbroad and not required. Room and Retrofit do not need @Keep on DTOs, and reflection-based serializers need rules only for the classes they reflect on. A package-wide keep disables shrinking for every class in that package.",
+          "suggested_fix": "Add keep rules only for classes that reflection reaches, and rely on library consumer rules where they exist. Confirm with a release build.",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "outdated_api",
+          "severity": "low",
+          "line": 47,
+          "claim": "ALWAYS use `gradle/actions/setup-gradle@v3` to cache dependencies and speed up CI drastically.",
+          "issue": "Pins a major version of the Gradle setup action without a currency check. A newer major version of the action may exist.",
+          "suggested_fix": "Check the current major version of gradle/actions/setup-gradle on the GitHub Marketplace before pinning, and avoid a hard ALWAYS rule on one major version.",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "incorrect_recommendation",
+          "severity": "low",
+          "line": 59,
+          "claim": "echo \"${{ secrets.KEYSTORE_BASE64 }}\" | base64 --decode > app/keystore.jks",
+          "issue": "Expands the secret directly into the script text, which can leak into logs and breaks on special characters. Passing it through an env: entry is the safer pattern.",
+          "suggested_fix": "Set env: KEYSTORE_BASE64 from the secret on the step, and run printf '%s' \"$KEYSTORE_BASE64\" | base64 --decode > app/keystore.jks.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-clean-architecture",
+      "category": "architecture",
+      "file": "skills/android-clean-architecture/SKILL.md",
+      "overlap_upstream": null,
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "outdated_api",
+          "severity": "medium",
+          "line": 38,
+          "claim": "Use **Compose Navigation** (Navigation 2.8.0+) with type-safe routes defined as `@Serializable` objects or classes.",
+          "issue": "Presents Navigation 2.8.0 as the default. Upstream documents Navigation 3 as the successor, with a migration guide from Navigation 2, and this skill does not mention it.",
+          "suggested_fix": "Mention Navigation 3 as the current option and link to android-navigation-3. Keep the 2.8.0 type-safe routes as the path for existing Navigation 2 apps.",
+          "evidence": "navigation/navigation-3/references/android/guide/navigation/navigation-3/migration-guide.md:13; navigation/navigation-3/references/android/guide/navigation/type-safe-destinations.md:10",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "skill": "android-code-review-expert",
+      "category": "quality",
+      "file": "skills/android-code-review-expert/SKILL.md",
+      "overlap_upstream": null,
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 57,
+          "claim": "Are domain models marked `@Stable` or `@Immutable`?",
+          "issue": "@Stable and @Immutable are Compose runtime annotations. Domain models should not depend on Compose, and android-clean-architecture (line 42) keeps the domain layer free of Android and Compose dependencies, so this check asks for a layering violation.",
+          "suggested_fix": "Ask whether UI state models in the presentation layer are stable. Leave domain models free of Compose annotations.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-compose-design-system",
+      "category": "ui-ux",
+      "file": "skills/android-compose-design-system/SKILL.md",
+      "overlap_upstream": null,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-compose-ui-testing",
+      "category": "testing",
+      "file": "skills/android-compose-ui-testing/SKILL.md",
+      "overlap_upstream": "testing/testing-setup",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-connectivity",
+      "category": "core-android",
+      "file": "skills/android-connectivity/SKILL.md",
+      "overlap_upstream": null,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-coroutines-expert",
+      "category": "performance",
+      "file": "skills/android-coroutines-expert/SKILL.md",
+      "overlap_upstream": null,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-custom-drawing-canvas",
+      "category": "ui-ux",
+      "file": "skills/android-custom-drawing-canvas/SKILL.md",
+      "overlap_upstream": null,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-debugging-expert",
+      "category": "quality",
+      "file": "skills/android-debugging-expert/SKILL.md",
+      "overlap_upstream": "profilers/android-profiler, performance/anr-audit-and-fix",
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 82,
+          "claim": "An unawaited `async` fails silently.",
+          "issue": "Too broad. An unawaited async inside a regular scope cancels its parent as soon as it fails, so the failure is loud. It is silent only under a SupervisorJob or supervisorScope, which can hide a crash path during debugging.",
+          "suggested_fix": "State the rule precisely: an async failure cancels the parent unless the scope is a supervisor scope. In a supervisor scope the error stays in the Deferred until await() is called.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-deep-links-app-links",
+      "category": "integrations",
+      "file": "skills/android-deep-links-app-links/SKILL.md",
+      "overlap_upstream": null,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-dependency-audit",
+      "category": "quality",
+      "file": "skills/android-dependency-audit/SKILL.md",
+      "overlap_upstream": null,
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-dependency-injection-hilt",
+      "category": "architecture",
+      "file": "skills/android-dependency-injection-hilt/SKILL.md",
+      "overlap_upstream": null,
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 93,
+          "claim": "`@AndroidEntryPoint` works on Activities, Fragments, Services, BroadcastReceivers, and Workers (through `@HiltWorker`).",
+          "issue": "@AndroidEntryPoint does not apply to Workers. Hilt injects Workers through @HiltWorker with an @AssistedInject constructor and HiltWorkerFactory, so the line mixes two mechanisms.",
+          "suggested_fix": "Remove Workers from the @AndroidEntryPoint list. Document Workers separately with @HiltWorker, @AssistedInject, and HiltWorkerFactory.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-design-system-m3",
+      "category": "ui-ux",
+      "file": "skills/android-design-system-m3/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "low",
+          "line": 92,
+          "claim": "Elevation: use Surface or surfaceColorAtElevation() instead of shadow modifiers for modern translucent effects.",
+          "issue": "Modifier.shadow is not specific to M2, and surfaceColorAtElevation() produces a tonal color overlay rather than a shadow. The contrast drawn between shadow and tonal elevation is overstated.",
+          "suggested_fix": "State that M3 uses tonal elevation (surfaceColorAtElevation or Surface tonalElevation) for surface color, and that Modifier.shadow still draws a real shadow and is valid when a shadow is wanted.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-design-to-code",
+      "category": "ui-ux",
+      "file": "skills/android-design-to-code/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "low",
+          "line": 59,
+          "claim": "In Android, use Modifier.shadow() with a high elevation for M2, or use MaterialTheme.colorScheme.surfaceColorAtElevation() for modern M3 designs.",
+          "issue": "Modifier.shadow is not an M2-only API, and surfaceColorAtElevation() is a tonal color, not a shadow. The M2/M3 split is misleading when matching a design's soft shadows.",
+          "suggested_fix": "Explain that shadows come from Modifier.shadow (or Surface elevation) and that surfaceColorAtElevation only tints the surface. Advise matching the design's shadow parameters with Modifier.shadow and the tonal color separately.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-detekt-expert",
+      "category": "quality",
+      "file": "skills/android-detekt-expert/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-edge-to-edge-predictive-back",
+      "category": "ui-ux",
+      "file": "skills/android-edge-to-edge-predictive-back/SKILL.md",
+      "overlap_upstream": [
+        "system/edge-to-edge",
+        "navigation/navigation-event"
+      ],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "high",
+          "line": 109,
+          "claim": "WindowInsets.safeDrawing includes the IME only when you add imePadding(). Don't assume the keyboard is covered by safeDrawing.",
+          "issue": "Upstream treats WindowInsets.safeDrawing as covering the keyboard. The upstream file says contentWindowInsets = WindowInsets.safeDrawing is the RIGHT pattern because contentWindowInsets contains IME insets. Following this line leads developers to add redundant imePadding or to distrust a correct inset setup.",
+          "suggested_fix": "Replace with: WindowInsets.safeDrawing includes the IME (keyboard) insets. Use Scaffold(contentWindowInsets = WindowInsets.safeDrawing) for screen-wide handling, and add imePadding() only for an element that needs its own keyboard offset and is not covered by the parent insets.",
+          "evidence": "/tmp/android-skills/system/edge-to-edge/SKILL.md lines 119 and 125: 'RIGHT because contentWindowInsets contains IME insets' with Scaffold(contentWindowInsets = WindowInsets.safeDrawing)",
+          "verified": true
+        },
+        {
+          "type": "missing_reference",
+          "severity": "medium",
+          "line": 102,
+          "claim": "Guiderail: route back events through Navigation 3 or the navigation-event library rather than mixing handlers.",
+          "issue": "The skill does not give the navigation-event setup requirements. Upstream requires compileSdk 36 or higher for the navigation-event Compose path and provides NavigationBackHandler. Without these, the recommendation cannot be applied as written on a project targeting an older compileSdk.",
+          "suggested_fix": "Add: navigation-event requires compileSdk 36 or higher. Show NavigationBackHandler as the Compose entry point and link to the navigation-event setup guide.",
+          "evidence": "/tmp/android-skills/navigation/navigation-event/SKILL.md line 38 ('If compileSdk is lower than 36, set it to 36 or higher'); /tmp/android-skills/navigation/navigation-event/references/android/guide/navigation/navigation-event/setup.md line 26 (compileSdk = \"36\")",
+          "verified": true
+        },
+        {
+          "type": "outdated_api",
+          "severity": "low",
+          "line": 80,
+          "claim": "On Android 14 and 15, android:enableOnBackInvokedCallback=\"true\" is required for the predictive back animations.",
+          "issue": "Version-specific default behavior is stated from memory. Upstream was not checked for this claim, and the opt-in status has changed across Android releases.",
+          "suggested_fix": "Check the Android 14, 15, and 16 predictive back release notes and state the default for each API level. Keep the manifest opt-in as a recommendation for apps that still support older releases.",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "missing_reference",
+          "severity": "low",
+          "line": 93,
+          "claim": "PredictiveBackHandler(enabled = showDetail) { progress: Flow<BackEventCompat> -> ... } is the animated back pattern.",
+          "issue": "The snippet is not checked against upstream guidance. Upstream routes Compose back handling through the navigation-event library, so this snippet has no upstream reference and may diverge from it.",
+          "suggested_fix": "Cite the predictive back guide and the navigation-event handle-back guide next to the snippet, and note which API the upstream recommends for new Compose code.",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "overlap",
+          "severity": "low",
+          "line": 19,
+          "claim": "Patterns for edge-to-edge and predictive back, covering insets and back handling.",
+          "issue": "Duplicates the scope of the upstream system/edge-to-edge and navigation/navigation-event skills, which are more complete and kept current upstream.",
+          "suggested_fix": "Narrow this skill to a checklist, and link to system/edge-to-edge and navigation/navigation-event for setup and migration details.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-enterprise-security",
+      "category": "security",
+      "file": "skills/android-enterprise-security/SKILL.md",
+      "overlap_upstream": [
+        "security/android-permissions-security",
+        "security/android-intent-security"
+      ],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 28,
+          "claim": "Always explicitly keep domains, GSON/Moshi models, and JNI bridges. Use -keepattributes *Annotation*.",
+          "issue": "A blanket instruction to keep whole model and domain packages adds broad package-wide keep rules, which the upstream r8-analyzer skill targets for removal. Library consumer rules already cover Gson and Moshi in many cases, so these rules duplicate them.",
+          "suggested_fix": "Keep the minimum needed. Rely on library consumer rules where they exist, add narrow rules for classes that reflection actually reaches, and keep JNI bridges by their exact native method signatures. Check the result with R8 reports before adding package-wide keeps.",
+          "evidence": "/tmp/android-skills/performance/r8-analyzer/SKILL.md (description and rule guidance on broad package-wide keep rules and subsumed library rules)",
+          "verified": true
+        },
+        {
+          "type": "outdated_api",
+          "severity": "medium",
+          "line": 35,
+          "claim": "Enable isMinifyEnabled = true and isShrinkResources = true for release.",
+          "issue": "On AGP 9.3 and higher, upstream uses the optimization { enable = true } DSL block and advises against switching back to isMinifyEnabled or isShrinkResources. The legacy flags are still valid before 9.3.",
+          "suggested_fix": "Show optimization { enable = true } for AGP 9.3 and higher, and keep isMinifyEnabled and isShrinkResources as the pre-9.3 path with a version note.",
+          "evidence": "/tmp/android-skills/performance/r8-analyzer/references/CONFIGURATION.md lines 11-16 (AGP 9.3+ optimization { enable = true } block; do not recommend switching back to isMinifyEnabled or isShrinkResources)",
+          "verified": true
+        },
+        {
+          "type": "missing_reference",
+          "severity": "low",
+          "line": 31,
+          "claim": "Use Google Play Integrity API instead of hand-written root-checking scripts that look for su binaries.",
+          "issue": "The skill does not say that Play Integrity verdicts must be verified on a server. Client-only checks can be bypassed, and no upstream permissions-security reference covers this step.",
+          "suggested_fix": "Add: request the integrity token on the client, decrypt and verify the verdict on your server, and do not treat a client-side result as authoritative.",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "overlap",
+          "severity": "low",
+          "line": 17,
+          "claim": "Hardening Android apps against reverse engineering and runtime modifications.",
+          "issue": "Overlaps the upstream permissions-security and intent-security skills on component and IPC hardening, and the scope is only partly distinct.",
+          "suggested_fix": "Link to security/android-permissions-security and security/android-intent-security, and limit this skill to R8, obfuscation, and integrity checks.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-feature-implementation",
+      "category": "development",
+      "file": "skills/android-feature-implementation/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-firebase-engagement",
+      "category": "integrations",
+      "file": "skills/android-firebase-engagement/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-gemini-nano",
+      "category": "ai-native",
+      "file": "skills/android-gemini-nano/SKILL.md",
+      "overlap_upstream": [
+        "device-ai/ml-kit-genai-prompt-api",
+        "device-ai/ml-kit-genai-decision"
+      ],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "outdated_api",
+          "severity": "medium",
+          "line": 31,
+          "claim": "// Dependency: com.google.mlkit:genai-prompt:1.0.0-beta5",
+          "issue": "Upstream get-started guidance pins com.google.mlkit:genai-prompt:1.0.0. The beta pin is stale. Line 77 repeats the beta version as the checked baseline, so it also needs updating.",
+          "suggested_fix": "Change the dependency to com.google.mlkit:genai-prompt:1.0.0, re-check the method names against the current docs, and update the note at line 77.",
+          "evidence": "/tmp/android-skills/device-ai/ml-kit-genai-prompt-api/references/get-started.md line 19 (implementation(\"com.google.mlkit:genai-prompt:1.0.0\"))",
+          "verified": true
+        },
+        {
+          "type": "missing_reference",
+          "severity": "medium",
+          "line": 34,
+          "claim": "val generativeModel = Generation.getClient() with no lifecycle cleanup.",
+          "issue": "The client is created but never released. Upstream says to release ML Kit instances by calling close() when the Activity or owner is destroyed. Omitting this risks holding the model client after the owner is destroyed.",
+          "suggested_fix": "Add a lifecycle hook (for example DisposableEffect or onDestroy) that calls generativeModel.close().",
+          "evidence": "/tmp/android-skills/device-ai/ml-kit-genai-prompt-api/SKILL.md line 48 ('Release ML Kit instances by calling close()') and line 57 (generativeModel.close())",
+          "verified": true
+        },
+        {
+          "type": "compatibility",
+          "severity": "low",
+          "line": 31,
+          "claim": "Dependency snippet presented with no platform requirement.",
+          "issue": "Upstream states the API requires Android API level 26 or higher. The skill omits the minSdk requirement, so it can be added to projects that cannot run it.",
+          "suggested_fix": "Add: This API requires Android API level 26 or higher. Check minSdk before adding the dependency.",
+          "evidence": "/tmp/android-skills/device-ai/ml-kit-genai-prompt-api/references/get-started.md line 15 ('This API requires Android API level 26 or higher.')",
+          "verified": true
+        },
+        {
+          "type": "overlap",
+          "severity": "low",
+          "line": 77,
+          "claim": "Class, method, and constant names were checked against the ML Kit Prompt API docs.",
+          "issue": "Duplicates the upstream device-ai/ml-kit-genai-prompt-api and ml-kit-genai-decision skills, which are the maintained source for these APIs.",
+          "suggested_fix": "Link to device-ai/ml-kit-genai-prompt-api and device-ai/ml-kit-genai-decision, and keep only the Gemini Nano specific guidance here.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-google-workspace-expert",
+      "category": "integrations",
+      "file": "skills/android-google-workspace-expert/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-gradle-expert",
+      "category": "development",
+      "file": "skills/android-gradle-expert/SKILL.md",
+      "overlap_upstream": [],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "compatibility",
+          "severity": "high",
+          "line": 36,
+          "claim": "gradle-wrapper.properties (8.4+), with distributionUrl set to gradle-8.4-bin at line 37.",
+          "issue": "AGP 9 requires Gradle 9. A project following this pin cannot upgrade to AGP 9 without changing the wrapper, and the guidance conflicts with the current AGP requirement.",
+          "suggested_fix": "Update the minimum to Gradle 9 and the sample distributionUrl to gradle-9.x-bin, or state the version pairs by AGP version.",
+          "evidence": "/tmp/android-skills/build-system/agp/agp-9-upgrade/references/paparazzi-gradle-9.md line 5 ('Gradle 9 is required by AGP 9.')",
+          "verified": true
+        },
+        {
+          "type": "outdated_api",
+          "severity": "medium",
+          "line": 65,
+          "claim": "Sample libs.versions.toml declares the android-app plugin at version 8.3.0.",
+          "issue": "The sample pins an AGP 8.x version that does not match the AGP 9 requirement in upstream. Copying it produces a build that cannot use AGP 9 features or Gradle 9.",
+          "suggested_fix": "Update the sample to an AGP 9.x version and align the Gradle wrapper with it.",
+          "evidence": "/tmp/android-skills/build-system/agp/agp-9-upgrade/references/paparazzi-gradle-9.md line 5 (Gradle 9 is required by AGP 9)",
+          "verified": true
+        },
+        {
+          "type": "outdated_api",
+          "severity": "medium",
+          "line": 93,
+          "claim": "Release build examples set isMinifyEnabled = true (repeated at line 125).",
+          "issue": "On AGP 9.3 and higher, upstream uses the optimization { enable = true } DSL and advises against switching back to isMinifyEnabled. The examples do not mention the newer block.",
+          "suggested_fix": "Add the optimization { enable = true } example for AGP 9.3 and higher, and keep the legacy flags as the pre-9.3 path with a version note.",
+          "evidence": "/tmp/android-skills/performance/r8-analyzer/references/CONFIGURATION.md lines 11-16 and 24 (optimization { enable = true }; do not recommend switching back to isMinifyEnabled)",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "skill": "android-hardware-testing",
+      "category": "testing",
+      "file": "skills/android-hardware-testing/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-health-connect",
+      "category": "integrations",
+      "file": "skills/android-health-connect/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": [
+        {
+          "type": "compatibility",
+          "severity": "low",
+          "line": 33,
+          "claim": "Health Connect client dependency listed without a pinned version.",
+          "issue": "An unpinned androidx.health.connect client dependency makes builds non-reproducible and can pick up an API change without notice.",
+          "suggested_fix": "Pin a specific androidx.health.connect:connect-client version and note where to check for the current release.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-in-app-updates-review",
+      "category": "operations",
+      "file": "skills/android-in-app-updates-review/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": [
+        {
+          "type": "missing_reference",
+          "severity": "low",
+          "line": 59,
+          "claim": "InstallStateUpdatedListener is registered in onStart and unregistered in onStop.",
+          "issue": "This lifecycle guidance is not backed by a reference, so it cannot be confirmed against the Play In-App Updates docs.",
+          "suggested_fix": "Cite the Play In-App Updates guide for listener lifecycle, or note that the placement is a recommended pattern and not a documented requirement.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-jetpack-compose",
+      "category": "development",
+      "file": "skills/android-jetpack-compose/SKILL.md",
+      "overlap_upstream": [
+        "jetpack-compose/jetpack-compose-performance"
+      ],
+      "status": "pass",
+      "findings": [
+        {
+          "type": "outdated_api",
+          "severity": "low",
+          "line": 73,
+          "claim": "derivedStateOf: Use when a state depends on another state that changes frequently (e.g., scroll position).",
+          "issue": "On Compose 1.13 and higher, upstream prefers computedStateOf for this case. The skill still presents derivedStateOf as the default choice.",
+          "suggested_fix": "Describe computedStateOf for Compose 1.13+, and keep derivedStateOf for earlier versions or where caching is needed.",
+          "evidence": "/tmp/android-skills/jetpack-compose/jetpack-compose-performance/references/state-and-stability.md lines 303-335 (Use computedStateOf versus derivedStateOf, Compose 1.13+)",
+          "verified": true
+        },
+        {
+          "type": "missing_reference",
+          "severity": "low",
+          "line": 75,
+          "claim": "LazyColumn items keyed for stability, with no contentType guidance.",
+          "issue": "Upstream says to provide a stable key and a contentType for all items. The skill mentions keys only, so mixed-type lists miss the recycling benefit.",
+          "suggested_fix": "Add contentType to items() calls with mixed item types, and cite the lazy-layouts guidance.",
+          "evidence": "/tmp/android-skills/jetpack-compose/jetpack-compose-performance/references/lazy-layouts.md lines 14-19 ('Always provide a stable key and a contentType for all items')",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "skill": "android-kmp-compose-ui",
+      "category": "cross-platform",
+      "file": "skills/android-kmp-compose-ui/SKILL.md",
+      "overlap_upstream": [],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 27,
+          "claim": "",
+          "issue": "Says WindowInsets requires expect/actual to bridge iOS SafeArea and Android WindowInsets; the insets APIs are available in commonMain, so an expect/actual bridge is not required for them.",
+          "suggested_fix": "",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-kmp-platform-channels",
+      "category": "cross-platform",
+      "file": "skills/android-kmp-platform-channels/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "low",
+          "line": 29,
+          "claim": "",
+          "issue": "Calls Skie or CompletionHandler the default Swift mapping for StateFlow and suspend functions; SKIE is an optional Gradle plugin, and the default is completion-handler signatures.",
+          "suggested_fix": "",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-kmp-shared",
+      "category": "architecture",
+      "file": "skills/android-kmp-shared/SKILL.md",
+      "overlap_upstream": [],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "compatibility",
+          "severity": "high",
+          "line": 68,
+          "claim": "",
+          "issue": "The kotlin { androidTarget() } snippet has no plugin block. With AGP 9 built-in Kotlin, KMP Android library modules must use com.android.kotlin.multiplatform.library, and org.jetbrains.kotlin.multiplatform cannot be combined with com.android.library or com.android.application.",
+          "suggested_fix": "",
+          "evidence": "/tmp/android-skills/build-system/agp/agp-9-upgrade/references/android/build/migrate-to-built-in-kotlin.md",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "skill": "android-ktlint-formatting",
+      "category": "quality",
+      "file": "skills/android-ktlint-formatting/SKILL.md",
+      "overlap_upstream": [],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "missing_reference",
+          "severity": "medium",
+          "line": 54,
+          "claim": "",
+          "issue": "Gradle tasks ./gradlew ktlintCheck and ./gradlew ktlintFormat are given with no plugin setup, so they fail on a project that has not applied a ktlint Gradle plugin or Spotless.",
+          "suggested_fix": "",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-lint-and-quality",
+      "category": "quality",
+      "file": "skills/android-lint-and-quality/SKILL.md",
+      "overlap_upstream": [],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 53,
+          "claim": "",
+          "issue": "The build.gradle.kts example places lint { warningsAsErrors, abortOnError, xmlReport, htmlReport } at top level. Lint options belong inside the android { } block, so the snippet does not compile as written.",
+          "suggested_fix": "",
+          "evidence": "model knowledge",
+          "verified": false,
+          "reviewed_note": "Top-level lint {} may be valid for the standalone lint plugin. Not confirmed against upstream, so downgraded from high to medium."
+        },
+        {
+          "type": "missing_reference",
+          "severity": "medium",
+          "line": 60,
+          "claim": "",
+          "issue": "A top-level detekt { } block is given with no detekt Gradle plugin applied, and the config path is not explained.",
+          "suggested_fix": "",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-local-stt-tts",
+      "category": "ai-native",
+      "file": "skills/android-local-stt-tts/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": [
+        {
+          "type": "missing_reference",
+          "severity": "low",
+          "line": 34,
+          "claim": "",
+          "issue": "SpeechRecognizer.createSpeechRecognizer is shown without stating that the recognizer must be created and used on the main thread.",
+          "suggested_fix": "",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-localization-per-app-language",
+      "category": "ui-ux",
+      "file": "skills/android-localization-per-app-language/SKILL.md",
+      "overlap_upstream": [],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "compatibility",
+          "severity": "medium",
+          "line": 51,
+          "claim": "",
+          "issue": "Recommends AppCompatDelegate.setApplicationLocales and getApplicationLocales for below-Android-13 support but gives no AppCompat version pin; these APIs need AppCompat 1.6.0 or later.",
+          "suggested_fix": "",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-location-maps",
+      "category": "hardware-form-factors",
+      "file": "skills/android-location-maps/SKILL.md",
+      "overlap_upstream": [],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "missing_reference",
+          "severity": "medium",
+          "line": 29,
+          "claim": "",
+          "issue": "The maps-compose GoogleMap snippet never mentions the Maps SDK API key in the manifest or the Google Play services dependency it needs to render.",
+          "suggested_fix": "",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-macrobenchmark",
+      "category": "performance",
+      "file": "skills/android-macrobenchmark/SKILL.md",
+      "overlap_upstream": [],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 17,
+          "claim": "",
+          "issue": "Says Macrobenchmark automatically generates Baseline Profiles. Macrobenchmark measures; profile generation is a separate step, and the skill never names the generator.",
+          "suggested_fix": "",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "missing_reference",
+          "severity": "medium",
+          "line": 29,
+          "claim": "",
+          "issue": "The benchmark module guidance does not require a non-debuggable (release-like) target build; debuggable builds give misleading numbers.",
+          "suggested_fix": "",
+          "evidence": "/tmp/android-skills/jetpack-compose/jetpack-compose-performance/SKILL.md",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "skill": "android-maestro-e2e",
+      "category": "testing",
+      "file": "skills/android-maestro-e2e/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "low",
+          "line": 32,
+          "claim": "",
+          "issue": "Says the flow can install the app. The flow examples only launch an app that is already installed, so this is unsupported as written.",
+          "suggested_fix": "",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "incorrect_recommendation",
+          "severity": "low",
+          "line": 86,
+          "claim": "",
+          "issue": "Says Maestro does not see Compose semantics. Maestro reads the accessibility tree, which includes Compose text and semantics; only test-tag IDs need testTagsAsResourceId.",
+          "suggested_fix": "",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-media-and-image-expert",
+      "category": "ui-ux",
+      "file": "skills/android-media-and-image-expert/SKILL.md",
+      "overlap_upstream": [],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "outdated_api",
+          "severity": "medium",
+          "line": 56,
+          "claim": "",
+          "issue": "The Coil AsyncImage snippet gives no Coil version and no package note. Coil 3 moved to the coil3.* packages, so the imports break under a Coil 3 upgrade.",
+          "suggested_fix": "",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 80,
+          "claim": "",
+          "issue": "The basic ExoPlayer sample creates the player in remember with no release, which contradicts the skill's own rule at line 76 to release it in onDispose.",
+          "suggested_fix": "",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "overlap",
+          "severity": "low",
+          "line": 87,
+          "claim": "",
+          "issue": "Embeds PlayerView through AndroidView in a Compose UI. The upstream Media3 Cast guidance says not to use AndroidView in Compose UI and to use the Material3 Player composable.",
+          "suggested_fix": "",
+          "evidence": "/tmp/android-skills/media/media3-cast-integration/SKILL.md",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "skill": "android-media3-exoplayer",
+      "category": "core-android",
+      "file": "skills/android-media3-exoplayer/SKILL.md",
+      "overlap_upstream": [
+        "media/media3-cast-integration"
+      ],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "missing_reference",
+          "severity": "medium",
+          "line": 30,
+          "claim": "",
+          "issue": "Says background playback must use a MediaSession connected to a Foreground Service but never names MediaSessionService, the Media3 service that owns the session and foreground state.",
+          "suggested_fix": "",
+          "evidence": "/tmp/android-skills/media/media3-cast-integration/references/android/media/media3/cast/create-castplayer.md",
+          "verified": true
+        },
+        {
+          "type": "compatibility",
+          "severity": "medium",
+          "line": 30,
+          "claim": "",
+          "issue": "No Android 14+ foreground service type or permission guidance for media playback (foregroundServiceType mediaPlayback and FOREGROUND_SERVICE_MEDIA_PLAYBACK).",
+          "suggested_fix": "",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "missing_reference",
+          "severity": "medium",
+          "line": 3,
+          "claim": "",
+          "issue": "The description and intro (line 18) promise Picture-in-Picture, but the body has no PiP content, so the skill does not deliver what it claims.",
+          "suggested_fix": "",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "incorrect_recommendation",
+          "severity": "low",
+          "line": 34,
+          "claim": "",
+          "issue": "Says Media3 replaces the entire legacy MediaSessionCompat stack; this overstates the migration and should be scoped to MediaBrowserServiceCompat.",
+          "suggested_fix": "",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-modernization",
+      "category": "development",
+      "file": "skills/android-modernization/SKILL.md",
+      "overlap_upstream": [
+        "build-system/agp/agp-9-upgrade"
+      ],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "compatibility",
+          "severity": "high",
+          "line": 101,
+          "claim": "",
+          "issue": "The AGP upgrade order (Gradle, then AGP, then Kotlin and KSP) omits removing the org.jetbrains.kotlin.android plugin. AGP 9 applies built-in Kotlin, and the build fails with Cannot add extension with name 'kotlin' when that plugin is still applied.",
+          "suggested_fix": "",
+          "evidence": "/tmp/android-skills/build-system/agp/agp-9-upgrade/references/android/build/migrate-to-built-in-kotlin.md",
+          "verified": true
+        },
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 104,
+          "claim": "",
+          "issue": "Recommends ./gradlew clean assembleDebug after each step. The upstream AGP 9 guide says not to run clean when verifying changes; line 125 repeats the clean build.",
+          "suggested_fix": "",
+          "evidence": "/tmp/android-skills/build-system/agp/agp-9-upgrade/SKILL.md",
+          "verified": true
+        },
+        {
+          "type": "missing_reference",
+          "severity": "medium",
+          "line": 103,
+          "claim": "",
+          "issue": "Says to replace kapt with KSP for Room, Hilt, and Moshi without minimum versions. AGP 9 needs KSP 2.3.6 or higher and Hilt 2.59.2 or higher.",
+          "suggested_fix": "",
+          "evidence": "/tmp/android-skills/build-system/agp/agp-9-upgrade/SKILL.md",
+          "verified": true
+        },
+        {
+          "type": "overlap",
+          "severity": "medium",
+          "line": 98,
+          "claim": "",
+          "issue": "The AGP section does not route AGP 9 work to the agp-9-upgrade skill, and it skips the requirement to run the AGP Upgrade Assistant first when AGP is below 9. The overlap map lists this skill against agp-9-upgrade.",
+          "suggested_fix": "",
+          "evidence": "/tmp/android-skills/build-system/agp/agp-9-upgrade/SKILL.md",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "skill": "android-motion-animations",
+      "category": "ui-ux",
+      "file": "skills/android-motion-animations/SKILL.md",
+      "overlap_upstream": [],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 79,
+          "claim": "",
+          "issue": "Says shared-transition APIs first appear in stable Compose animation 1.7.0 but also says they are annotated @ExperimentalSharedTransitionApi and need an opt-in. Line 22 repeats the 'stable 1.7.0' claim. The two statements contradict each other.",
+          "suggested_fix": "",
+          "evidence": "/tmp/android-skills/jetpack-compose/jetpack-compose-performance/references/animation.md",
+          "verified": true
+        },
+        {
+          "type": "incorrect_recommendation",
+          "severity": "low",
+          "line": 89,
+          "claim": "",
+          "issue": "The accessibility checklist uses 'Reduce Motion', which is the iOS term. The Android setting is named 'Remove animations'.",
+          "suggested_fix": "",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-navigation-3",
+      "category": "architecture",
+      "file": "skills/android-navigation-3/SKILL.md",
+      "overlap_upstream": [
+        "navigation/navigation-3"
+      ],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 65,
+          "claim": "NavDisplay(backStack = ..., onBack = ..., entryProvider = entryProvider { entry<TaskList> {...} }) at lines 65-76",
+          "issue": "The upstream Navigation 3 migration guide passes NavDisplay(entries = navigationState.toEntries(entryProvider), onBack = ..., sceneStrategies = ...). The skill's backStack and entryProvider named parameters do not match that form. Line 98 already admits the NavDisplay named parameters are unverified.",
+          "suggested_fix": "Rewrite the NavDisplay example to use entries = navigationState.toEntries(entryProvider), onBack, and sceneStrategies as shown in the upstream migration guide, or link to the upstream guide instead of a hand-written signature.",
+          "evidence": "/tmp/android-skills/navigation/navigation-3/references/android/guide/navigation/navigation-3/migration-guide.md",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "skill": "android-navigation-expert",
+      "category": "architecture",
+      "file": "skills/android-navigation-expert/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": [
+        {
+          "type": "compatibility",
+          "severity": "low",
+          "line": 72,
+          "claim": "androidx.navigation:navigation-compose:2.8.+ and kotlinx-serialization-json with no version",
+          "issue": "A dynamic 2.8.+ wildcard makes builds non-reproducible and can pull in a Navigation release that the typed-route example does not match. The serialization dependency has no version at all.",
+          "suggested_fix": "Pin navigation-compose to a specific 2.8.x release from the version catalog, and pin kotlinx-serialization-json to a version compatible with the Kotlin version in use.",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "incorrect_recommendation",
+          "severity": "low",
+          "line": 86,
+          "claim": "Verification grep: grep -rn 'navigate(\"' --include=*.kt .",
+          "issue": "The grep finds only navigate(\"...\") calls. It misses string-route composable(\"...\") declarations and route = \"...\" arguments, so it cannot verify route coverage in a project that uses string routes.",
+          "suggested_fix": "Also search for composable(\\\"...\\\") and route = \\\"...\\\" patterns, or search for the route constants directly.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-networking-retrofit",
+      "category": "integrations",
+      "file": "skills/android-networking-retrofit/SKILL.md",
+      "overlap_upstream": [],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 87,
+          "claim": "Line 58 says NEVER wrap suspend calls in runBlocking, but line 87 uses runBlocking { tokenStore.refreshOnce() } and line 97 calls runBlocking acceptable in the Authenticator",
+          "issue": "The skill contradicts itself. OkHttp Authenticator.authenticate is a blocking callback on the calling thread, so runBlocking there is a recognized pattern. The blanket rule at line 58 is stated too broadly and conflicts with the example.",
+          "suggested_fix": "Narrow line 58 to say runBlocking must not be used in coroutine code paths, with the Authenticator as the one documented exception, and keep the example consistent with that.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-notifications",
+      "category": "core-android",
+      "file": "skills/android-notifications/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-offline-first",
+      "category": "architecture",
+      "file": "skills/android-offline-first/SKILL.md",
+      "overlap_upstream": [],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 36,
+          "claim": "Repository takes RoomDao and APIInterface directly, returns Flow<List<Item>> from a DAO that yields TaskEntity, with no entity-to-domain mapping (lines 36-43)",
+          "issue": "The repository exposes database entities to the caller and skips the mapping step. android-room-datastore/SKILL.md line 49 says the repository maps entities to domain models, so the two skills give conflicting guidance.",
+          "suggested_fix": "Map TaskEntity to the domain model inside the repository before returning the Flow, and align the example with android-room-datastore line 49.",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "outdated_api",
+          "severity": "medium",
+          "line": 71,
+          "claim": "Immediate Push: Sync with network changes via a BroadcastReceiver",
+          "issue": "Since API 24, apps that declare a CONNECTIVITY_ACTION receiver in the manifest do not get the broadcast. The skill's recommended approach does not work for that case.",
+          "suggested_fix": "Use ConnectivityManager.NetworkCallback registered at runtime, tied to the app's lifecycle or a foreground service, and keep a manifest receiver only for pre-API 24 fallback if needed.",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 78,
+          "claim": "Recommends onConflict = OnConflictStrategy.REPLACE",
+          "issue": "Line 86 of the same skill warns against REPLACE, and android-room-datastore/SKILL.md line 119 notes that REPLACE deletes and reinserts the row, which can trigger cascades and drop data. The recommendation contradicts the skill's own trap.",
+          "suggested_fix": "Use @Upsert or OnConflictStrategy.IGNORE with an explicit update query, and remove the REPLACE recommendation at line 78.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-passkeys-credential-manager",
+      "category": "security",
+      "file": "skills/android-passkeys-credential-manager/SKILL.md",
+      "overlap_upstream": [
+        "identity/restore-credentials",
+        "identity/verified-email"
+      ],
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-performance-audit",
+      "category": "performance",
+      "file": "skills/android-performance-audit/SKILL.md",
+      "overlap_upstream": [
+        "jetpack-compose/jetpack-compose-performance",
+        "profilers/android-profiler",
+        "performance/anr-audit-and-fix"
+      ],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 45,
+          "claim": "Stability Rules: Use @Stable or @Immutable on domain models to help the Compose compiler",
+          "issue": "The upstream Compose performance guidance warns against over-annotating. @Stable and @Immutable are promises that must match the type's real behavior. The skill's blanket instruction conflicts with that guidance. Its own trap at line 82 hedges the point, so the checklist item and the trap disagree.",
+          "suggested_fix": "Change the checklist item to apply @Stable or @Immutable only when the type meets the contract, and point to the upstream stability reference for the criteria.",
+          "evidence": "/tmp/android-skills/jetpack-compose/jetpack-compose-performance/references/state-and-stability.md",
+          "verified": true
+        },
+        {
+          "type": "overlap",
+          "severity": "low",
+          "line": 44,
+          "claim": "Compose Optimization checklist (lines 44-47) covers recomposition and stability",
+          "issue": "The same topic is covered in more depth by the upstream jetpack-compose-performance skill, and this skill repeats it in shorter form without a cross-reference.",
+          "suggested_fix": "Keep the short checklist and add a link to jetpack-compose-performance for the detailed stability and recomposition rules.",
+          "evidence": "/tmp/android-skills/jetpack-compose/jetpack-compose-performance/SKILL.md",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "skill": "android-play-billing",
+      "category": "integrations",
+      "file": "skills/android-play-billing/SKILL.md",
+      "overlap_upstream": [
+        "play/play-billing-library-version-upgrade"
+      ],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "missing_reference",
+          "severity": "medium",
+          "line": 33,
+          "claim": "Upgrade to the latest stable version of PBL, with no version pinned",
+          "issue": "The skill names no PBL version and gives no compileSdk requirement. Upstream migration logic says PBL 8.0 requires compileSdk 34 or higher and PBL 9.0 requires compileSdk 35 or higher, so a project can pass the upgrade step and still fail the build.",
+          "suggested_fix": "State the target PBL version and its compileSdk requirement, citing the PBL 7, 8, and 9 compileSdk table.",
+          "evidence": "/tmp/android-skills/play/play-billing-library-version-upgrade/references/migration-logic.md",
+          "verified": true
+        },
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 40,
+          "claim": ".enablePendingPurchases(/* check the signature for your version */)",
+          "issue": "The placeholder leaves the one API that changed in the upgrade unspecified. Upstream says the parameterless enablePendingPurchases() is replaced by enablePendingPurchases(PendingPurchasesParams), and that in v8 and later the builder must also call .enableOneTimeProducts().",
+          "suggested_fix": "Replace the placeholder with enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build()) for the target PBL version, and check the exact signature against the release notes.",
+          "evidence": "/tmp/android-skills/play/play-billing-library-version-upgrade/references/version-checklist.md",
+          "verified": true
+        },
+        {
+          "type": "missing_reference",
+          "severity": "medium",
+          "line": 83,
+          "claim": "Query active purchases on each app start with `queryPurchasesAsync` for each product type.",
+          "issue": "The skill names queryPurchasesAsync but does not mention QueryPurchasesParams or the ProductType (INAPP or SUBS) it requires. Upstream migration logic says those params are mandatory.",
+          "suggested_fix": "Name QueryPurchasesParams with ProductType.INAPP and ProductType.SUBS in the pattern, and show the call once.",
+          "evidence": "/tmp/android-skills/play/play-billing-library-version-upgrade/references/migration-logic.md",
+          "verified": true,
+          "reviewed_note": "Batch finding said the skill shows a parameterless call. The skill has no such code. Reworded and downgraded to medium after a lead re-check."
+        }
+      ]
+    },
+    {
+      "skill": "android-privacy-compliance",
+      "category": "security",
+      "file": "skills/android-privacy-compliance/SKILL.md",
+      "overlap_upstream": [
+        "play/play-policy-insights"
+      ],
+      "status": "pass",
+      "findings": [
+        {
+          "type": "overlap",
+          "severity": "low",
+          "line": 97,
+          "claim": "If the app lets users create accounts, check the current Play policy for in-app account deletion",
+          "issue": "The upstream play-policy-insights skill covers account deletion in its User Account domain, with specific requirements. This skill gives only a short pointer without linking to that authoritative source.",
+          "suggested_fix": "Add a link to the play-policy-insights account-deletion guidance and defer the policy detail to it.",
+          "evidence": "/tmp/android-skills/play/play-policy-insights/SKILL.md",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "skill": "android-process-lifecycle",
+      "category": "core-android",
+      "file": "skills/android-process-lifecycle/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-rag-local",
+      "category": "ai-native",
+      "file": "skills/android-rag-local/SKILL.md",
+      "overlap_upstream": [],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 26,
+          "claim": "Load the sqlite-vec vec0.so extension into the Room or SQLite connection",
+          "issue": "Android apps cannot load SQLite extensions into the platform SQLite library. Loading vec0 requires bundling a SQLite build that allows extension loading, so the approach as written is not viable on a stock device. The skill's verify-on-device hedge does not fix the wrong mechanism.",
+          "suggested_fix": "Describe the bundled-SQLite requirement explicitly, or name a supported Android sqlite-vec distribution, and state that the platform SQLite path does not work.",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "incorrect_recommendation",
+          "severity": "low",
+          "line": 27,
+          "claim": "Asset names, 'documented since v0.1.2', and 'official bindings are Go, Python, and Rust' stated as fact",
+          "issue": "These specifics were not checked against any source. Stating unverified version history and binding lists as fact can send the reader to a release or binding that does not exist.",
+          "suggested_fix": "Remove the unverified version and binding claims, or cite the sqlite-vec release page that confirms them.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-release-readiness",
+      "category": "devops",
+      "file": "skills/android-release-readiness/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-repo-exploration",
+      "category": "architecture",
+      "file": "skills/android-repo-exploration/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-room-datastore",
+      "category": "architecture",
+      "file": "skills/android-room-datastore/SKILL.md",
+      "overlap_upstream": [],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 116,
+          "claim": "Room cannot store LocalDateTime, enums, or custom objects without a @TypeConverter",
+          "issue": "Room stores enums natively as their names, so enums do not need a TypeConverter. Listing enums here is wrong and sends the reader to write unnecessary converters. LocalDateTime and custom objects do need one.",
+          "suggested_fix": "Remove enums from the list. Keep LocalDateTime and custom objects, and link the TypeConverter guidance to an in-skill example or a Room reference rather than the Clean Architecture skill.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-screenshot-testing",
+      "category": "testing",
+      "file": "skills/android-screenshot-testing/SKILL.md",
+      "overlap_upstream": [
+        "testing/testing-setup"
+      ],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "compatibility",
+          "severity": "medium",
+          "line": 68,
+          "claim": "id(\"app.cash.paparazzi\") version \"1.3.1\"",
+          "issue": "Paparazzi 1.3.1 does not support AGP 9. Upstream requires Paparazzi 2.0.0-alpha04 or higher for AGP 9, so the pinned version breaks projects on AGP 9 (the setup at line 33 also depends on this plugin).",
+          "suggested_fix": "Pin 2.0.0-alpha04 or higher when the project uses AGP 9, and note that 1.3.1 is for AGP 8.x and earlier.",
+          "evidence": "/tmp/android-skills/build-system/agp/agp-9-upgrade/references/paparazzi-gradle-9.md: Paparazzi must be 2.0.0-alpha04 or higher for AGP 9.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "skill": "android-sdui-compose",
+      "category": "architecture",
+      "file": "skills/android-sdui-compose/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "low",
+          "line": 39,
+          "claim": "Do not hallucinate massive third-party legacy SDUI libraries (like Lithium or Epoxy) for new Compose apps!",
+          "issue": "Epoxy is a RecyclerView model-builder library, not an SDUI library. Naming it as an SDUI example is inaccurate.",
+          "suggested_fix": "Remove Epoxy from the list, or describe it as a RecyclerView builder library.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-security-hardened",
+      "category": "security",
+      "file": "skills/android-security-hardened/SKILL.md",
+      "overlap_upstream": [],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "outdated_api",
+          "severity": "medium",
+          "line": 42,
+          "claim": "MasterKey.Builder(context).setKeyScheme(AES256_GCM) and EncryptedSharedPreferences.create(...) shown as the implementation (lines 42 to 48), after the deprecation note at line 41.",
+          "issue": "The skill notes that androidx.security:security-crypto is deprecated (1.1.0-beta01, June 4 2025) but still generates the deprecated MasterKey and EncryptedSharedPreferences code as the main example.",
+          "suggested_fix": "Lead with a Keystore KeyGenParameterSpec and AES-GCM implementation, or mark the deprecated example as legacy-only and name the replacement.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-sensors",
+      "category": "hardware-form-factors",
+      "file": "skills/android-sensors/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": [
+        {
+          "type": "compatibility",
+          "severity": "low",
+          "line": 92,
+          "claim": "To set an exact delay, pass microseconds to registerListener. This form is available from API 11.",
+          "issue": "The microsecond samplingPeriodUs overload of registerListener was added in API 19 (KitKat), not API 11. The stated minimum API level is likely wrong.",
+          "suggested_fix": "Change the minimum to API 19, or check the current SensorManager reference before publishing.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-storage-media-access",
+      "category": "development",
+      "file": "skills/android-storage-media-access/SKILL.md",
+      "overlap_upstream": [],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 97,
+          "claim": "takePersistableUriPermission works only with URIs from the Storage Access Framework... It doesn't apply to Photo Picker results.",
+          "issue": "Upstream Photo Picker docs show takePersistableUriPermission used for picker media URIs under 'Persist media file access', so the trap contradicts the official guidance. The same skill also uses takePersistableUriPermission at line 88 without stating the limit.",
+          "suggested_fix": "Remove the blanket claim. Say that picker URIs can be persisted with takePersistableUriPermission, that the grant limit is 5,000 per app, and that the URI must be re-requested if the grant is lost.",
+          "evidence": "/tmp/android-skills/security/android-permissions-security/references/android/training/data-storage/shared/photo-picker/index.md lines 257 to 281 (\"Persist media file access\"), including the 5,000 grant limit note at line 281.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "skill": "android-test-strategy",
+      "category": "testing",
+      "file": "skills/android-test-strategy/SKILL.md",
+      "overlap_upstream": [],
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "skill": "android-tv-compose",
+      "category": "hardware-form-factors",
+      "file": "skills/android-tv-compose/SKILL.md",
+      "overlap_upstream": [
+        "tv/leanback-to-compose-tv-migration"
+      ],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 74,
+          "claim": "LazyRow(modifier = Modifier.focusRestorer()) {",
+          "issue": "focusRestorer is experimental and needs @OptIn(ExperimentalFocusRestorerApi::class). The snippet has no OptIn, so it does not compile without a warning-as-error or an annotation the reader must add.",
+          "suggested_fix": "Add @OptIn(ExperimentalFocusRestorerApi::class) to the composable or function that uses focusRestorer, as the upstream migration guide does.",
+          "evidence": "/tmp/android-skills/tv/leanback-to-compose-tv-migration/SKILL.md line 262: @OptIn(ExperimentalFocusRestorerApi::class, ...).",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "skill": "android-unit-testing",
+      "category": "testing",
+      "file": "skills/android-unit-testing/SKILL.md",
+      "overlap_upstream": [
+        "testing/testing-setup"
+      ],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 34,
+          "claim": "Prefer JUnit 5 for new projects, but JUnit 4 is common in legacy.",
+          "issue": "Upstream testing-setup defaults to JUnit 4 for local and instrumented tests, so the skill steers new projects away from the upstream default.",
+          "suggested_fix": "State that the upstream testing-setup uses JUnit 4 by default and that JUnit 5 is an optional upgrade, or align the default with upstream.",
+          "evidence": "/tmp/android-skills/testing/testing-setup/SKILL.md line 66: \"JUnit4 for local and instrumented tests.\"",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "skill": "android-view-compose-interop",
+      "category": "ui-ux",
+      "file": "skills/android-view-compose-interop/SKILL.md",
+      "overlap_upstream": [
+        "jetpack-compose/migration/migrate-xml-views-to-jetpack-compose"
+      ],
+      "status": "pass",
+      "findings": [
+        {
+          "type": "compatibility",
+          "severity": "low",
+          "line": 78,
+          "claim": "### 3. Use AndroidViewBinding for XML Layouts (lines 78 to 80), with no limit stated.",
+          "issue": "Upstream describes AndroidViewBinding as for smaller legacy XML layouts only. The skill recommends it without that limit, so larger layouts may be handled poorly.",
+          "suggested_fix": "Add: use AndroidViewBinding only for smaller legacy XML layouts, and migrate larger layouts to Compose.",
+          "evidence": "/tmp/android-skills/jetpack-compose/migration/migrate-xml-views-to-jetpack-compose/references/android/develop/ui/compose/migrate/interoperability-apis/views-in-compose.md lines 67 to 80.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "skill": "android-wear-os-compose",
+      "category": "hardware-form-factors",
+      "file": "skills/android-wear-os-compose/SKILL.md",
+      "overlap_upstream": [
+        "wear/wear-compose-m3",
+        "wear/wear-widgets"
+      ],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "low",
+          "line": 25,
+          "claim": "ALWAYS use androidx.wear.compose:compose-material or compose-material3 specifically meant for watches.",
+          "issue": "The rest of the skill uses only Wear Compose Material 3 APIs, and upstream wear/wear-compose-m3 is the M3 path. Listing compose-material (Material 2) as an equal option conflicts with the M3 code that follows.",
+          "suggested_fix": "Recommend androidx.wear.compose:compose-material3 as the default and note Material 2 only for legacy projects.",
+          "evidence": "/tmp/android-skills/wear/wear-compose-m3/SKILL.md (Material 3 is the current Wear Compose library).",
+          "verified": true
+        },
+        {
+          "type": "outdated_api",
+          "severity": "low",
+          "line": 66,
+          "claim": "This replaces the deprecated rememberActiveFocusRequester().",
+          "issue": "The term rememberActiveFocusRequester does not appear in upstream Wear Compose docs, so the deprecation claim cannot be confirmed.",
+          "suggested_fix": "Remove the deprecation claim or cite the Wear Compose release note that deprecates it.",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 90,
+          "claim": "Always use Google Play Services DataClient or MessageClient to safely proxy network requests to the attached phone.",
+          "issue": "The rule applies only to companion apps. Standalone watch apps make their own network calls, and the rule forces a phone proxy that may not exist. The Verification section at line 96 also expects a phone-proxy path that standalone apps do not have.",
+          "suggested_fix": "Scope the rule: proxy through DataClient or MessageClient for companion apps, and use direct networking with the watch's own connectivity for standalone apps.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-webview",
+      "category": "core-android",
+      "file": "skills/android-webview/SKILL.md",
+      "overlap_upstream": [],
+      "status": "needs-fix",
+      "findings": [
+        {
+          "type": "incorrect_recommendation",
+          "severity": "medium",
+          "line": 158,
+          "claim": "webViewClient = WebViewClient() in the Compose wrapper (lines 155 to 165).",
+          "issue": "This sets a WebViewClient that allows all navigation, which contradicts section 4 (lines 76 to 77): 'Do not load any URL the page asks for.' The example is internally inconsistent and teaches the unsafe pattern.",
+          "suggested_fix": "Use a WebViewClient whose shouldOverrideUrlLoading checks an allowlist, and reference section 4.",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "incorrect_recommendation",
+          "severity": "low",
+          "line": 148,
+          "claim": "Use DisposableEffect for this.",
+          "issue": "The text says DisposableEffect, but the code at line 164 uses onRelease = { webView -> webView.destroy() }. The prose and code disagree.",
+          "suggested_fix": "Make the prose match the code, or change the code to DisposableEffect.",
+          "evidence": "model knowledge",
+          "verified": false
+        },
+        {
+          "type": "compatibility",
+          "severity": "low",
+          "line": 69,
+          "claim": "WebViewCompat.setSafeBrowsingAllowlist(setOf(\"help.example.com\")) { ... }",
+          "issue": "The call has no WebViewFeature.isFeatureSupported guard, although line 38 and the trap at line 192 require one. On devices without support it can fail.",
+          "suggested_fix": "Wrap the call in WebViewFeature.isFeatureSupported(WebViewFeature.SAFE_BROWSING_ALLOWLIST) as line 38 requires.",
+          "evidence": "model knowledge",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "skill": "android-xr-jetpack-compose",
+      "category": "hardware-form-factors",
+      "file": "skills/android-xr-jetpack-compose/SKILL.md",
+      "overlap_upstream": [
+        "xr/display-glasses-with-jetpack-compose-glimmer",
+        "xr/projected-hardware"
+      ],
+      "status": "pass",
+      "findings": []
+    }
+  ]
+}

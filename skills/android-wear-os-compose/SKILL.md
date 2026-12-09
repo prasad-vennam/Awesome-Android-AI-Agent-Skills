@@ -87,7 +87,7 @@ LazyColumn(
 ```
 
 ## 🚧 Critical Anti-Hallucination Guards
-- **Trap**: Do not hallucinate massive long-running background workers for Wear OS! Always use Google Play Services `DataClient` or `MessageClient` to safely proxy network requests to the attached phone to save watch battery life.
+- **Trap**: Do not hallucinate massive long-running background workers for Wear OS! In a companion app, use Google Play Services `DataClient` or `MessageClient` to proxy network requests through the attached phone and save watch battery life. A standalone watch app makes its own network calls, because no phone proxy exists.
 
 ## 🧪 Verification
 

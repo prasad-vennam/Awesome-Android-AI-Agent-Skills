@@ -79,7 +79,7 @@ Common causes and checks:
 ### 5. Coroutine and Flow Bugs
 
 - **Swallowed cancellation**: `catch (e: Exception)` catches `CancellationException`, which breaks structured concurrency. Rethrow it or catch a narrower type.
-- **Exceptions in `async`**: An exception in `async` is thrown only when you call `await()`. An unawaited `async` fails silently.
+- **Exceptions in `async`**: An exception in `async` is rethrown when you call `await()`. In a regular scope, a failed `async` cancels its parent right away, even if nobody awaits it. Only under a `SupervisorJob` or `supervisorScope` does the error stay in the `Deferred` until `await()` is called, so an unawaited failure there is silent.
 - **Exception handlers**: A `CoroutineExceptionHandler` only handles uncaught exceptions in root coroutines. It does not catch exceptions from `async`.
 - **Hot flow emissions lost**: A `SharedFlow` with no replay and no subscriber drops values. A `StateFlow` drops consecutive equal values. Check which one you need.
 - **Dispatcher blocking**: Blocking calls such as `Thread.sleep`, synchronous I/O, or `runBlocking` on the main dispatcher cause ANRs.

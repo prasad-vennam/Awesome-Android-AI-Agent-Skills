@@ -49,6 +49,8 @@ Standardized formatting rules for Android developers based on the official Kotli
 
 ## 🛠️ Essential Commands
 
+These tasks exist only after a ktlint Gradle plugin is applied (for example `org.jlleitschuh.gradle.ktlint`). Without one, Gradle reports that the task is not found.
+
 ### Check Formatting
 ```bash
 ./gradlew ktlintCheck

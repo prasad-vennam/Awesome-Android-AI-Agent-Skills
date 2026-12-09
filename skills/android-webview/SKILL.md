@@ -155,7 +155,14 @@ For the wider app-hardening checklist, see the [Security Hardened skill](../andr
           factory = { context ->
               WebView(context).apply {
                   applySecureDefaults(allowJavaScript = true)
-                  webViewClient = WebViewClient()
+                  // allowedHosts and the allowlist check are defined in section 4
+                  webViewClient = object : WebViewClient() {
+                      override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                          if (request.url.host in allowedHosts) return false
+                          view.context.startActivity(Intent(Intent.ACTION_VIEW, request.url))
+                          return true
+                      }
+                  }
               }
           },
           update = { webView ->

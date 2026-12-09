@@ -19,7 +19,7 @@ metadata:
 Expert strategies for building fluid, high-performance, and delightful user experiences using the Jetpack Compose animation system.
 
 ## ⚡ When to Use
-- **Screen Transitions**: Implementing Shared Element Transitions (Compose 1.7.0 stable or newer).
+- **Screen Transitions**: Implementing Shared Element Transitions (Compose 1.7.0 or newer, opt-in).
 - **Interactive UI**: Creating elastic or physics-based movements.
 - **Dynamic Layouts**: Animating content size changes or visibility.
 - **Micro-interactions**: Adding subtle "magic" to buttons, icons, or cards.
@@ -76,7 +76,7 @@ The four layers of Compose animation:
 
 ## 🚧 Critical Anti-Hallucination Guards
 
-- **Trap**: `SharedTransitionLayout`, `Modifier.sharedElement`, `Modifier.sharedBounds`, and `rememberSharedContentState` first appear in stable `androidx.compose.animation` 1.7.0 (absent from 1.6.0, checked in the library binary). They are annotated `@ExperimentalSharedTransitionApi`, so opt in. `Modifier.approachLayout` first appears in stable `androidx.compose.ui` 1.7.0, and `LookaheadScope` in 1.5.0. Confirm the project's Compose version before generating them, and flag the upgrade if it is older.
+- **Trap**: `SharedTransitionLayout`, `Modifier.sharedElement`, `Modifier.sharedBounds`, and `rememberSharedContentState` first appear in `androidx.compose.animation` 1.7.0 (absent from 1.6.0, checked in the library binary). They are annotated `@ExperimentalSharedTransitionApi`, so opt in. `Modifier.approachLayout` first appears in stable `androidx.compose.ui` 1.7.0, and `LookaheadScope` in 1.5.0. Confirm the project's Compose version before generating them, and flag the upgrade if it is older.
 - **Trap**: Every shared element needs a unique `key`. Do not reuse keys across elements.
 - **Trap**: Do not use rigid `tween` (linear or ease) for interactive, physics-like motion. Use `spring`.
 - **Trap**: Do not read animated state directly in composition for high-frequency animations. Use lambda modifiers such as `Modifier.graphicsLayer { ... }`.

@@ -31,10 +31,10 @@ The ultimate guide to modern, efficient, and modular Android builds with Gradle 
 
 Before starting any Gradle configuration, ensure the following core files are present and properly configured.
 
-### 1. `gradle-wrapper.properties` (8.4+)
+### 1. `gradle-wrapper.properties` (9.0+)
 
-- **Rule**: ALWAYS use a modern Gradle version (8.4+) to support Kotlin 1.9.x+ and modern AGP (8.3.x+).
-- **Core Setting**: `distributionUrl=https\://services.gradle.org/distributions/gradle-8.4-bin.zip`
+- **Rule**: ALWAYS use Gradle 9.0 or later. AGP 9 requires Gradle 9.
+- **Core Setting**: `distributionUrl=https\://services.gradle.org/distributions/gradle-9.0-bin.zip`
 
 ### 2. `gradle.properties` (AndroidX & Performance)
 
@@ -62,7 +62,7 @@ Before starting any Gradle configuration, ensure the following core files are pr
   compose-ui = { group = "androidx.compose.ui", name = "ui", version.ref = "compose" }
 
   [plugins]
-  android-app = { id = "com.android.application", version = "8.3.0" }
+  android-app = { id = "com.android.application", version = "9.0.0" }
   ```
 
 ### 4. Kotlin DSL (`.kts`)
@@ -90,16 +90,20 @@ Before starting any Gradle configuration, ensure the following core files are pr
 
 ## 🛡️ Code Shrinking (R8/ProGuard)
 
-- **Rule**: ALWAYS enable shrinking (minifyEnabled) for release builds.
+- **Rule**: ALWAYS enable shrinking for release builds. R8 is not enabled by default in release builds.
 - **Best Practice**: Use `proguard-android-optimize.txt` and keep domain models/API DTOs if necessary.
   ```kotlin
   buildTypes {
       release {
-          isMinifyEnabled = true
+          // AGP 9.3+
+          optimization {
+              enable = true
+          }
           proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       }
   }
   ```
+- **Legacy (AGP before 9.3)**: Set `isMinifyEnabled = true` and `isShrinkResources = true` in the release build type instead of `optimization`. On AGP 9.3+, do not switch back to these flags.
 
 ## 📦 Modularization Patterns
 
@@ -122,7 +126,7 @@ Before starting any Gradle configuration, ensure the following core files are pr
 - **Trap**: Never hardcode dependency versions in `build.gradle.kts`. Put them in `libs.versions.toml`.
 - **Trap**: On Kotlin 2.0+, do not apply the `kotlinCompilerExtensionVersion` workaround. It is only for Kotlin < 2.0, where the Compose Compiler version must match the Kotlin version.
 - **Trap**: For UI biometric prompts, use `androidx.biometric:biometric`, NOT `android.hardware.biometrics`.
-- **Trap**: NEVER leave `isMinifyEnabled` off for release builds.
+- **Trap**: NEVER leave minification off for release builds. Use `optimization { enable = true }` on AGP 9.3+, or `isMinifyEnabled = true` on earlier AGP.
 
 ## 🧪 Verification
 

@@ -31,7 +31,7 @@ The ultimate guide to writing robust, reliable, and maintainable unit tests for 
 ### 1. JUnit 5 (Modern Standard)
 
 - Use `@Test`, `@BeforeEach`, and `@DisplayName` for clear tests.
-- **Rule**: Prefer JUnit 5 for new projects, but JUnit 4 is common in legacy.
+- **Rule**: JUnit 4 is the default in the testing setup for local and instrumented tests. Treat JUnit 5 as an optional upgrade for projects that opt in, and expect JUnit 4 in legacy code.
 
 ### 2. MockK (Power Mocking)
 

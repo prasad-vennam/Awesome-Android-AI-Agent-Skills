@@ -24,7 +24,7 @@ Efficient real-time image analysis.
 
 ### 1. ImageAnalysis UseCase
 - **Pattern**: ALWAYS use CameraX's `ImageAnalysis` use case bound to the lifecycle.
-- **Implementation**: Pipe the `ImageProxy` directly to an `InputImage` for ML Kit, ensuring you call `imageProxy.close()` inside the `.addOnCompleteListener`.
+- **Implementation**: Use `MlKitAnalyzer` (from `camera-mlkit-vision`) as the analyzer on a lifecycle-bound `ImageAnalysis` use case. Only wire the `ImageProxy` to an `InputImage` by hand when `MlKitAnalyzer` cannot be used, and in that case ensure you call `imageProxy.close()` inside the `.addOnCompleteListener`.
 
 ## 🚧 Critical Anti-Hallucination Guards
 - **Trap**: NEVER hold references to `ImageProxy` outside the analyzer scope to avoid out-of-memory errors!
