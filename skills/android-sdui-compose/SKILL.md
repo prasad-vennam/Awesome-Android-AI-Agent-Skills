@@ -1,6 +1,6 @@
 ---
 name: android-sdui-compose
-description: "Server-Driven UI (SDUI) architecture patterns for Jetpack Compose apps."
+description: "Use when building Server-Driven UI (SDUI) architecture in Jetpack Compose apps, so screens can change without an app store release."
 category: architecture
 risk: high
 source: community

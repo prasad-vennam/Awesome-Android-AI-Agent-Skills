@@ -120,7 +120,7 @@ We have **82 specialized skills** categorized by their role in the development l
 | [android-offline-first](skills/android-offline-first/SKILL.md) | Use when implementing local data persistence, offline synchronization, or background data fetching for Android. |
 | [android-repo-exploration](skills/android-repo-exploration/SKILL.md) | Use when starting work in an unfamiliar Android repository and you need to identify modules, dependencies, navigation, architecture, conventions, or… |
 | [android-room-datastore](skills/android-room-datastore/SKILL.md) | Use when implementing local persistence in Android with Room databases (entities, DAOs, migrations, Flow queries) or DataStore (Preferences and… |
-| [android-sdui-compose](skills/android-sdui-compose/SKILL.md) | Server-Driven UI (SDUI) architecture patterns for Jetpack Compose apps. |
+| [android-sdui-compose](skills/android-sdui-compose/SKILL.md) | Use when building Server-Driven UI (SDUI) architecture in Jetpack Compose apps, so screens can change without an app store release. |
 
 </details>
 

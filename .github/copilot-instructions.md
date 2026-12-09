@@ -287,7 +287,7 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **File Path**: `skills/android-screenshot-testing/SKILL.md`
 
 ## android-sdui-compose
-- **Scope**: Server-Driven UI (SDUI) architecture patterns for Jetpack Compose apps.
+- **Scope**: Use when building Server-Driven UI (SDUI) architecture in Jetpack Compose apps, so screens can change without an app store release.
 - **File Path**: `skills/android-sdui-compose/SKILL.md`
 
 ## android-security-hardened
