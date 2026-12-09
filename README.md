@@ -52,6 +52,19 @@ npx awesome-android-ai-agent-skills install --dir path/to/skills --force  # cust
 
 `--agent` accepts `claude` (default), `copilot`, `cursor`, `antigravity`, or `other`. Existing skills are skipped unless you pass `--force`.
 
+```mermaid
+flowchart LR
+    A["npx awesome-android-ai-agent-skills install"] --> B{"--agent"}
+    B -->|"claude (default)"| C[".claude/skills/"]
+    B -->|copilot| D[".github/skills/"]
+    D --> E[".github/copilot-instructions.md"]
+    B -->|cursor| F[".cursor/skills/"]
+    F --> G[".cursor/rules/android-skills.mdc"]
+    B -->|antigravity| H[".agent/skills/"]
+    B -->|other| I[".agents/skills/"]
+    I --> J["AGENTS.md"]
+```
+
 ## 🏗️ How to build any Android App (Agentic Workflow)
 
 Follow this 5-phase workflow to build a production-ready app from scratch using this library:
