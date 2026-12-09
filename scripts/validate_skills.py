@@ -5,6 +5,8 @@ import os
 import re
 import sys
 
+from generate_social_preview import read_skill_count
+
 CATEGORIES = {
     'accessibility', 'ai-native', 'architecture', 'core-android', 'cross-platform', 'development', 'devops',
     'hardware-form-factors', 'integrations', 'operations', 'performance', 'quality', 'security', 'testing', 'ui-ux',
@@ -151,6 +153,25 @@ def check_links(skill_dir, content, errors):
             errors.append(f"broken link to '{target}'")
 
 
+def check_skill_count(checked, errors):
+    # The README badge, the README matrix heading, and the social preview all state the count, so each must match the folders.
+    with open('README.md', 'r', encoding='utf-8') as f:
+        readme = f.read()
+    counts = {
+        'README badge': re.search(r'Skills-(\d+)-brightgreen', readme),
+        'README matrix heading': re.search(r'We have \*\*(\d+) specialized skills', readme),
+    }
+    for label, match in counts.items():
+        if match is None:
+            errors.append(f"❌ {label} is missing from README.md.")
+        elif int(match.group(1)) != checked:
+            errors.append(f"❌ {label} says {match.group(1)} skills but there are {checked}. Run python3 scripts/generate_readme_matrix.py.")
+
+    preview_count = read_skill_count(os.path.join('assets', 'social-preview.png'))
+    if preview_count != checked:
+        errors.append(f"❌ assets/social-preview.png shows {preview_count} skills but there are {checked}. Run python3 scripts/generate_readme_matrix.py.")
+
+
 def validate_skills():
     skills_dir = 'skills'
     errors = []
@@ -193,6 +214,8 @@ def validate_skills():
                 owner = trigger_owners.setdefault(trigger, skill)
                 if owner != skill:
                     warnings.append(f"⚠️ trigger '{trigger}' in {skill}/SKILL.md is also used by {owner}/SKILL.md.")
+
+    check_skill_count(checked, errors)
 
     for warning in warnings:
         print(warning)

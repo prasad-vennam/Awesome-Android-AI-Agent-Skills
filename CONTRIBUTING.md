@@ -67,12 +67,13 @@ Run these from the repository root:
 python3 scripts/validate_skills.py          # checks every SKILL.md: frontmatter, folder name, categories, description, triggers, and links
 python3 scripts/generate_skills_catalog.py  # regenerates SKILLS.md from the skill front matter
 python3 scripts/generate_copilot_rules.py   # regenerates .github/copilot-instructions.md
-python3 scripts/generate_readme_matrix.py   # regenerates the skill count badge and the matrix in README.md
+python3 scripts/generate_readme_matrix.py   # regenerates the skill count badge and the matrix in README.md, and re-renders the social preview if the count changed
 npm test                                    # runs the CLI tests in test/cli.test.js
 ```
 
-- The validator parses each `SKILL.md` frontmatter and fails on missing or mistyped fields, a `name` that differs from the folder name, a `category` or `risk` outside the allowed values, a `description` that does not start with "Use when", duplicate or padded triggers, and relative links to files that do not exist. It warns when two skills share a trigger.
-- Commit the regenerated `SKILLS.md`, `.github/copilot-instructions.md`, and `README.md` with your skill. The `skill_validation.yml` workflow runs the validator on every pull request to `main`.
+- The validator parses each `SKILL.md` frontmatter and fails on missing or mistyped fields, a `name` that differs from the folder name, a `category` or `risk` outside the allowed values, a `description` that does not start with "Use when", duplicate or padded triggers, and relative links to files that do not exist. It warns when two skills share a trigger. It also fails when the README badge, the README matrix heading, or the social preview (`assets/social-preview.png`) shows a skill count that does not match the `skills/` folders.
+- The social preview is rendered by `scripts/generate_social_preview.py` and needs Pillow (`pip install pillow`) only when it re-renders. Its count is stored in the PNG, so the validator can check it without Pillow.
+- Commit the regenerated `SKILLS.md`, `.github/copilot-instructions.md`, `README.md`, and `assets/social-preview.png` with your skill. The `skill_validation.yml` workflow runs the validator on every pull request to `main`.
 - The matrix uses the first sentence of your `description`, so write that sentence to say when to use the skill.
 
 ## 🧰 For Maintainers

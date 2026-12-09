@@ -4,6 +4,8 @@ import os
 import re
 import sys
 
+from generate_social_preview import read_skill_count, render
+
 TITLES = {
     'accessibility': 'Accessibility',
     'ai-native': 'AI-Native',
@@ -79,6 +81,11 @@ def main(root):
     readme = re.sub(r'Skills-\d+-brightgreen', f'Skills-{count}-brightgreen', readme)
     open(readme_path, 'w', encoding='utf-8').write(readme)
     print(f'Wrote {count} skills across {len(by_category)} categories')
+
+    # Re-render the social preview only when its recorded count is stale, so Pillow is needed only then.
+    if read_skill_count(os.path.join(root, 'assets', 'social-preview.png')) != count:
+        render(root, count)
+        print(f'Re-rendered assets/social-preview.png for {count} skills')
 
 
 if __name__ == '__main__':
