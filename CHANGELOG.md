@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). New
 
 ## [Unreleased]
 
+### Changed
+
+- `scripts/validate_skills.py` parses the YAML frontmatter instead of searching the whole file. It validates required fields and types, requires `name` to match the folder name, checks `category`, `risk`, `source`, and `date_added`, requires a "Use when" description, rejects duplicate or padded triggers, warns on triggers shared across skills, and fails on broken relative links. It still uses only the standard library.
+- `CONTRIBUTING.md` describes the validator's checks and explains that `ai-native` also covers on-device AI skills with the `android-` prefix.
+
+### Fixed
+
+- `android-sdui-compose` description now starts with "Use when" so it passes the validator.
+
 ## [0.2.0] - 2026-12-09
 
 ### Added

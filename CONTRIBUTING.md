@@ -45,7 +45,7 @@ Use one of these values for `category`:
 
 `accessibility`, `ai-native`, `architecture`, `core-android`, `cross-platform`, `development`, `devops`, `hardware-form-factors`, `integrations`, `operations`, `performance`, `quality`, `security`, `testing`, `ui-ux`
 
-Use `ai-native` for skills about how an AI agent works on code, such as planning, context, verification, and regression analysis. Name those skills with the `agent-` prefix instead of `android-`.
+Use `ai-native` for agent-engineering skills about how an AI agent works on code, such as planning, context, verification, and regression analysis. Name those skills with the `agent-` prefix. Skills about on-device AI features in an Android app, such as Gemini Nano or local RAG, also use `ai-native`, and keep the `android-` prefix.
 
 If your skill does not fit any of them, open an issue to discuss a new category before you submit the pull request.
 
@@ -64,14 +64,14 @@ If your skill does not fit any of them, open an issue to discuss a new category 
 Run these from the repository root:
 
 ```bash
-python3 scripts/validate_skills.py          # checks that every skill has SKILL.md and the required frontmatter keys
+python3 scripts/validate_skills.py          # checks every SKILL.md: frontmatter, folder name, categories, description, triggers, and links
 python3 scripts/generate_skills_catalog.py  # regenerates SKILLS.md from the skill front matter
 python3 scripts/generate_copilot_rules.py   # regenerates .github/copilot-instructions.md
 python3 scripts/generate_readme_matrix.py   # regenerates the skill count badge and the matrix in README.md
 npm test                                    # runs the CLI tests in test/cli.test.js
 ```
 
-- The validator only checks that the `name:`, `description:`, and `category:` keys are present. It does not check values, so review them yourself.
+- The validator parses each `SKILL.md` frontmatter and fails on missing or mistyped fields, a `name` that differs from the folder name, a `category` or `risk` outside the allowed values, a `description` that does not start with "Use when", duplicate or padded triggers, and relative links to files that do not exist. It warns when two skills share a trigger.
 - Commit the regenerated `SKILLS.md`, `.github/copilot-instructions.md`, and `README.md` with your skill. The `skill_validation.yml` workflow runs the validator on every pull request to `main`.
 - The matrix uses the first sentence of your `description`, so write that sentence to say when to use the skill.
 
