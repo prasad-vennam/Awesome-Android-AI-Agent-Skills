@@ -5,7 +5,7 @@
 </div>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Skills Count](https://img.shields.io/badge/Skills-65-brightgreen.svg)]()
+[![Skills Count](https://img.shields.io/badge/Skills-66-brightgreen.svg)]()
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
 A curated collection of industrial-grade **AI Agent Skills** designed for modern Android development. These skills empower AI agents (like Antigravity, Claude Code, or custom subagents) to build, test, and maintain Android applications from scratch using Google's latest recommended practices.
@@ -77,7 +77,7 @@ Verify the build and ensure elite code quality.
 
 ## 🛠️ Available Skill Matrix
 
-We have **65 specialized skills** categorized by their role in the development lifecycle:
+We have **66 specialized skills** categorized by their role in the development lifecycle:
 
 ### Accessibility
 | Skill | Description |
@@ -195,6 +195,7 @@ We have **65 specialized skills** categorized by their role in the development l
 | Skill | Description |
 | :--- | :--- |
 | [android-adaptive-layouts](skills/android-adaptive-layouts/SKILL.md) | Use when supporting tablets, foldables, and different screen sizes in Android apps with Jetpack Compose. |
+| [android-compose-design-system](skills/android-compose-design-system/SKILL.md) | Use when auditing or refactoring Jetpack Compose screens to replace hardcoded colors, dp and sp values, shapes, fonts, and strings with centralized design-system tokens and reusable components. |
 | [android-custom-drawing-canvas](skills/android-custom-drawing-canvas/SKILL.md) | Use when creating custom UI components, charts, shaders, or hardware-accelerated drawing in Android with Jetpack Compose Canvas. |
 | [android-design-system-m3](skills/android-design-system-m3/SKILL.md) | Use when creating Material 3 design systems, custom themes, or dynamic color implementations in Android apps with Jetpack Compose. |
 | [android-design-to-code](skills/android-design-to-code/SKILL.md) | Use when translating Figma, Sketch, or Adobe XD designs into Jetpack Compose code for Android. |

@@ -50,6 +50,10 @@ You are an expert Android developer. When the user asks you to implement a speci
 - **Scope**: Use when performing a code review for Android pull requests, focusing on architecture, memory safety, and UI excellence.
 - **File Path**: `skills/android-code-review-expert/SKILL.md`
 
+## android-compose-design-system
+- **Scope**: Use when auditing or refactoring Jetpack Compose screens to replace hardcoded colors, dp and sp values, shapes, fonts, and strings with centralized design-system tokens and reusable components.
+- **File Path**: `skills/android-compose-design-system/SKILL.md`
+
 ## android-compose-ui-testing
 - **Scope**: Use when writing or fixing Jetpack Compose UI tests with ComposeTestRule, including finders, semantics, test tags, synchronization, and Hilt-enabled instrumented tests.
 - **File Path**: `skills/android-compose-ui-testing/SKILL.md`
