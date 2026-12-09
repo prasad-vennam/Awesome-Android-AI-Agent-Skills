@@ -3,26 +3,25 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { AGENTS, listSkillFolders, writeSkillIndex } = require('./agents');
 
 const PACKAGE_ROOT = path.join(__dirname, '..');
 const SKILLS_DIR = path.join(PACKAGE_ROOT, 'skills');
-const DEFAULT_DIR = path.join('.claude', 'skills');
+const AGENT_NAMES = Object.keys(AGENTS).join(', ');
 
 const USAGE = `Usage:
   awesome-android-ai-agent-skills list
-  awesome-android-ai-agent-skills install [--dir <path>] [--skill <name>]... [--force]
+  awesome-android-ai-agent-skills install [--agent <name>] [--dir <path>] [--skill <name>]... [--force]
   awesome-android-ai-agent-skills --version
 
 Options:
-  --dir <path>    Where to install skills (default: ${DEFAULT_DIR}, relative to the current directory)
+  --agent <name>  AI agent to install for: ${AGENT_NAMES} (default: claude)
+  --dir <path>    Where to install skills (default: the agent's folder, e.g. .claude/skills for claude)
   --skill <name>  Install only this skill. Repeat the flag to install several.
   --force         Overwrite skills that already exist in the target directory`;
 
 function listSkills() {
-  return fs.readdirSync(SKILLS_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(SKILLS_DIR, entry.name, 'SKILL.md')))
-    .map((entry) => entry.name)
-    .sort();
+  return listSkillFolders(SKILLS_DIR);
 }
 
 function readValue(args, index, flag) {
@@ -34,11 +33,12 @@ function readValue(args, index, flag) {
 }
 
 function parseArgs(args) {
-  const options = { command: 'help', dir: DEFAULT_DIR, skills: [], force: false, help: false, version: false };
+  const options = { command: 'help', agent: 'claude', dir: null, skills: [], force: false, help: false, version: false };
   const positional = [];
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
-    if (arg === '--dir') options.dir = readValue(args, ++i, arg);
+    if (arg === '--agent') options.agent = readValue(args, ++i, arg);
+    else if (arg === '--dir') options.dir = readValue(args, ++i, arg);
     else if (arg === '--skill') options.skills.push(readValue(args, ++i, arg));
     else if (arg === '--force') options.force = true;
     else if (arg === '--version' || arg === '-v') options.version = true;
@@ -54,6 +54,12 @@ function parseArgs(args) {
 }
 
 function install(options) {
+  if (!Object.hasOwn(AGENTS, options.agent)) {
+    console.error(`Unknown agent: ${options.agent}. Supported agents: ${AGENT_NAMES}.`);
+    return 1;
+  }
+  const agent = AGENTS[options.agent];
+
   const available = listSkills();
   const selected = options.skills.length > 0 ? options.skills : available;
   const unknown = selected.filter((name) => !available.includes(name));
@@ -62,7 +68,7 @@ function install(options) {
     return 1;
   }
 
-  const target = path.resolve(process.cwd(), options.dir);
+  const target = path.resolve(process.cwd(), options.dir ?? agent.defaultDir);
   let installed = 0;
   for (const name of selected) {
     const dest = path.join(target, name);
@@ -74,6 +80,9 @@ function install(options) {
     installed++;
   }
   console.log(`Installed ${installed} of ${selected.length} skill(s) into ${target}`);
+  if (agent.index) {
+    console.log(`Updated ${writeSkillIndex(process.cwd(), target, agent.index)}`);
+  }
   return 0;
 }
 

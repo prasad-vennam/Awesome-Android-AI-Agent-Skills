@@ -6,8 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). New
 
 ## [Unreleased]
 
+### Added
+
+- `install --agent <name>` option with five adapters in `cli/agents.js`: `claude` (default, `.claude/skills/`), `copilot` (`.github/skills/` plus `.github/copilot-instructions.md`), `cursor` (`.cursor/skills/` plus `.cursor/rules/android-skills.mdc`), `antigravity` (`.agent/skills/`), and `other` (`.agents/skills/` plus `AGENTS.md`). Index files keep any text outside their managed block.
+
 ### Changed
 
+- `install` takes its default folder from the selected agent instead of a fixed `.claude/skills/`. Claude installs are unchanged.
+- The CLI and tests share one skill-folder lookup, `listSkillFolders`, so `list` and `install` always agree.
 - `scripts/validate_skills.py` parses the YAML frontmatter instead of searching the whole file. It validates required fields and types, requires `name` to match the folder name, checks `category`, `risk`, `source`, and `date_added`, requires a "Use when" description, rejects duplicate or padded triggers, warns on triggers shared across skills, and fails on broken relative links. It still uses only the standard library.
 - `CONTRIBUTING.md` describes the validator's checks and explains that `ai-native` also covers on-device AI skills with the `android-` prefix.
 

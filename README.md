@@ -32,17 +32,25 @@ You need Node.js 18 or newer.
    npx awesome-android-ai-agent-skills install
    ```
 
-3. The skills are copied into `.claude/skills/`. Your AI agent (Claude Code, etc.) reads them from there.
+3. The skills are copied into `.claude/skills/`. Claude Code reads them from there.
+
+Using another agent? Pass `--agent` with one of these names:
+
+- `copilot`: GitHub Copilot. Skills go into `.github/skills/`, and `.github/copilot-instructions.md` gets a list of them. Text you wrote in that file is kept.
+- `cursor`: Cursor. Skills go into `.cursor/skills/`, and `.cursor/rules/android-skills.mdc` gets a list of them.
+- `antigravity`: Antigravity. Skills are copied into `.agent/skills/`.
+- `other`: any tool that reads `AGENTS.md`. Skills go into `.agents/skills/`, and `AGENTS.md` gets a list of them.
 
 Other commands:
 
 ```bash
 npx awesome-android-ai-agent-skills list                                  # show every skill
 npx awesome-android-ai-agent-skills install --skill android-coroutines-expert
+npx awesome-android-ai-agent-skills install --agent copilot               # GitHub Copilot: .github/skills + instructions index
 npx awesome-android-ai-agent-skills install --dir path/to/skills --force  # custom folder, overwrite existing skills
 ```
 
-Existing skills are skipped unless you pass `--force`.
+`--agent` accepts `claude` (default), `copilot`, `cursor`, `antigravity`, or `other`. Existing skills are skipped unless you pass `--force`.
 
 ## 🏗️ How to build any Android App (Agentic Workflow)
 
