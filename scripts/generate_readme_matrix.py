@@ -22,6 +22,15 @@ TITLES = {
     'ui-ux': 'UI & UX',
 }
 
+MAX_DESCRIPTION = 150
+
+
+def short_description(description):
+    sentence = re.split(r'(?<=[.!])\s', description, maxsplit=1)[0]
+    if len(sentence) <= MAX_DESCRIPTION:
+        return sentence
+    return sentence[:MAX_DESCRIPTION].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+
 
 def read_front_matter(path):
     text = open(path, encoding='utf-8').read()
@@ -48,18 +57,19 @@ def main(root):
         category = fields['category']
         if category not in TITLES:
             sys.exit(f'Unmapped category {category!r} in {name}')
-        first_sentence = re.split(r'(?<=[.!])\s', fields['description'], maxsplit=1)[0]
-        by_category.setdefault(category, []).append((name, first_sentence.replace('|', '\\|')))
+        summary = short_description(fields['description'])
+        by_category.setdefault(category, []).append((name, summary.replace('|', '\\|')))
         count += 1
 
     section = f'## 🛠️ Available Skill Matrix\n\nWe have **{count} specialized skills** categorized by their role in the development lifecycle:\n\n'
     for category in TITLES:
         if category not in by_category:
             continue
-        section += f'### {TITLES[category]}\n| Skill | Description |\n| :--- | :--- |\n'
-        for name, desc in by_category[category]:
+        skills = by_category[category]
+        section += f'<details>\n<summary><b>{TITLES[category]}</b> ({len(skills)})</summary>\n\n| Skill | Description |\n| :--- | :--- |\n'
+        for name, desc in skills:
             section += f'| [{name}](skills/{name}/SKILL.md) | {desc} |\n'
-        section += '\n'
+        section += '\n</details>\n\n'
     section += '---\n\n'
 
     readme = open(readme_path, encoding='utf-8').read()
