@@ -35,7 +35,7 @@ Standardized architectural patterns for scalable, testable, and maintainable And
 - **State**: Use `MutableStateFlow` in ViewModel. In Compose UI, ALWAYS collect using `collectAsStateWithLifecycle()` (requires `androidx.lifecycle:lifecycle-runtime-compose`). NEVER use `collectAsState()` as it wastes resources in the background.
 - **MVI/MVVM**: Prefer **State + Events + Effects** for complex screens.
 - **Anti-Pattern (No Stubs)**: NEVER generate stubbed empty callbacks (e.g., `onClicked = { /* Future implementation */ }`) when scaffolding. If tasked to build a feature, ALWAYS implement the full event flow from UI to ViewModel to Repository.
-- **Navigation**: Use **Compose Navigation** (Navigation 2.8.0+) with type-safe routes defined as `@Serializable` objects or classes (Kotlin Serialization plugin) instead of manual screen swapping.
+- **Navigation**: Navigation 3 is the current Jetpack navigation library. See the [Navigation 3 skill](../android-navigation-3/SKILL.md). For existing Navigation 2 apps, use **Compose Navigation** (Navigation 2.8.0+) with type-safe routes defined as `@Serializable` objects or classes (Kotlin Serialization plugin) instead of manual screen swapping.
 
 ### 2. Domain Layer (The Core)
 

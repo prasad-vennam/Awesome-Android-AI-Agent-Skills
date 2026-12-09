@@ -99,14 +99,14 @@ Patterns for two platform behaviors that break layouts and back navigation when 
       }
   }
   ```
-- **Guiderail**: Use the same pattern in the navigation layer. If you use Navigation 3 or the `navigation-event` library, route back events through them rather than mixing handlers.
+- **Guiderail**: Use the same pattern in the navigation layer. If you use Navigation 3 or the `navigation-event` library, route back events through them rather than mixing handlers. `navigation-event` requires `compileSdk` 36 or higher. In Compose, use `NavigationBackHandler` as the entry point.
 
 ## 🚧 Critical Anti-Hallucination Guards
 
 - **Trap**: `enableEdgeToEdge()` must be called before `setContent`. Calling it after has no effect on the first frame.
 - **Trap**: `BackHandler` in `androidx.activity.compose` is not the same as the `BackHandler` in some older libraries. Check the import.
 - **Trap**: `PredictiveBackHandler` is marked experimental in some `androidx.activity` versions. Check the API status for your version before shipping, and opt in explicitly.
-- **Trap**: `WindowInsets.safeDrawing` includes the IME only when you add `imePadding()`. Don't assume the keyboard is covered by `safeDrawing`.
+- **Trap**: `WindowInsets.safeDrawing` includes the IME (keyboard) insets. A `Scaffold(contentWindowInsets = WindowInsets.safeDrawing)` covers the keyboard, so adding `imePadding()` on top of it doubles the padding. Add `imePadding()` only to an element the parent insets don't cover.
 - **Trap**: `Modifier.systemBarsPadding()` and `Modifier.windowInsetsPadding(WindowInsets.systemBars)` do the same job. Pick one style and use it across the project.
 
 ## 🧪 Verification

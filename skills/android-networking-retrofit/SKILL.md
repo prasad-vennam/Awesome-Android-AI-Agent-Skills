@@ -55,7 +55,7 @@ Patterns for a production REST client on Android: one shared `OkHttpClient`, one
 ### 2. Suspend API Interfaces
 
 - **Pattern**: Declare endpoints as `suspend` functions. Return a DTO for success-only calls, or `Response<T>` when the caller needs the status code or headers.
-- **Anti-Pattern**: NEVER return `Call<T>` and call `execute()` on the main thread. NEVER wrap suspend calls in `runBlocking`.
+- **Anti-Pattern**: NEVER return `Call<T>` and call `execute()` on the main thread. NEVER wrap suspend calls in `runBlocking` in coroutine code. The one exception is the OkHttp `Authenticator` (see section 4), which is a blocking callback.
 - **Implementation**:
   ```kotlin
   interface ItemApi {

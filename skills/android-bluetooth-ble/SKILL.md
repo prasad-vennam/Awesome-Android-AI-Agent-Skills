@@ -23,7 +23,8 @@ Working with IoT devices, Gatt Servers, and BLE scanning requires precise lifecy
 
 ### 1. The Android 12+ Permission Shift
 - **Pattern**: Location permissions are NO LONGER explicitly required for BLE *if* you declare that you are not using BLE for location tracking.
-- **Implementation**: Use `BLUETOOTH_CONNECT` and `BLUETOOTH_SCAN` permissions in the manifest, and optionally set `android:usesPermissionFlags="neverForLocation"` on `BLUETOOTH_SCAN`.
+- **Implementation**: Use `BLUETOOTH_CONNECT` and `BLUETOOTH_SCAN` permissions in the manifest, and optionally set `android:usesPermissionFlags="neverForLocation"` on `BLUETOOTH_SCAN`. If the app advertises as a peripheral (GATT server through `BluetoothLeAdvertiser`), also declare and request `BLUETOOTH_ADVERTISE`.
+- **Pre-Android 12**: If `minSdk` is below 31, also declare `BLUETOOTH` and `BLUETOOTH_ADMIN` with `android:maxSdkVersion="30"`. On those versions, scanning still requires location permission (`ACCESS_FINE_LOCATION`).
 
 ### 2. Reactive BLE Wrappers
 - **Pattern**: The native `BluetoothGattCallback` is entirely callback-based and prone to race conditions if used directly.
@@ -35,7 +36,7 @@ Working with IoT devices, Gatt Servers, and BLE scanning requires precise lifecy
 - **Trap**: Reading BLE connection or characteristic state straight from `BluetoothGattCallback` in coroutine code. Wrap it in `callbackFlow { }` or `MutableStateFlow`.
 
 ## 🧪 Verification
-- **Manifest**: Confirm `BLUETOOTH_CONNECT` and `BLUETOOTH_SCAN` are declared in `AndroidManifest.xml`. Set `neverForLocation` on `BLUETOOTH_SCAN` only when the app does not derive location from BLE scans.
+- **Manifest**: Confirm `BLUETOOTH_CONNECT` and `BLUETOOTH_SCAN` are declared in `AndroidManifest.xml`, plus `BLUETOOTH_ADVERTISE` when acting as a peripheral. Set `neverForLocation` on `BLUETOOTH_SCAN` only when the app does not derive location from BLE scans.
 - **Permission paths**: On an Android 12+ physical device, test scanning with the permissions granted and denied. To grant one manually, use `adb shell pm grant <package_name> android.permission.BLUETOOTH_SCAN`.
 - **Operation order**: Exercise connect, read, and write sequences, and confirm each GATT callback arrives before the next operation starts.
 - **Logs**: Filter for Bluetooth output with `adb logcat | grep -i bluetooth`.

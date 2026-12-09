@@ -90,7 +90,7 @@ Hilt is the standard dependency injection library for Android. It builds on Dagg
 
 - **Trap**: `@HiltViewModel` requires `@Inject constructor`. A ViewModel with a plain constructor fails at compile time with an error that points to the generated `Hilt_` classes.
 - **Trap**: `@HiltAndroidApp` does nothing unless the `Application` class is set in `AndroidManifest.xml` with `android:name`.
-- **Trap**: `@AndroidEntryPoint` works on Activities, Fragments, Services, BroadcastReceivers, and Workers (through `@HiltWorker`). It does not work on plain Kotlin classes. For those, use `@Inject` constructors.
+- **Trap**: `@AndroidEntryPoint` works on Activities, Fragments, Services, and BroadcastReceivers. It does not work on Workers or plain Kotlin classes. Inject Workers with `@HiltWorker`, an `@AssistedInject` constructor, and `HiltWorkerFactory`. Inject plain Kotlin classes through `@Inject` constructors.
 - **Trap**: `hiltViewModel()` comes from `androidx.hilt:hilt-navigation-compose`. It is not in `androidx.lifecycle`. Without that dependency, the import fails.
 - **Trap**: `@Binds` requires an `abstract` function with exactly one parameter in an `abstract class`. A function with a body in an `object` must use `@Provides`.
 - **Trap**: Hilt does not run in plain JVM modules. Put Hilt code in an Android module, or keep the domain layer free of DI annotations and wire it in the app module.

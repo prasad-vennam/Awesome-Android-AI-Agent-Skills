@@ -42,7 +42,7 @@ Profile first, change code second, and re-measure with the same tool.
 ## 🎥 Compose Optimization
 
 - [ ] **Recomposition Tracking**: Use the "Layout Inspector" in Android Studio to count recompositions.
-- [ ] **Stability Rules**: Use `@Stable` or `@Immutable` on domain models to help the Compose compiler.
+- [ ] **Stability Rules**: Apply `@Stable` or `@Immutable` to domain models only when the type meets that contract. Don't annotate everything; see the Compose stability guidance.
 - [ ] **Lambda Stability**: Avoid pass-through lambdas that capture unstable variables; use method references where possible.
 - [ ] **remember & derivedStateOf**: Minimize expensive calculations within the composition loop.
 

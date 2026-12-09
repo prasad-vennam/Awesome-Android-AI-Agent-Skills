@@ -30,14 +30,14 @@ Patterns for selling digital goods in Android apps through Google Play. Entitlem
 
 ### 1. Connection
 
-- **Dependency**: `com.android.billingclient:billing`. Use the latest stable version in your version catalog. Major versions change signatures, so read the release notes for the version you pin.
+- **Dependency**: `com.android.billingclient:billing`. Use the latest stable version in your version catalog. Major versions change signatures and `compileSdk` requirements: PBL 7 and 8 need `compileSdk` 34 or higher, and PBL 9 needs `compileSdk` 35 or higher. Read the release notes for the version you pin.
 - **Pattern**: Create one `BillingClient` per app or per screen owner. Call `startConnection` and retry on `onBillingServiceDisconnected` with backoff.
 - **Anti-Pattern**: NEVER call `launchBillingFlow` or `queryProductDetails` before `onBillingSetupFinished` reports `OK`.
 - **Implementation**:
   ```kotlin
   val billingClient = BillingClient.newBuilder(context)
       .setListener(purchasesUpdatedListener)
-      .enablePendingPurchases(/* check the signature for your version */)
+      .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
       .build()
 
   billingClient.startConnection(object : BillingClientStateListener {
@@ -80,7 +80,7 @@ Patterns for selling digital goods in Android apps through Google Play. Entitlem
 
 ### 5. Restore and Reconciliation
 
-- **Pattern**: Query active purchases on each app start with `queryPurchasesAsync` for each product type. Use this to restore entitlements after reinstall or on a new device.
+- **Pattern**: Query active purchases on each app start with `queryPurchasesAsync(QueryPurchasesParams)`, once for `ProductType.INAPP` and once for `ProductType.SUBS`. Use this to restore entitlements after reinstall or on a new device.
 - **Anti-Pattern**: NEVER treat the local database as the only source of entitlement. Reconcile it against Play on start.
 
 ### 6. Server Verification

@@ -27,8 +27,22 @@ Handling streaming audio, video playback, and Picture-in-Picture.
 - **Implementation**: Instantiate the `ExoPlayer.Builder(context).build()` and strictly manage its lifecycle, hooking it to Compose's `DisposableEffect` to trigger `player.release()` when leaving the screen.
 
 ### 2. Audio Focus & Background Playback
-- **Pattern**: If building a music app, you MUST use `MediaSession` connected to a Foreground Service.
+- **Pattern**: If building a music app, you MUST use a `MediaSession` owned by a `MediaSessionService`, which runs the playback foreground service.
+- **Manifest**: Declare the `MediaSessionService` with `android:foregroundServiceType="mediaPlayback"`, and request `<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />`. Android 14 (API 34) and later require both for media playback foreground services.
 - **Implementation**: Request Audio Focus automatically using Media3's `player.setAudioAttributes(..., handleAudioFocus = true)` so the player pauses gracefully when a phone call comes in.
+
+### 3. Picture-in-Picture
+
+- **Pattern**: Declare `android:supportsPictureInPicture="true"` on the activity, and add `android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"` so resizing into PiP doesn't recreate the activity. Enter PiP with `enterPictureInPictureMode(...)`. On Android 12 (API 31) and later, set `setAutoEnterEnabled(true)` so the system enters PiP when the user leaves during playback.
+- **Implementation**:
+  ```kotlin
+  val params = PictureInPictureParams.Builder()
+      .setAspectRatio(Rational(16, 9))
+      .setAutoEnterEnabled(true) // Android 12+
+      .build()
+  setPictureInPictureParams(params)
+  ```
+- **Guiderail**: Hide the playback controls while `isInPictureInPictureMode` is true. Keep playback running in the `MediaSessionService`, so audio continues in PiP.
 
 ## 🚧 Critical Anti-Hallucination Guards
 - **Trap**: Do not hallucinate `MediaBrowserServiceCompat`. Media3 replaces the entire legacy MediaSessionCompat stack with a unified `MediaSessionService`.

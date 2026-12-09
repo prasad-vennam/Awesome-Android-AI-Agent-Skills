@@ -65,7 +65,7 @@ Expert techniques for implementing visual regression testing to ensure UI consis
 
 ```kotlin
 plugins {
-    id("app.cash.paparazzi") version "1.3.1"
+    id("app.cash.paparazzi") version "2.0.0-alpha04"
 }
 
 paparazzi {
@@ -73,6 +73,8 @@ paparazzi {
     deviceConfig = DeviceConfig.PIXEL_5
 }
 ```
+
+Use Paparazzi 2.0.0-alpha04 or higher for AGP 9, because it is required for Gradle 9. Version 1.3.1 is for AGP 8.x and earlier. With 2.0.0-alpha04, also set `reports.html.required = false` on the `Test` tasks as a workaround (Paparazzi issue 2111).
 
 ## 🚧 Critical Anti-Hallucination Guards
 

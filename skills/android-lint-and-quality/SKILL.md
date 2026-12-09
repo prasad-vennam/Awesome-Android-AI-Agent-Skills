@@ -42,7 +42,7 @@ Professional strategies for enforcing team standards and preventing technical de
 
 ## 🚀 Quality Enforcement Checklist
 
-- [ ] **Fail Fast**: Set `warningsAsErrors = true` and `abortOnError = true` in the Gradle `lint { }` block so warnings and errors fail the build and bad code never stays in the repo.
+- [ ] **Fail Fast**: Set `warningsAsErrors = true` and `abortOnError = true` in the `android { lint { } }` block so warnings and errors fail the build and bad code never stays in the repo.
 - [ ] **Custom Rules**: For example: "No `Log.d` allowed in production" or "All ViewModels must inherit from `BaseViewModel`".
 - [ ] **Baseline Files**: Use `baseline.xml` to ignore existing issues in older code and only enforce rules on new changes.
 
@@ -50,11 +50,13 @@ Professional strategies for enforcing team standards and preventing technical de
 
 ```kotlin
 // build.gradle.kts
-lint {
-    warningsAsErrors = true
-    abortOnError = true
-    xmlReport = true
-    htmlReport = true
+android {
+    lint {
+        warningsAsErrors = true
+        abortOnError = true
+        xmlReport = true
+        htmlReport = true
+    }
 }
 
 detekt {

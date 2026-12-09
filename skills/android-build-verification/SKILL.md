@@ -61,7 +61,7 @@ When explicitly tasked to **create a project** or **scaffold a new feature** fro
 
 - **"Unresolved Reference"**: Check imports or if the target module is missing from `settings.gradle.kts`.
 - **"Duplicate Class"**: Check for version conflicts in `libs.versions.toml`.
-- **"Hilt Error"**: Ensure the `@AndroidEntryPoint` or `@Module` classes have the correct annotations and that `kapt` is active.
+- **"Hilt Error"**: Ensure the `@AndroidEntryPoint` or `@Module` classes have the correct annotations and that the Hilt compiler runs through `ksp`. Prefer KSP over `kapt`.
 - **"Room Schema Export"**: Verify if you moved database versioning without updating the `exportSchema` config.
 
 ## 🚀 Performance Strategies

@@ -48,7 +48,7 @@ Patterns for translating an app and letting users pick its language without chan
 
 ### 2. Per-App Language
 
-- **Pattern**: Set the language with `AppCompatDelegate.setApplicationLocales`. Read the current choice with `AppCompatDelegate.getApplicationLocales()`. Use an `AppCompatActivity` so the choice also works below Android 13.
+- **Pattern**: Set the language with `AppCompatDelegate.setApplicationLocales`. Read the current choice with `AppCompatDelegate.getApplicationLocales()`. Use an `AppCompatActivity` so the choice also works below Android 13. These APIs need `androidx.appcompat:appcompat` 1.6.0 or later.
 - **Anti-Pattern**: NEVER change `Configuration` or call `Locale.setDefault` yourself to switch languages. The change isn't saved, and resources and formatters disagree.
 - **Implementation**:
   ```kotlin

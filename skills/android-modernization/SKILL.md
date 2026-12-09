@@ -100,8 +100,8 @@ Before changing code, write tests that capture the current behavior, including t
 - Read the release notes for the target AGP, Gradle, and Kotlin versions. Check their compatibility table before changing any version.
 - Upgrade in this order: Gradle wrapper, then AGP, then Kotlin and KSP, then libraries.
 - Move versions into `gradle/libs.versions.toml` if they are still hardcoded.
-- Replace `kapt` with `ksp` for Room, Hilt, and Moshi where the library supports it. Check each library's KSP support before switching.
-- Run a clean build after each step: `./gradlew clean assembleDebug`.
+- Replace `kapt` with `ksp` for Room, Hilt, and Moshi where the library supports it. Check each library's KSP support before switching. For AGP 9, use KSP 2.3.6 or higher and Hilt 2.59.2 or higher.
+- Run a build after each step: `./gradlew assembleDebug`. Don't run the `clean` task for routine verification.
 - See [Gradle Expert](../android-gradle-expert/SKILL.md).
 
 ### 11. Remove Dead Code Last
@@ -122,7 +122,7 @@ Before changing code, write tests that capture the current behavior, including t
 
 - [ ] Characterization tests existed before the change and still pass.
 - [ ] Each change migrates one slice and can be reviewed alone.
-- [ ] `./gradlew clean assembleDebug` and `./gradlew testDebugUnitTest` pass after each slice.
+- [ ] `./gradlew assembleDebug` and `./gradlew testDebugUnitTest` pass after each slice.
 - [ ] The migrated screens or flows behave the same as before, including rotation and process death.
 - [ ] No legacy import, dependency, or XML layout is left without a caller that is also being removed.
 

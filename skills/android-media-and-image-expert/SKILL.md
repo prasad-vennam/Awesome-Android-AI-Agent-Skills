@@ -84,6 +84,10 @@ val exoPlayer = remember {
     }
 }
 
+DisposableEffect(exoPlayer) {
+    onDispose { exoPlayer.release() }
+}
+
 AndroidView(
     factory = { ctx ->
         PlayerView(ctx).apply {

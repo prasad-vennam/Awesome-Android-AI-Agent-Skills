@@ -90,9 +90,14 @@ Use for **immediate, user-visible work** that is the primary focus of the app (e
       android:foregroundServiceType="dataSync"
       android:exported="false" />
   ```
+- **Channel**: On API 26+, every notification needs a `NotificationChannel`. Create the channel that `CHANNEL_ID` names once, for example in `Application.onCreate()`, before the service calls `startForeground()`.
 - **Service Implementation**:
   ```kotlin
   class MyService : Service() {
+      companion object {
+          const val CHANNEL_ID = "sync_channel"
+      }
+
       override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
           val notification = NotificationCompat.Builder(this, CHANNEL_ID)
               .setContentTitle("Syncing Data")
@@ -111,7 +116,8 @@ Use for **immediate, user-visible work** that is the primary focus of the app (e
 Use for **exact, time-based scheduling**.
 
 - **Pattern**: Use `setExactAndAllowWhileIdle()` only for high-precision needs (e.g., clocks, user-set reminders).
-- **Guiderail**: Check `canScheduleExactAlarms()` before you schedule an exact alarm, and handle the case where the user has revoked it.
+- **Permission**: Declare `SCHEDULE_EXACT_ALARM` (user-grantable on API 31+) or `USE_EXACT_ALARM` (for apps whose core function is alarms or calendars) in the manifest before you schedule exact alarms.
+- **Guiderail**: On API 31+, check `canScheduleExactAlarms()` before you schedule an exact alarm, and handle the case where the user has revoked it.
 
 ## 🚀 Implementation Workflow
 

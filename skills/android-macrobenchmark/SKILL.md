@@ -14,7 +14,7 @@ metadata:
 
 # Android Macrobenchmark & Baseline Profiles 🏎️
 
-App Startup Time and UI performance are crucial. Macrobenchmark allows us to write standard JUnit 4 tests to measure end-to-end user journeys (like app startup or scrolling a list) and automatically generate Baseline Profiles that Android's ART uses to pre-compile critical code.
+App Startup Time and UI performance are crucial. Macrobenchmark allows us to write standard JUnit 4 tests to measure end-to-end user journeys (like app startup or scrolling a list). Baseline Profiles are a separate step: a profile generator (such as `BaselineProfileRule`) records the critical code paths, and ART uses that profile to pre-compile them.
 
 ## ⚡ When to Use
 
@@ -28,6 +28,7 @@ App Startup Time and UI performance are crucial. Macrobenchmark allows us to wri
 
 - **Pattern**: Macrobenchmarks MUST be in a separate `com.android.test` module. They launch your application by its `applicationId` externally.
 - **Anti-Pattern**: Do NOT attempt to run Macrobenchmark tests inside the standard `app/src/androidTest` directory.
+- **Build type**: Benchmark a non-debuggable, release-like build of the target app. Debuggable builds give misleading numbers.
 
 ### 2. Writing a Scrolling Benchmark
 

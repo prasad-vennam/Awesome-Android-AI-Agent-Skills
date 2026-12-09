@@ -28,10 +28,10 @@ Gemini Nano allows for powerful, completely on-device AI generation. Because it 
 - **Pattern**: AICore might not be downloaded or fully initialized. Always check availability before starting a session.
 - **Implementation**:
   ```kotlin
-  // Dependency: com.google.mlkit:genai-prompt:1.0.0-beta5
+  // Dependency: com.google.mlkit:genai-prompt:1.0.0
   // Imports: com.google.mlkit.genai.prompt.Generation,
   //          com.google.mlkit.genai.common.FeatureStatus, com.google.mlkit.genai.common.DownloadStatus
-  val generativeModel = Generation.getClient()
+  val generativeModel = Generation.getClient()  // Call generativeModel.close() when the owner is destroyed (for example in onCleared())
   
   // ALWAYS check status first. checkStatus() returns an Int matching FeatureStatus.
   viewModelScope.launch {
@@ -74,7 +74,7 @@ Gemini Nano allows for powerful, completely on-device AI generation. Because it 
 - **Trap**: The on-device API is the ML Kit GenAI Prompt API, package `com.google.mlkit.genai.prompt`. Do NOT use `com.google.ai.client.generativeai`; that is the cloud Google AI SDK. Do NOT hallucinate custom `AICoreManager` wrapper singletons.
 - **Trap**: Do NOT start a session before checking `checkStatus()`. The model may need a download (`DOWNLOADABLE`, `DOWNLOADING`) or may be unsupported on the device (`UNAVAILABLE`).
 - **Trap**: NEVER block the main thread while generating. Collect the response as a stream, as shown in Pillar 2.
-- **Trap**: Class, method, and constant names in Pillar 1 and 2 were checked against `genai-prompt:1.0.0-beta5` (`Generation.getClient()`, `checkStatus()`, `download()`, `generateContentStream(String)`, `candidates[0].text`) and the ML Kit Prompt API docs. This is a beta API. Re-check these names against developers.google.com/ml-kit/genai/prompt/android before each upgrade. Device availability behavior has NOT been verified on hardware.
+- **Trap**: Class, method, and constant names in Pillar 1 and 2 were checked against `genai-prompt:1.0.0` (`Generation.getClient()`, `checkStatus()`, `download()`, `generateContentStream(String)`, `candidates[0].text`) and the ML Kit Prompt API docs. Re-check these names against developers.google.com/ml-kit/genai/prompt/android before each upgrade. Device availability behavior has NOT been verified on hardware.
 
 ## 🧪 Verification
 

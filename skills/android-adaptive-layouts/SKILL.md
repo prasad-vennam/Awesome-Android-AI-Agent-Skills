@@ -46,14 +46,14 @@ Professional strategies for building flexible, responsive Android applications t
 
 - [ ] **Responsive Grid**: Use `FlowRow` and `FlowColumn` for wrapping content automatically.
 - [ ] **Dynamic Margins**: Use larger horizontal margins (e.g., 24dp or 32dp) for wider screens.
-- [ ] **Modal Bottom Sheets**: Convert `ModalBottomSheet` (Phone) into `NavigationDrawer` or `ModalNavigationDrawer` (Tablet).
+- [ ] **Modal Bottom Sheets**: Replace phone-only `ModalBottomSheet` navigation with `NavigationSuiteScaffold`, which picks a bottom bar, navigation rail, or drawer from the window size class.
 - [ ] **Fixed Content Width**: For text content, avoid full-screen width on tablets (Keep it between 400dp and 600dp for readability).
 
 ## 🚧 Critical Anti-Hallucination Guards
 
 - **Trap**: Losing app state (navigation, scroll position, media playback) when the device is rotated, folded or unfolded, or resized. The file expects state to persist across these changes.
 - **Trap**: Stretching text content to full screen width on tablets. Keep it between 400dp and 600dp.
-- **Trap**: Keeping `ModalBottomSheet` as the navigation pattern on tablets. The file's guidance is `NavigationDrawer` or `ModalNavigationDrawer` there.
+- **Trap**: Keeping `ModalBottomSheet` as the navigation pattern on tablets. Use `NavigationSuiteScaffold` so the navigation component adapts to the window size.
 - **Trap**: Assuming touch-only input. Check that the UI also works with a mouse, keyboard, or stylus.
 - **Trap**: Ignoring ultra-wide or ultra-narrow (split-screen) windows.
 

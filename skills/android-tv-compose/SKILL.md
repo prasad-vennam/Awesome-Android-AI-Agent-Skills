@@ -63,7 +63,7 @@ Patterns for TV apps, where the only input is a remote with a D-pad. Focus is th
 
 ### 3. Focus Is the Interaction Model
 
-- **Pattern**: Give the first item of each screen an initial focus. Put `Modifier.focusRestorer()` on rows and grids so focus returns to the last item when the user comes back.
+- **Pattern**: Give the first item of each screen an initial focus. Put `Modifier.focusRestorer()` on rows and grids so focus returns to the last item when the user comes back. `focusRestorer()` is experimental, so opt in with `@OptIn(ExperimentalFocusRestorerApi::class)`.
 - **Anti-Pattern**: NEVER rely on touch-only input such as swipe, long-press, or drag as the only way to act. NEVER remove the focus indicator to make the UI look cleaner.
 - **Implementation**:
   ```kotlin

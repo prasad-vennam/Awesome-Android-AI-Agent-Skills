@@ -41,7 +41,7 @@ Patterns for user files on Android under scoped storage. Pick media with the Pho
       picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
   }) { Text("Choose photo") }
   ```
-- **Guiderail**: Copy the bytes you need when you receive the URI. Photo Picker access is temporary, so don't store the URI for later use.
+- **Guiderail**: Copy the bytes you need when you receive the URI. Photo Picker access is temporary by default, so don't store the URI for later use unless you persist it (see the Traps below).
 
 ### 2. Permissions Only for Whole-Library Access
 
@@ -94,7 +94,7 @@ Patterns for user files on Android under scoped storage. Pick media with the Pho
 - **Trap**: `Environment.getExternalStorageDirectory()` and `requestLegacyExternalStorage` belong to old storage models. Don't use them for new code.
 - **Trap**: `WRITE_EXTERNAL_STORAGE` has no effect for your own media on Android 10 and later. Use `MediaStore` inserts.
 - **Trap**: Photo Picker URIs are temporary. A URI that worked in the picker callback can fail later.
-- **Trap**: `takePersistableUriPermission` works only with URIs from the Storage Access Framework, such as `OpenDocument` or `OpenDocumentTree`. It doesn't apply to Photo Picker results.
+- **Trap**: `takePersistableUriPermission` works with URIs from the Storage Access Framework (`OpenDocument` or `OpenDocumentTree`) and with Photo Picker media URIs. Picker grants are temporary by default. A persisted picker grant is capped at 5,000 media grants per app, and if the grant is lost, request the URI again.
 
 ## 🧪 Verification
 
