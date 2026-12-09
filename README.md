@@ -69,6 +69,15 @@ flowchart LR
 
 Follow this 5-phase workflow to build a production-ready app from scratch using this library:
 
+<!-- Keep this chart in sync with the phase lists below. -->
+```mermaid
+flowchart LR
+  P1["Phase 1: Foundation & Architecture<br/>android-gradle-expert<br/>android-clean-architecture"] --> P2["Phase 2: Core Logic & Concurrency<br/>android-coroutines-expert<br/>android-navigation-expert"]
+  P2 --> P3["Phase 3: Data & Offline-First<br/>android-offline-first<br/>android-google-workspace-expert<br/>android-security-hardened"]
+  P3 --> P4["Phase 4: Modern UI with Compose<br/>android-jetpack-compose<br/>android-design-system-m3<br/>android-motion-animations"]
+  P4 --> P5["Phase 5: Performance & Quality<br/>android-unit-testing<br/>android-screenshot-testing<br/>android-performance-audit<br/>android-lint-and-quality"]
+```
+
 ### Phase 1: Foundation & Architecture
 Start by defining the project structure and build system.
 - **Skills**: `android-gradle-expert`, `android-clean-architecture`.
