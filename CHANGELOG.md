@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). New
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-09
+
 ### Added
 
 - Android skills: `android-repo-exploration`, `android-debugging-expert`, `android-modernization`, `android-feature-implementation`, `android-privacy-compliance`, `android-compose-design-system`.
@@ -17,12 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). New
 - Folded related guidance into existing skills: memory-leak diagnosis into `android-performance-audit`, app startup measurement into `android-macrobenchmark`, the accessibility audit procedure into `android-accessibility`, app size budgets into `android-ci-cd-expert` and shrinking guidance into `android-enterprise-security`, and architecture decisions into `android-clean-architecture`.
 - `CONTRIBUTING.md` documents the `agent-` prefix and the `ai-native` category.
 - Regenerated `SKILLS.md`, `.github/copilot-instructions.md`, and `README.md`.
-
-## [1.0.0] - 2026-12-08
-
-### Changed
-
-- First stable release. The CLI and the skill set are unchanged from 0.1.0.
+- Material 3 shapes and design-to-code spacing now point to `MaterialTheme.shapes` and `AppSpacing` tokens instead of inline values.
 - npm releases now use trusted publishing (OIDC) from the `publish.yml` workflow, so no npm token is stored in the repository.
 
 ## [0.1.0] - 2026-12-08
