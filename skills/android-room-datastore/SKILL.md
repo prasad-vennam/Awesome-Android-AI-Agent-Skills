@@ -113,10 +113,10 @@ Room is the SQL persistence layer. DataStore stores key-value settings and small
 
 ## 🚧 Critical Anti-Hallucination Guards
 
-- **Trap**: Room cannot store `LocalDateTime`, enums, or custom objects without a `@TypeConverter` class registered on `@Database`. See the [Clean Architecture skill](../android-clean-architecture/SKILL.md).
+- **Trap**: Room cannot store `LocalDateTime` or custom objects without a `@TypeConverter` class registered on `@Database`. See the [Clean Architecture skill](../android-clean-architecture/SKILL.md).
 - **Trap**: `room-compiler` is added with `ksp(...)`, not `implementation(...)`. Without the processor, the generated `AppDatabase_Impl` class does not exist and the build fails.
 - **Trap**: Do not query Room on the main thread. Use `suspend` DAO functions or `Flow` queries, which run off the main thread.
-- **Trap**: Room `@Insert(onConflict = REPLACE)` deletes and reinserts the row, so `@OnDelete` cascades can fire. Prefer `@Upsert` for updates.
+- **Trap**: Room `@Insert(onConflict = REPLACE)` deletes the existing row and then inserts the new one, so delete-side effects such as delete triggers and `@OnDelete` cascades can run. Prefer `@Upsert` for updates.
 - **Trap**: `preferencesDataStore` must be declared at the top level, not inside a class or function. A second delegate for the same file name creates a second instance and throws `IllegalStateException`.
 - **Trap**: `DataStore.edit {}` is `suspend`. Calling it from a non-suspend function fails to compile. Launch it in a coroutine or make the caller `suspend`.
 - **Trap**: DataStore `data` can throw `IOException` when the file is corrupt. Catch it and emit empty preferences, as the example above does, or the collector crashes.

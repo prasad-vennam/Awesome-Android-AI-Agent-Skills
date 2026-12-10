@@ -11,7 +11,6 @@ metadata:
     - "credential-manager"
     - "passkey"
     - "webauthn"
-    - "assetlinks"
 ---
 
 # Android Passkeys and Credential Manager Excellence 🔑

@@ -66,8 +66,10 @@ For the wider app-hardening checklist, see the [Security Hardened skill](../andr
 - **Guiderail**: If the app loads a domain that Safe Browsing blocks, do not bypass the block. Show an error screen instead. To allow a trusted domain, add it to the allowlist with `WebViewCompat.setSafeBrowsingAllowlist(domains, callback)`. Keep that list short.
 - **Implementation**:
   ```kotlin
-  WebViewCompat.setSafeBrowsingAllowlist(setOf("help.example.com")) { success ->
+  if (WebViewFeature.isFeatureSupported(WebViewFeature.SAFE_BROWSING_ALLOWLIST)) {
+    WebViewCompat.setSafeBrowsingAllowlist(setOf("help.example.com")) { success ->
       if (!success) Log.w("WebView", "Safe Browsing allowlist was not applied")
+    }
   }
   ```
 
@@ -145,7 +147,7 @@ For the wider app-hardening checklist, see the [Security Hardened skill](../andr
 
 - **Pattern**: Use `AndroidView` from `androidx.compose.ui.viewinterop`. Create the WebView in `factory`, and handle new URLs in `update`.
 - **Guiderail**: Load a URL only when it changes. Put the check in `update` so that a recomposition does not reload the page.
-- **Guiderail**: Call `destroy()` when the composable leaves the composition. Use `DisposableEffect` for this.
+- **Guiderail**: Call `destroy()` in `onRelease` when the composable leaves the composition.
 - **Implementation**:
   ```kotlin
   @Composable

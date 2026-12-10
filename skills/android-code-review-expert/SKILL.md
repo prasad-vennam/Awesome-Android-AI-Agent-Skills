@@ -54,7 +54,7 @@ A rigorous framework for AI agents and developers to perform high-quality, profe
 - **Guiderail**: Does the new component have `@Preview` for light/dark mode and accessibility?
 
 ### 9. Stability
-- **Guiderail**: Are domain models marked `@Stable` or `@Immutable`?
+- **Guiderail**: Are the UI state models in the presentation layer marked `@Stable` or `@Immutable` where Compose reads them? Keep domain models free of Compose annotations.
 
 ### 10. Material 3
 - **Guiderail**: Is the code using the theme's `MaterialTheme.colorScheme` instead of hardcoded hex values?

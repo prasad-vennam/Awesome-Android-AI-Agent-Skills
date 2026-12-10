@@ -38,7 +38,7 @@ Using another agent? Pass `--agent` with one of these names:
 
 - `copilot`: GitHub Copilot. Skills go into `.github/skills/`, and `.github/copilot-instructions.md` gets a list of them.
 - `cursor`: Cursor. Skills go into `.cursor/skills/`, and `.cursor/rules/android-skills.mdc` gets a list of them. The path is not yet verified against Cursor's docs.
-- `antigravity`: Antigravity. Skills are copied into `.agent/skills/`. The path is not yet verified against Antigravity's docs.
+- `antigravity`: Antigravity. Skills are copied into `.agents/skills/`.
 - `other`: any tool that reads `AGENTS.md`. Skills go into `.agents/skills/`, and `AGENTS.md` gets a list of them.
 
 Other commands:
@@ -60,7 +60,7 @@ flowchart LR
     D --> E[".github/copilot-instructions.md"]
     B -->|cursor| F[".cursor/skills/"]
     F --> G[".cursor/rules/android-skills.mdc"]
-    B -->|antigravity| H[".agent/skills/"]
+    B -->|antigravity| H[".agents/skills/"]
     B -->|other| I[".agents/skills/"]
     I --> J["AGENTS.md"]
 ```

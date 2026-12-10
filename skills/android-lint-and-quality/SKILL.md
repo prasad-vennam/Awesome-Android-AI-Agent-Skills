@@ -39,6 +39,7 @@ Professional strategies for enforcing team standards and preventing technical de
 - **Benefit**: Focuses purely on coding style (Indentation, line length, spacing).
 - **Rule**: Follow the **Official Android Kotlin Style Guide**.
 - **Gradle Task**: `./gradlew ktlintCheck` / `./gradlew ktlintFormat`
+- **Plugin**: These tasks exist only after a ktlint Gradle plugin is applied (for example `org.jlleitschuh.gradle.ktlint`). Without one, Gradle reports that the task is not found.
 
 ## 🚀 Quality Enforcement Checklist
 
@@ -62,9 +63,11 @@ android {
 detekt {
     buildUponDefaultConfig = true
     allRules = false
-    config = files("$projectDir/config/detekt.yml")
+    config.setFrom("$projectDir/config/detekt.yml")
 }
 ```
+
+The `detekt { }` block only works after the Detekt Gradle plugin is applied in `plugins { }`. Use `io.gitlab.arturbosch.detekt` for Detekt 1.x and `dev.detekt` for 2.x. The Detekt 2.0 alpha README uses `config.setFrom(...)`, so use that form in both versions.
 
 ## 📐 Team Policy Best Practices
 

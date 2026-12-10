@@ -116,8 +116,8 @@ Use for **immediate, user-visible work** that is the primary focus of the app (e
 Use for **exact, time-based scheduling**.
 
 - **Pattern**: Use `setExactAndAllowWhileIdle()` only for high-precision needs (e.g., clocks, user-set reminders).
-- **Permission**: Declare `SCHEDULE_EXACT_ALARM` (user-grantable on API 31+) or `USE_EXACT_ALARM` (for apps whose core function is alarms or calendars) in the manifest before you schedule exact alarms.
-- **Guiderail**: On API 31+, check `canScheduleExactAlarms()` before you schedule an exact alarm, and handle the case where the user has revoked it.
+- **Permission**: Declare `SCHEDULE_EXACT_ALARM` (user-grantable on API 31+) or `USE_EXACT_ALARM` (for apps whose core function is alarms or calendars; available when you target API 33+, and Google Play limits it to alarm-clock and calendar apps) in the manifest before you schedule exact alarms.
+- **Guiderail**: `canScheduleExactAlarms()` exists only on API 31+. Guard it with `if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms())`, and handle the case where the user has revoked the permission. On API 30, exact alarms need no runtime check, so don't call the method there.
 
 ## 🚀 Implementation Workflow
 

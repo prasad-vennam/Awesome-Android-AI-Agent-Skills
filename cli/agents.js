@@ -50,7 +50,8 @@ function writeSkillIndex(cwd, skillsDir, { file, header = '' }) {
   const indexFile = path.join(cwd, file);
   const existing = fs.existsSync(indexFile) ? fs.readFileSync(indexFile, 'utf8') : '';
   fs.mkdirSync(path.dirname(indexFile), { recursive: true });
-  fs.writeFileSync(indexFile, existing.trim() === '' ? header + upsertBlock(existing, block) : upsertBlock(existing, block));
+  const content = upsertBlock(existing, block);
+  fs.writeFileSync(indexFile, existing.trim() === '' ? header + content : content);
   return file;
 }
 
@@ -71,7 +72,7 @@ const AGENTS = {
     },
   },
   antigravity: {
-    defaultDir: path.join('.agent', 'skills'),
+    defaultDir: path.join('.agents', 'skills'),
   },
   other: {
     defaultDir: path.join('.agents', 'skills'),

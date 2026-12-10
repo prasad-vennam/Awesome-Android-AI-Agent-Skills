@@ -6,6 +6,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). New
 
 ## [Unreleased]
 
+### Fixed
+
+- Antigravity skills install to `.agents/skills/`, not `.agent/skills/`. The 0.3.0 entry had the old path. `.agent` is the legacy location.
+- Gradle guidance for AGP 9: AGP 9.0 requires Gradle 9.1.0 or later, and AGP 9.5 requires Gradle 9.6.0 or later. The `gradle-expert` skill now states these minimums.
+- Screenshot testing: Paparazzi 2.0.0-alpha05.1 or later is needed for AGP 9.0. The earlier note that alpha04 was required for Gradle 9 was incorrect.
+- Trigger keywords that collided across skills were removed from `android-jetpack-compose`, `android-passkeys-credential-manager`, `android-google-workspace-expert`, and `android-offline-first`. `npm run validate` reports no collisions.
+- Technical accuracy corrections across the skills, based on official Android, Gradle, SQLite, and library documentation.
+- Connectivity: `CONNECTIVITY_ACTION` is not delivered to manifest receivers for apps targeting API 24 and higher. `getProcessDefaultNetwork` and `setProcessDefaultNetwork` are replaced by `getBoundNetworkForProcess()` and `bindProcessToNetwork`.
+- Background execution: `canScheduleExactAlarms()` is guarded for API 31 and higher. The skill names `SCHEDULE_EXACT_ALARM` and `USE_EXACT_ALARM`.
+- Offline-first: the repository maps entities to domain models before it returns a Flow. The broadcast advice now uses `NetworkCallback`. The `REPLACE` note says that delete triggers can fire.
+- Security: `androidx.security:security-crypto` is marked deprecated as of 1.1.0-beta01. The `MasterKey` and `EncryptedSharedPreferences` example is labelled legacy.
+- Lint and quality: the `lint { }` block sits inside `android { }`. The ktlint tasks need a ktlint Gradle plugin. The Detekt plugin IDs are given for 1.x and 2.x.
+- Room: enums are removed from the list of types that need a `@TypeConverter`.
+- Sensors: the `registerListener` overload with `samplingPeriodUs` is available from API 9.
+- WebView: `setSafeBrowsingAllowlist` is wrapped in a `WebViewFeature` check. The `onRelease` prose matches the `destroy()` code.
+- Media and playback: Media3 playback names the `mediaPlayback` foreground service type and `FOREGROUND_SERVICE_MEDIA_PLAYBACK`. The Coil 3 package note is added. Macrobenchmark no longer says it generates Baseline Profiles.
+- Other skills: the AppFunctions sample no longer uses `isEnabled`. Bluetooth peripheral mode names `BLUETOOTH_ADVERTISE`. The sqlite-vec claims in `android-rag-local` are scoped to what was verified. The Wear Compose focus replacement is stated from the release notes. The SDUI skill no longer lists Epoxy as an SDUI library. The motion checklist uses "Remove animations". The speech recognizer note says to create it on the main thread.
+
+### Added
+
+- `npm run validate` and `npm run matrix` scripts for skill validation and README matrix generation.
+- `docs/model-knowledge-verification.json`, which records the status and evidence for the 59 model-knowledge-only audit findings. Most findings that are not verified are still open.
+
 ## [0.3.0] - 2026-12-09
 
 ### Added

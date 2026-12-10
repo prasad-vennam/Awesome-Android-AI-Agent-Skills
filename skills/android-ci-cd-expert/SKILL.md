@@ -32,7 +32,7 @@ A masterclass framework for configuring flawless Android CI/CD pipelines, automa
 
 - **Pattern**: R8 is not enabled by default in release builds; set `isMinifyEnabled = true` explicitly in the release build type. It strips unused code and renames classes to single letters, which **will crash your app** if you use Reflection or JSON serialization (like Gson/Moshi) without proper rules.
 - **Implementation** (Architect's checklist for R8):
-  1. **Data Models**: If using a local DB (Room) or Network API (Retrofit), you MUST add `@Keep` annotations to your Domain Models / DTOs, or add `-keep class com.example.model.** { *; }` to `proguard-rules.pro`.
+  1. **Reflection and Serialization Models**: If a reflection-based serializer (for example, Gson's reflective adapters) reads your models, keep only the classes or fields it reads. Use an annotation-based rule such as `-keepclassmembers,allowobfuscation class * { @com.google.gson.annotations.SerializedName <fields>; }`, or keep the specific classes in `proguard-rules.pro`. Room and Retrofit interfaces don't need `@Keep` on DTOs, and a package-wide `-keep` disables shrinking for every class in that package.
   2. **JNI / C++**: If using NDK, you must keep native methods using `-keepclasseswithmembernames class * { native <methods>; }`.
   3. **Empty Projects**: When scaffolding an empty project intended for production, you must NEVER leave `proguard-rules.pro` completely blank. At minimum, scaffold standard safeguards for Android endpoints.
   4. **Testing R8**: Advise the user to test the release build using `./gradlew installRelease` (rather than just debug) before shipping.
@@ -44,7 +44,7 @@ When generating `.github/workflows/android.yml`, adhere to the following Senior 
 - **Pattern** (Build & Test on PRs):
   - **Base OS**: Use `ubuntu-latest`.
   - **Java Setup**: Use `actions/setup-java@v4` with `distribution: 'zulu'` and `java-version: '17'` (or 21 for latest AGP).
-  - **Gradle Caching**: ALWAYS use `gradle/actions/setup-gradle@v3` to cache dependencies and speed up CI drastically.
+  - **Gradle Caching**: Use `gradle/actions/setup-gradle` to cache dependencies and speed up CI. Pin it to the current major version listed on the GitHub Marketplace.
   - **Verification**: Run `./gradlew lintDebug ktlintCheck testDebugUnitTest` sequentially.
 - **Guiderail** (Signing & Release): When generating a release workflow, never hardcode passwords. Ensure these environment variables are documented for the user to add to GitHub Secrets:
   - `KEYSTORE_BASE64`
@@ -55,8 +55,10 @@ When generating `.github/workflows/android.yml`, adhere to the following Senior 
 
 ```yaml
       - name: Decode Keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > app/keystore.jks
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > app/keystore.jks
       
       - name: Build Release AAB
         run: ./gradlew bundleRelease

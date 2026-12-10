@@ -45,7 +45,7 @@ Handling streaming audio, video playback, and Picture-in-Picture.
 - **Guiderail**: Hide the playback controls while `isInPictureInPictureMode` is true. Keep playback running in the `MediaSessionService`, so audio continues in PiP.
 
 ## 🚧 Critical Anti-Hallucination Guards
-- **Trap**: Do not hallucinate `MediaBrowserServiceCompat`. Media3 replaces the entire legacy MediaSessionCompat stack with a unified `MediaSessionService`.
+- **Trap**: Do not drop browse support when migrating from `MediaBrowserServiceCompat`. Media3 replaces it with `MediaLibraryService`, which extends `MediaSessionService` and stays compatible with `MediaBrowserCompat` clients. A playback-only service can use `MediaSessionService`. Media3 replaces `MediaSessionCompat` with `androidx.media3.session.MediaSession`.
 - **Trap**: Do not add `com.google.android.exoplayer2` dependencies to new code. Use `androidx.media3:media3-exoplayer`.
 - **Trap**: Do not leave an ExoPlayer instance alive after its screen leaves composition. Release it in `onDispose`.
 

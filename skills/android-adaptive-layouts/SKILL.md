@@ -38,7 +38,7 @@ Professional strategies for building flexible, responsive Android applications t
 - **Feed/Grid**: Compact uses 1-2 columns. Expanded uses 4-6 columns with responsive grid margins.
 
 ### 3. Adaptive Layout Tools
-- **`WindowSizeClass` (Material 3)**: Automatically categorizes the current window size. Use it to decide which UI to show based on `calculateWindowSizeClass()`.
+- **`WindowSizeClass` (Material 3 Adaptive)**: Automatically categorizes the current window size. Read it from `currentWindowAdaptiveInfo()` (in `androidx.compose.material3.adaptive`, the `material3-adaptive` artifact) and use it to decide which UI to show.
 - **`WindowAdaptiveInfo` + `calculatePaneScaffoldDirective()` (Foldable Support)**: `WindowAdaptiveInfo` combines the `WindowSizeClass` with the device posture (folding features and hinges). `calculatePaneScaffoldDirective(windowAdaptiveInfo, verticalHingePolicy)` returns the recommended pane layout for single-screen vs dual-screen/foldable devices. Both are `ExperimentalMaterial3AdaptiveApi`, so opt in explicitly.
   - **Rule**: Drive the pane count from the directive result, not from device type checks.
 

@@ -8,7 +8,6 @@ date_added: "2026-03-31"
 metadata:
   triggers:
     - "@offline-first"
-    - "room-database"
     - "work-manager"
     - "offline-sync"
     - "local-first"
@@ -37,6 +36,7 @@ Standard patterns for architecting professional-grade Android applications that 
       private val remoteSource: APIInterface
   ) {
       fun getItems(): Flow<List<Item>> = localSource.observeAll()
+          .map { entities -> entities.map { it.toDomain() } }
 
       suspend fun refreshItems() {
           val items = remoteSource.fetchItems()
@@ -68,14 +68,14 @@ Standard patterns for architecting professional-grade Android applications that 
 
 - **On Demand**: Refresh data when the user opens the screen.
 - **Periodic Sync**: Use WorkManager to sync data every few hours.
-- **Immediate Push**: Sync when the network changes, using `ConnectivityManager.NetworkCallback`. A receiver declared in the manifest for `CONNECTIVITY_ACTION` is not delivered on API 24 and higher.
+- **Immediate Push**: Sync when the network changes, using `ConnectivityManager.NetworkCallback`. A receiver declared in the manifest for `CONNECTIVITY_ACTION` is not delivered to apps that target API 24 and higher.
 
 ## 📦 Data Resiliency Checklist
 
 - [ ] **Error Handling**: Differentiate between network errors (Retry later) and server errors (Alert user).
 - [ ] **Optimistic UI**: Update the local state immediately, then sync with the server in the background.
 - [ ] **Data Expiration**: Add `timestamp` to local entries to decide when to refresh from the network.
-- [ ] **Conflict Resolution**: Prefer `@Upsert` over `OnConflictStrategy.REPLACE`, which deletes and reinserts the row and fires cascades. Or use custom logic based on "last modified" fields.
+- [ ] **Conflict Resolution**: Prefer `@Upsert` over `OnConflictStrategy.REPLACE`, which deletes and reinserts the row and can fire delete triggers. Or use custom logic based on "last modified" fields.
 
 ## 🚧 Critical Anti-Hallucination Guards
 

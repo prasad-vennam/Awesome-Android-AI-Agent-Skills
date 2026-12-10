@@ -28,7 +28,7 @@ Hardening Android apps against reverse engineering and runtime modifications.
 - **Pattern**: Keep only the classes that reflection or JNI needs, using narrow rules for serialization models and JNI bridges. Avoid package-wide keeps. Use `-keepattributes *Annotation*`.
 
 ### 2. Root & Tamper Detection
-- **Pattern**: Use Google Play Integrity API instead of hand-written root-checking scripts that look for `su` binaries.
+- **Pattern**: Use Google Play Integrity API instead of hand-written root-checking scripts that look for `su` binaries. Request the integrity token on the client, then decrypt and verify the verdict on your backend server. Never treat a client-side result as authoritative.
 
 ### 3. Shrinking and Obfuscation
 

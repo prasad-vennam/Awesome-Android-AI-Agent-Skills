@@ -55,7 +55,7 @@ Patterns for a production REST client on Android: one shared `OkHttpClient`, one
 ### 2. Suspend API Interfaces
 
 - **Pattern**: Declare endpoints as `suspend` functions. Return a DTO for success-only calls, or `Response<T>` when the caller needs the status code or headers.
-- **Anti-Pattern**: NEVER return `Call<T>` and call `execute()` on the main thread. NEVER wrap suspend calls in `runBlocking` in coroutine code. The one exception is the OkHttp `Authenticator` (see section 4), which is a blocking callback.
+- **Anti-Pattern**: NEVER return `Call<T>` and call `execute()` on the main thread. NEVER wrap suspend calls in `runBlocking` in coroutine code. The one exception is the OkHttp `Authenticator` (see section 4), which is a non-suspend callback.
 - **Implementation**:
   ```kotlin
   interface ItemApi {
@@ -94,7 +94,7 @@ Patterns for a production REST client on Android: one shared `OkHttpClient`, one
       private fun Response.retryCount(): Int = generateSequence(this) { it.priorResponse }.count() - 1
   }
   ```
-- **Guiderail**: `Authenticator` runs on OkHttp's worker thread, so `runBlocking` is acceptable there. Keep the refresh call itself minimal and serialized behind a `Mutex` inside `tokenStore`.
+- **Guiderail**: `Authenticator.authenticate` is a non-suspend callback, so `runBlocking` is acceptable there when OkHttp runs it on its dispatcher thread, which is the case for Retrofit `suspend` calls. Keep the refresh call itself minimal and serialized behind a `Mutex` inside `tokenStore`.
 
 ### 5. Error Mapping
 

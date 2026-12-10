@@ -86,7 +86,7 @@ The four layers of Compose animation:
 ## 🧪 Verification
 
 - [ ] **No Jank**: Check for dropped frames using the "Profile GPU Rendering" tool.
-- [ ] **Accessibility**: Does the animation obey "Reduce Motion" settings?
+- [ ] **Accessibility**: Does the animation obey the "Remove animations" system setting?
 - [ ] **Recomposition**: Does the animation cause the whole screen to recompose? (Optimize!)
 - [ ] **Edge Cases**: What happens if the animation is interrupted?
 

@@ -64,6 +64,7 @@ AsyncImage(
     modifier = Modifier.clip(CircleShape)
 )
 ```
+- **Package**: This snippet is Coil 3 (`io.coil-kt.coil3:coil-compose`, plus `coil-network-okhttp` for URL models). Its imports are `coil3.compose.AsyncImage` and `coil3.request.ImageRequest`. Coil 2 used `io.coil-kt` and `coil.*`, so the imports break under an upgrade.
 
 ### 2. Best Practices
 - [ ] **Disk Caching**: Ensure `ImageLoader` is configured to cache properly.
@@ -115,7 +116,7 @@ AndroidView(
 ## 🚧 Critical Anti-Hallucination Guards
 
 - **Trap**: `Size.ORIGINAL` disables downsampling. Do not use it for images shown in small boxes; pass an explicit `size()` instead.
-- **Trap**: Do not leave an ExoPlayer instance alive after its screen leaves composition. Release it in `onDispose`. The basic player sample above does not show this cleanup; wrap the player lifecycle in a `DisposableEffect` that calls `release()`.
+- **Trap**: Do not leave an ExoPlayer instance alive after its screen leaves composition. Release it in `onDispose`. The basic player sample above already does this with `DisposableEffect(exoPlayer) { onDispose { exoPlayer.release() } }`. Keep that release when you adapt the sample; dropping it leaks the player.
 - **Trap**: The `AsyncImage` sample passes `contentDescription = null`. That is only appropriate for decorative images; meaningful images need a description.
 - **Trap**: Do not keep playing audio over another audio source. Respect audio focus and pause when another source starts.
 

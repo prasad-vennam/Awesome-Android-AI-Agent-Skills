@@ -56,7 +56,7 @@ Professional strategies for translating high-fidelity design specifications into
 
 ### 3. Shadows & Elevation
 - Designs often have custom "Soft Shadows".
-- **Rule**: In Android, use `Modifier.shadow()` with a high `elevation` for M2, or use `MaterialTheme.colorScheme.surfaceColorAtElevation()` for modern M3 designs.
+- **Rule**: In Android, draw a design's soft shadows with `Modifier.shadow()` (or `Surface` `shadowElevation`), matching its shadow parameters. Use `MaterialTheme.colorScheme.surfaceColorAtElevation()` only for the tonal surface color, since it draws no shadow.
 
 ## 🚀 Speeding Up Implementation
 

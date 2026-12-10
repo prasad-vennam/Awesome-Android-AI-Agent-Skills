@@ -27,6 +27,7 @@ Location is sensitive data. Apps must gracefully handle denial of permissions an
 
 ### 2. Compose Maps
 - **Pattern**: Use the official Google Maps Compose library (`com.google.maps.android:maps-compose`).
+- **Prerequisites**: Add `<meta-data android:name="com.google.android.geo.API_KEY" android:value="YOUR_API_KEY" />` inside `<application>` in `AndroidManifest.xml`. The Maps SDK (`play-services-maps`, pulled in by `maps-compose`) needs Google Play services on the device.
 - **Implementation**:
   ```kotlin
   val cameraPositionState = rememberCameraPositionState {

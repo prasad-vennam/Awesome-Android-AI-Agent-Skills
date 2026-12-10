@@ -109,10 +109,10 @@ For the security checks that apply to any exported component, see the [Security 
 
 ### 5. Gate Functions at Runtime
 
-- **Pattern**: Start a function disabled, and enable it when the user turns the feature on. Set `isEnabled = false` on the declaration, then call `setAppFunctionEnabled` from app code.
+- **Pattern**: Don't put the enabled state in the declaration. The `isEnabled` metadata field was replaced by `AppFunctionState`, which you read with `AppFunctionManager.getAppFunctionStates`. Change the state from app code when the user turns the feature on. Confirm the setter's signature against the androidx.appfunctions 1.0.0-rc01 API before you copy the call.
 - **Implementation**:
   ```kotlin
-  @AppFunctionDeclaration(isEnabled = false, isDescribedByKDoc = true)
+  @AppFunctionDeclaration(isDescribedByKDoc = true)
   suspend fun createTask(request: NewTaskRequest): TaskResult
 
   suspend fun onAgentFeatureEnabled(context: Context) {

@@ -89,7 +89,7 @@ For the wider permission rules that apply to step counting and other activity da
 
 - **Pattern**: Use `SENSOR_DELAY_NORMAL`, `SENSOR_DELAY_UI`, `SENSOR_DELAY_GAME`, or `SENSOR_DELAY_FASTEST`. Use `SENSOR_DELAY_UI` for screen updates, and `SENSOR_DELAY_GAME` for real-time input.
 - **Guiderail**: The delay is a hint, not a guarantee. The system can deliver events faster or slower.
-- **Guiderail**: To set an exact delay, pass microseconds to `registerListener`. This form is available from API 11.
+- **Guiderail**: To set an exact delay, pass microseconds to `registerListener`. This form is available from API 9.
 - **Guiderail**: On API 31 and later, apps that target API 31 or later are capped at 200 Hz with `registerListener`. To go higher, declare `android.permission.HIGH_SAMPLING_RATE_SENSORS`. The cap clamps the rate, so check the gaps in `SensorEvent.timestamp` if the rate matters.
 
 ### 4. Know What Runs in the Background

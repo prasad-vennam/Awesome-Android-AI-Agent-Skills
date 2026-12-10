@@ -10,7 +10,6 @@ metadata:
     - "@jetpack-compose"
     - "compose-ui"
     - "build-screen"
-    - "material-3"
     - "composable"
 ---
 

@@ -31,10 +31,10 @@ The ultimate guide to modern, efficient, and modular Android builds with Gradle 
 
 Before starting any Gradle configuration, ensure the following core files are present and properly configured.
 
-### 1. `gradle-wrapper.properties` (9.0+)
+### 1. `gradle-wrapper.properties` (9.x, matched to AGP)
 
-- **Rule**: ALWAYS use Gradle 9.0 or later. AGP 9 requires Gradle 9.
-- **Core Setting**: `distributionUrl=https\://services.gradle.org/distributions/gradle-9.0-bin.zip`
+- **Rule**: ALWAYS use the minimum Gradle version that the AGP release notes list for your AGP version. AGP 9.0 requires Gradle 9.1.0 or later. AGP 9.5 requires Gradle 9.6.0 or later. AGP 9 never runs on Gradle 8.x.
+- **Core Setting** (example for AGP 9.5): `distributionUrl=https\://services.gradle.org/distributions/gradle-9.6.0-bin.zip`
 
 ### 2. `gradle.properties` (AndroidX & Performance)
 
@@ -62,7 +62,7 @@ Before starting any Gradle configuration, ensure the following core files are pr
   compose-ui = { group = "androidx.compose.ui", name = "ui", version.ref = "compose" }
 
   [plugins]
-  android-app = { id = "com.android.application", version = "9.0.0" }
+  android-app = { id = "com.android.application", version = "9.5.3" }
   ```
 
 ### 4. Kotlin DSL (`.kts`)

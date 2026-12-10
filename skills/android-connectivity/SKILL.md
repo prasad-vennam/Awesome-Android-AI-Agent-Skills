@@ -116,8 +116,8 @@ For HTTP clients and retry logic, see the [Networking with Retrofit skill](../an
 - **Replace**: `getAllNetworkInfo()` and `getNetworkInfo(int)` (API 23) with the callbacks in rule 2.
 - **Replace**: `getAllNetworks()` (API 31) with `registerNetworkCallback`.
 - **Replace**: `TYPE_*` constants (API 28) with `hasTransport(...)`.
-- **Replace**: The `CONNECTIVITY_ACTION` broadcast (API 28) with a `NetworkCallback`.
-- **Replace**: `getProcessDefaultNetwork` and `setProcessDefaultNetwork` (API 23) with `Network.openConnection` or `bindProcessToNetwork`.
+- **Replace**: The `CONNECTIVITY_ACTION` broadcast with a `NetworkCallback`. Apps targeting API 24 and higher do not receive it through a receiver declared in the manifest.
+- **Replace**: `getProcessDefaultNetwork` (API 23) with `getBoundNetworkForProcess()`, and `setProcessDefaultNetwork` (API 23) with `bindProcessToNetwork`. For a single request, prefer `Network.openConnection`.
 - **Do Not Call**: `reportBadNetwork` (API 23).
 
 ## 🚧 Critical Anti-Hallucination Guards

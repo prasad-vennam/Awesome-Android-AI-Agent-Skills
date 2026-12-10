@@ -77,7 +77,7 @@ Patterns for two platform behaviors that break layouts and back navigation when 
 
 ### 4. Predictive Back: Enable It in the Manifest
 
-- **Pattern**: Set `android:enableOnBackInvokedCallback="true"` on the `<application>` or `<activity>` element. On Android 14 and 15 this opt-in is required for the predictive back animations. Check the Android 16 release notes for the current default before relying on it.
+- **Pattern**: Set `android:enableOnBackInvokedCallback="true"` on the `<application>` or `<activity>` element. On Android 15, the system back animations appear only for apps that opt in with this flag. On Android 16, they are enabled by default for apps targeting API 36, and `false` opts out.
 - **Anti-Pattern**: NEVER call `finish()` from inside a back callback when your navigation state should decide what happens. Let the navigation layer pop the back stack.
 
 ### 5. Back Handling in Compose

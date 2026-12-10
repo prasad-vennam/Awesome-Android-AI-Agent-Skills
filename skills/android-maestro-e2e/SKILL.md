@@ -29,7 +29,7 @@ Patterns for black-box end-to-end tests that drive the installed app the way a u
 
 ### 1. Install and Run
 
-- **Pattern**: Install the Maestro CLI from the official docs, then run a flow with `maestro test`. Install the app on the device first, or let the flow install it.
+- **Pattern**: Install the Maestro CLI from the official docs, then run a flow with `maestro test`. Install the app on the device first. The flow launches an installed app and does not install it.
 - **Implementation**:
   ```bash
   maestro --version
@@ -83,7 +83,7 @@ Patterns for black-box end-to-end tests that drive the installed app the way a u
 
 - **Trap**: Maestro text selectors are regular expressions matched against the element's text. Escape characters such as `$`, `(`, and `.` when you mean them literally.
 - **Trap**: `id` selectors use the Android resource ID. A Compose test tag is visible only when `testTagsAsResourceId` is set.
-- **Trap**: Maestro is black-box. It doesn't see Compose semantics or Espresso matchers, so a label that exists only for accessibility may be hard to select. Use `maestro studio` to inspect what it sees.
+- **Trap**: Maestro is black-box. It reads the accessibility tree, which includes Compose text and semantics, but not Espresso matchers. Use `maestro studio` to inspect what it sees.
 - **Trap**: `clearState: true` resets app data. Use it on purpose, not in every step.
 
 ## 🧪 Verification

@@ -36,4 +36,4 @@ Server-Driven UI allows you to dynamically change an app's UI layout, components
 - **Implementation**: ALWAYS implement an `UnknownComponentRenderer` that silently ignores or gracefully placeholders unknown structures without crashing the app or breaking the compose tree.
 
 ## 🚧 Critical Anti-Hallucination Guards
-- **Trap**: Do not hallucinate massive third-party legacy SDUI libraries (like Lithium or Epoxy) for new Compose apps! Always write a pure Jetpack Compose pipeline using Kotlin Serialization Polymorphic dispatch instead of relying on outdated RecyclerView-based dynamic rendering.
+- **Trap**: Do not hallucinate massive third-party legacy SDUI libraries for new Compose apps! Always write a pure Jetpack Compose pipeline using Kotlin Serialization Polymorphic dispatch instead of relying on outdated RecyclerView-based dynamic rendering.

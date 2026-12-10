@@ -31,6 +31,7 @@ Implementing accessible voice interfaces.
 
 ```kotlin
 // Offline is a preference, not a guarantee.
+// Create, configure, and destroy the recognizer on the main thread.
 val recognizer = SpeechRecognizer.createSpeechRecognizer(context)
 recognizer.setRecognitionListener(listener) // set before startListening
 val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {

@@ -38,8 +38,8 @@ Professional security practices for protecting sensitive user data, identity, an
 - **Anti-Pattern**: NEVER store encryption keys in resources or hardcoded.
 - **Implementation**: In the Android Keystore System, use `KeyGenerator` initialized with a `KeyGenParameterSpec` built from `KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT` and `setBlockModes(KeyProperties.BLOCK_MODE_GCM)`.
 - **Guiderail**: Use **GCM (Galois/Counter Mode)** for authenticated encryption.
-- **Deprecated (verify before use)**: `androidx.security:security-crypto` (`EncryptedSharedPreferences`, `MasterKey`) is deprecated. Its release notes for 1.1.0-beta01 (June 4, 2025) say: "Deprecated all APIs in favour of existing platform APIs and direct use of Android Keystore." The maven metadata checked on 2026-12-07 still lists 1.1.0 (July 30, 2025) as the latest release. Re-check the release notes before adding the dependency. The release notes name no specific replacement artifact; they point to existing platform APIs and direct use of the Android Keystore System.
-- **Legacy example (deprecated library)**: Use `Jetpack Security` to encrypt standard `SharedPreferences` (EncryptedSharedPreferences). Do not copy this into new code without checking the status above:
+- **Status**: `androidx.security:security-crypto` (`EncryptedSharedPreferences`, `MasterKey`) is deprecated as of 1.1.0-beta01 (June 4, 2025). Its release notes say: "Deprecated all APIs in favour of existing platform APIs and direct use of Android Keystore." Use the Keystore pattern above in new code. The release notes name no replacement artifact.
+- **Legacy only (deprecated library)**: Existing code may still use `EncryptedSharedPreferences` through `MasterKey`. Maintain it, and migrate it to Keystore-backed storage. Do not copy this into new code:
 ```kotlin
 val masterKey = MasterKey.Builder(context).setKeyScheme(AES256_GCM).build()
 val sharedPrefs = EncryptedSharedPreferences.create(
@@ -67,7 +67,7 @@ val sharedPrefs = EncryptedSharedPreferences.create(
 ## 🚧 Critical Anti-Hallucination Guards
 
 - **Trap**: NEVER store encryption keys in resources or hardcode them. Keep keys in the Android Keystore System.
-- **Trap**: `androidx.security:security-crypto` is deprecated (see Confidentiality). Confirm its current status before adding the dependency.
+- **Trap**: `androidx.security:security-crypto` is deprecated (see Confidentiality). Do not add it to new code.
 - **Trap**: Misconfigured R8 rules *will* crash the app if reflection relies on stripped classes. Review R8 rules as described in the [CI/CD Expert Skill](../android-ci-cd-expert/SKILL.md).
 - **Trap**: Do NOT leave backups enabled for sensitive data. Set `android:allowBackup="false"`.
 - **Trap**: Do NOT allow cleartext traffic. Set `android:usesCleartextTraffic="false"` and use HTTPS (TLS 1.2+).

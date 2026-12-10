@@ -48,7 +48,7 @@ adb get-serialno
 - **Type Text**: `adb shell input text "HelloAgent"`
 - **Tap Coordinate**: `adb shell input tap 500 500`
 - **Back Button**: `adb shell input keyevent 4`
-- **Unlock Device**: `adb shell input keyevent 82`
+- **Wake or dismiss a swipe lock only**: `adb shell input keyevent 82`. It does not unlock a PIN, pattern, or password device (see the trap below).
 
 ### 4. File Transfers
 

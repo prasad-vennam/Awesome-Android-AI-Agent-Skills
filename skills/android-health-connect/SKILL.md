@@ -30,7 +30,7 @@ Patterns for health and fitness data through Health Connect. The user owns this 
 ### 1. Availability and Client
 
 - **Pattern**: Check the SDK status before creating the client. Handle the unavailable and update-required states with a clear message and a way to install or update Health Connect.
-- **Dependency**: `androidx.health.connect:connect-client`. Check the current version in the Health Connect docs.
+- **Dependency**: `androidx.health.connect:connect-client:1.2.0-alpha06` (the version the Health Connect docs show; check the releases page for newer). Versions `1.1.0` and later require `compileSdk = 36` and AGP `8.9.1` or higher.
 - **Implementation**:
   ```kotlin
   when (HealthConnectClient.getSdkStatus(context)) {

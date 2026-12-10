@@ -36,7 +36,9 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test test/cli.test.js"
+    "test": "node --test test/cli.test.js",
+    "validate": "python3 scripts/validate_skills.py",
+    "matrix": "python3 scripts/generate_readme_matrix.py"
   },
   "publishConfig": {
     "access": "public"

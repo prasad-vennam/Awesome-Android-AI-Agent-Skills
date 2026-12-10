@@ -12,7 +12,6 @@ metadata:
     - "google-drive"
     - "oauth-scopes"
     - "google-credentials"
-    - "credential-manager"
 ---
 
 # Google Workspace Integration Expert 📅🔐

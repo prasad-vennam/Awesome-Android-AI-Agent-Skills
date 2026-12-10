@@ -63,7 +63,7 @@ fun Modifier.rotaryScrollable(
 ): Modifier
 ```
 
-Use `RotaryScrollableDefaults.behavior(scrollState)` for scrolling with fling, or `RotaryScrollableDefaults.snapBehavior(...)` when snapping is required. Pair it with `Modifier.requestFocusOnHierarchyActive()` so the list has crown focus. This replaces the deprecated `rememberActiveFocusRequester()`.
+Use `RotaryScrollableDefaults.behavior(scrollState)` for scrolling with fling, or `RotaryScrollableDefaults.snapBehavior(...)` when snapping is required. Pair it with `Modifier.requestFocusOnHierarchyActive()` so the list has crown focus. The deprecated `rememberActiveFocusRequester()` is replaced by `remember { FocusRequester() }` plus `Modifier.hierarchicalFocusRequester(focusRequester)`.
 
 ```kotlin
 import androidx.wear.compose.foundation.requestFocusOnHierarchyActive

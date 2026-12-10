@@ -89,7 +89,7 @@ Use `CompositionLocal` or `colorScheme` extensions to add extra colors not in M3
 
 - [ ] **Design Tokens**: Match your variable names exactly with Figma tokens (e.g., `md_sys_color_primary`).
 - [ ] **Material 3 Shapes**: Define corner radii once in `Shapes` and consume them as `MaterialTheme.shapes.*` (for example, `medium` for cards and `large` for buttons). Don't write `RoundedCornerShape(...)` inline. See the [Compose Design Token Enforcement](../android-compose-design-system/SKILL.md) skill.
-- [ ] **Elevation**: Use `Surface` or `MaterialTheme.colorScheme.surfaceColorAtElevation()` instead of shadow modifiers for modern translucent effects.
+- [ ] **Elevation**: Use `Surface` `tonalElevation` or `MaterialTheme.colorScheme.surfaceColorAtElevation()` for M3 tonal surface color. Add `shadowElevation` or `Modifier.shadow()` only when a real drop shadow is wanted.
 - [ ] **Icons**: Use the Material Symbols official icons with uniform sizes (typically 24dp).
 
 ## 📐 Typography Rules

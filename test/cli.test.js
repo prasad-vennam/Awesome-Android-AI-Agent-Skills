@@ -111,10 +111,10 @@ test('cursor install writes skills to .cursor/skills and a rule file that indexe
   });
 });
 
-test('antigravity install copies skills to .agent/skills without writing an index', () => {
+test('antigravity install copies skills to .agents/skills without writing an index', () => {
   withTempProject(() => {
     assert.equal(run(['install', '--agent', 'antigravity', '--skill', 'android-sensors']), 0);
-    assert.ok(fs.existsSync(path.join('.agent', 'skills', 'android-sensors', 'SKILL.md')));
+    assert.ok(fs.existsSync(path.join('.agents', 'skills', 'android-sensors', 'SKILL.md')));
     assert.ok(!fs.existsSync('AGENTS.md'));
   });
 });

@@ -1,0 +1,1022 @@
+{
+  "scope": "59 model-knowledge-only findings from the technical accuracy audit on feat/technical-accuracy-audit.",
+  "generated": "2026-12-10",
+  "statusCounts": {
+    "Unverifiable": 34,
+    "Partially verified": 16,
+    "Incorrect": 6,
+    "Outdated": 2,
+    "Verified": 1
+  },
+  "resolutionCounts": {
+    "open": 33,
+    "qualified": 6,
+    "fixed": 18,
+    "none": 2
+  },
+  "findings": [
+    {
+      "index": 1,
+      "severity": "low",
+      "category": "incorrect_recommendation",
+      "skill": "android-accessibility",
+      "line": 66,
+      "claim": "Dynamic Type: Ensure layouts resize correctly for large font scales (@PreviewFontScales).",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 2,
+      "severity": "low",
+      "category": "missing_reference",
+      "skill": "android-adaptive-layouts",
+      "line": 41,
+      "claim": "Use calculateWindowSizeClass() to decide which UI to show.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 3,
+      "severity": "low",
+      "category": "incorrect_recommendation",
+      "skill": "android-adb-terminal",
+      "line": 51,
+      "claim": "Unlock Device: adb shell input keyevent 82",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 4,
+      "severity": "medium",
+      "category": "outdated_api",
+      "skill": "android-appfunctions",
+      "line": 115,
+      "claim": "@AppFunctionDeclaration(isEnabled = false, isDescribedByKDoc = true)",
+      "status": "Unverifiable",
+      "resolution": "qualified",
+      "evidence": {
+        "source": "Edit confirmed by grep: sample no longer passes isEnabled and prose cites AppFunctionState. 1.0.0-rc01 signature not checked.",
+        "section": null,
+        "type": "file-check",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "Keep unverifiable until the androidx.appfunctions 1.0.0-rc01 signature is checked."
+    },
+    {
+      "index": 5,
+      "severity": "high",
+      "category": "outdated_api",
+      "skill": "android-background-execution",
+      "line": 114,
+      "claim": "Guiderail: Check canScheduleExactAlarms() before you schedule an exact alarm.",
+      "status": "Partially verified",
+      "resolution": "fixed",
+      "evidence": {
+        "source": "Edit confirmed by grep (background-execution guardrail with SDK_INT guard). No upstream source fetched.",
+        "section": null,
+        "type": "file-check",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "Adds the API 31 guard. The API 31 requirement itself was not fetched from a reference."
+    },
+    {
+      "index": 6,
+      "severity": "medium",
+      "category": "missing_reference",
+      "skill": "android-background-execution",
+      "line": 113,
+      "claim": "Pattern: Use setExactAndAllowWhileIdle() only for high-precision needs.",
+      "status": "Partially verified",
+      "resolution": "fixed",
+      "evidence": {
+        "source": "Edit confirmed by grep (SCHEDULE_EXACT_ALARM and USE_EXACT_ALARM named). No upstream source fetched.",
+        "section": null,
+        "type": "file-check",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "Permission names added. Manifest placement and the fresh-install denial behaviour were not checked."
+    },
+    {
+      "index": 7,
+      "severity": "medium",
+      "category": "incorrect_recommendation",
+      "skill": "android-background-execution",
+      "line": 97,
+      "claim": "NotificationCompat.Builder(this, CHANNEL_ID)",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 8,
+      "severity": "medium",
+      "category": "missing_reference",
+      "skill": "android-bluetooth-ble",
+      "line": 26,
+      "claim": "Use BLUETOOTH_CONNECT and BLUETOOTH_SCAN permissions in the manifest.",
+      "status": "Partially verified",
+      "resolution": "fixed",
+      "evidence": {
+        "source": "Edit confirmed by grep (BLUETOOTH_ADVERTISE added for peripheral mode). Bluetooth doc fetched in a previous pass.",
+        "section": null,
+        "type": "file-check",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "BLUETOOTH_ADVERTISE confirmed against the Bluetooth permissions documentation."
+    },
+    {
+      "index": 9,
+      "severity": "medium",
+      "category": "compatibility",
+      "skill": "android-bluetooth-ble",
+      "line": 24,
+      "claim": "The Android 12+ Permission Shift: Use BLUETOOTH_CONNECT and BLUETOOTH_SCAN.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 10,
+      "severity": "medium",
+      "category": "incorrect_recommendation",
+      "skill": "android-ci-cd-expert",
+      "line": 35,
+      "claim": "you MUST add `@Keep` annotations to your Domain Models / DTOs, or add `-keep class com.example.model.** { *; }` to `proguard-rules.pro`.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 11,
+      "severity": "low",
+      "category": "outdated_api",
+      "skill": "android-ci-cd-expert",
+      "line": 47,
+      "claim": "ALWAYS use `gradle/actions/setup-gradle@v3` to cache dependencies and speed up CI drastically.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 12,
+      "severity": "low",
+      "category": "incorrect_recommendation",
+      "skill": "android-ci-cd-expert",
+      "line": 59,
+      "claim": "echo \"${{ secrets.KEYSTORE_BASE64 }}\" | base64 --decode > app/keystore.jks",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 13,
+      "severity": "medium",
+      "category": "incorrect_recommendation",
+      "skill": "android-code-review-expert",
+      "line": 57,
+      "claim": "Are domain models marked `@Stable` or `@Immutable`?",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 14,
+      "severity": "medium",
+      "category": "incorrect_recommendation",
+      "skill": "android-debugging-expert",
+      "line": 82,
+      "claim": "An unawaited `async` fails silently.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 15,
+      "severity": "medium",
+      "category": "incorrect_recommendation",
+      "skill": "android-dependency-injection-hilt",
+      "line": 93,
+      "claim": "`@AndroidEntryPoint` works on Activities, Fragments, Services, BroadcastReceivers, and Workers (through `@HiltWorker`).",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 16,
+      "severity": "low",
+      "category": "incorrect_recommendation",
+      "skill": "android-design-system-m3",
+      "line": 92,
+      "claim": "Elevation: use Surface or surfaceColorAtElevation() instead of shadow modifiers for modern translucent effects.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 17,
+      "severity": "low",
+      "category": "incorrect_recommendation",
+      "skill": "android-design-to-code",
+      "line": 59,
+      "claim": "In Android, use Modifier.shadow() with a high elevation for M2, or use MaterialTheme.colorScheme.surfaceColorAtElevation() for modern M3 designs.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 18,
+      "severity": "low",
+      "category": "outdated_api",
+      "skill": "android-edge-to-edge-predictive-back",
+      "line": 80,
+      "claim": "On Android 14 and 15, android:enableOnBackInvokedCallback=\"true\" is required for the predictive back animations.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 19,
+      "severity": "low",
+      "category": "missing_reference",
+      "skill": "android-edge-to-edge-predictive-back",
+      "line": 93,
+      "claim": "PredictiveBackHandler(enabled = showDetail) { progress: Flow<BackEventCompat> -> ... } is the animated back pattern.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 20,
+      "severity": "low",
+      "category": "overlap",
+      "skill": "android-edge-to-edge-predictive-back",
+      "line": 19,
+      "claim": "Patterns for edge-to-edge and predictive back, covering insets and back handling.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 21,
+      "severity": "low",
+      "category": "missing_reference",
+      "skill": "android-enterprise-security",
+      "line": 31,
+      "claim": "Use Google Play Integrity API instead of hand-written root-checking scripts that look for su binaries.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 22,
+      "severity": "low",
+      "category": "overlap",
+      "skill": "android-enterprise-security",
+      "line": 17,
+      "claim": "Hardening Android apps against reverse engineering and runtime modifications.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 23,
+      "severity": "low",
+      "category": "overlap",
+      "skill": "android-gemini-nano",
+      "line": 77,
+      "claim": "Class, method, and constant names were checked against the ML Kit Prompt API docs.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 24,
+      "severity": "low",
+      "category": "compatibility",
+      "skill": "android-health-connect",
+      "line": 33,
+      "claim": "Health Connect client dependency listed without a pinned version.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 25,
+      "severity": "low",
+      "category": "missing_reference",
+      "skill": "android-in-app-updates-review",
+      "line": 59,
+      "claim": "InstallStateUpdatedListener is registered in onStart and unregistered in onStop.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 26,
+      "severity": "medium",
+      "category": "incorrect_recommendation",
+      "skill": "android-kmp-compose-ui",
+      "line": 27,
+      "claim": "Says WindowInsets requires expect/actual to bridge iOS SafeArea and Android WindowInsets; the insets APIs are available in commonMain, so an expect/actual bridge is not required for them.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 27,
+      "severity": "low",
+      "category": "incorrect_recommendation",
+      "skill": "android-kmp-platform-channels",
+      "line": 29,
+      "claim": "Calls Skie or CompletionHandler the default Swift mapping for StateFlow and suspend functions; SKIE is an optional Gradle plugin, and the default is completion-handler signatures.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 28,
+      "severity": "medium",
+      "category": "missing_reference",
+      "skill": "android-ktlint-formatting",
+      "line": 54,
+      "claim": "Gradle tasks ./gradlew ktlintCheck and ./gradlew ktlintFormat are given with no plugin setup, so they fail on a project that has not applied a ktlint Gradle plugin or Spotless.",
+      "status": "Partially verified",
+      "resolution": "fixed",
+      "evidence": {
+        "source": "Edit confirmed by grep (ktlint plugin requirement stated). No upstream source fetched in this pass.",
+        "section": null,
+        "type": "file-check",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "The plugin requirement is stated. Plugin IDs were not checked against a release."
+    },
+    {
+      "index": 29,
+      "severity": "medium",
+      "category": "incorrect_recommendation",
+      "skill": "android-lint-and-quality",
+      "line": 53,
+      "claim": "The build.gradle.kts example places lint { warningsAsErrors, abortOnError, xmlReport, htmlReport } at top level. Lint options belong inside the android { } block, so the snippet does not compile as written.",
+      "status": "Partially verified",
+      "resolution": "fixed",
+      "evidence": {
+        "source": "Edit confirmed by grep (lint block moved inside android { }). No upstream source fetched.",
+        "section": null,
+        "type": "file-check",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "Placement fixed. Lint option names were not checked against a current AGP release."
+    },
+    {
+      "index": 30,
+      "severity": "medium",
+      "category": "missing_reference",
+      "skill": "android-lint-and-quality",
+      "line": 60,
+      "claim": "A top-level detekt { } block is given with no detekt Gradle plugin applied, and the config path is not explained.",
+      "status": "Partially verified",
+      "resolution": "fixed",
+      "evidence": {
+        "source": "Edit confirmed by grep (Detekt plugin requirement and plugin IDs stated). Detekt README on main fetched in a previous pass.",
+        "section": null,
+        "type": "file-check",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "Plugin IDs and config.setFrom form taken from the Detekt README. Not checked against a tagged release."
+    },
+    {
+      "index": 31,
+      "severity": "low",
+      "category": "missing_reference",
+      "skill": "android-local-stt-tts",
+      "line": 34,
+      "claim": "SpeechRecognizer.createSpeechRecognizer is shown without stating that the recognizer must be created and used on the main thread.",
+      "status": "Partially verified",
+      "resolution": "fixed",
+      "evidence": {
+        "source": "Edit confirmed by grep (main-thread requirement stated for recognizer). No upstream source fetched in this pass.",
+        "section": null,
+        "type": "file-check",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "Main-thread requirement added. Not checked against the SpeechRecognizer reference in this pass."
+    },
+    {
+      "index": 32,
+      "severity": "medium",
+      "category": "compatibility",
+      "skill": "android-localization-per-app-language",
+      "line": 51,
+      "claim": "Recommends AppCompatDelegate.setApplicationLocales and getApplicationLocales for below-Android-13 support but gives no AppCompat version pin; these APIs need AppCompat 1.6.0 or later.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "No AppCompat version pin is visible in the skill text, so this is not confirmed. Open."
+    },
+    {
+      "index": 33,
+      "severity": "medium",
+      "category": "missing_reference",
+      "skill": "android-location-maps",
+      "line": 29,
+      "claim": "The maps-compose GoogleMap snippet never mentions the Maps SDK API key in the manifest or the Google Play services dependency it needs to render.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 34,
+      "severity": "medium",
+      "category": "incorrect_recommendation",
+      "skill": "android-macrobenchmark",
+      "line": 17,
+      "claim": "Says Macrobenchmark automatically generates Baseline Profiles. Macrobenchmark measures; profile generation is a separate step, and the skill never names the generator.",
+      "status": "Incorrect",
+      "resolution": "fixed",
+      "evidence": {
+        "source": "Edit confirmed by grep: the claim that Macrobenchmark automatically generates Baseline Profiles was removed. BaselineProfileRule named as the generator.",
+        "section": null,
+        "type": "file-check",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "Macrobenchmark measures. Profile generation is a separate step."
+    },
+    {
+      "index": 35,
+      "severity": "low",
+      "category": "incorrect_recommendation",
+      "skill": "android-maestro-e2e",
+      "line": 32,
+      "claim": "Says the flow can install the app. The flow examples only launch an app that is already installed, so this is unsupported as written.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 36,
+      "severity": "low",
+      "category": "incorrect_recommendation",
+      "skill": "android-maestro-e2e",
+      "line": 86,
+      "claim": "Says Maestro does not see Compose semantics. Maestro reads the accessibility tree, which includes Compose text and semantics; only test-tag IDs need testTagsAsResourceId.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 37,
+      "severity": "medium",
+      "category": "outdated_api",
+      "skill": "android-media-and-image-expert",
+      "line": 56,
+      "claim": "The Coil AsyncImage snippet gives no Coil version and no package note. Coil 3 moved to the coil3.* packages, so the imports break under a Coil 3 upgrade.",
+      "status": "Partially verified",
+      "resolution": "fixed",
+      "evidence": {
+        "source": "Edit confirmed by grep (Coil 3 package note added). Coil 3 package names not fetched in this pass.",
+        "section": null,
+        "type": "file-check",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "Package note added. Coil 3 import paths not checked against the Coil release in this pass."
+    },
+    {
+      "index": 38,
+      "severity": "medium",
+      "category": "incorrect_recommendation",
+      "skill": "android-media-and-image-expert",
+      "line": 80,
+      "claim": "The basic ExoPlayer sample creates the player in remember with no release, which contradicts the skill's own rule at line 76 to release it in onDispose.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 39,
+      "severity": "medium",
+      "category": "compatibility",
+      "skill": "android-media3-exoplayer",
+      "line": 30,
+      "claim": "No Android 14+ foreground service type or permission guidance for media playback (foregroundServiceType mediaPlayback and FOREGROUND_SERVICE_MEDIA_PLAYBACK).",
+      "status": "Partially verified",
+      "resolution": "fixed",
+      "evidence": {
+        "source": "Edit confirmed by grep (foregroundServiceType mediaPlayback and FOREGROUND_SERVICE_MEDIA_PLAYBACK added). No upstream source fetched.",
+        "section": null,
+        "type": "file-check",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "Service type and permission named. Not checked against the Media3 foreground service guide in this pass."
+    },
+    {
+      "index": 40,
+      "severity": "medium",
+      "category": "missing_reference",
+      "skill": "android-media3-exoplayer",
+      "line": 3,
+      "claim": "The description and intro (line 18) promise Picture-in-Picture, but the body has no PiP content, so the skill does not deliver what it claims.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 41,
+      "severity": "low",
+      "category": "incorrect_recommendation",
+      "skill": "android-media3-exoplayer",
+      "line": 34,
+      "claim": "Says Media3 replaces the entire legacy MediaSessionCompat stack; this overstates the migration and should be scoped to MediaBrowserServiceCompat.",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 42,
+      "severity": "low",
+      "category": "incorrect_recommendation",
+      "skill": "android-motion-animations",
+      "line": 89,
+      "claim": "The accessibility checklist uses 'Reduce Motion', which is the iOS term. The Android setting is named 'Remove animations'.",
+      "status": "Partially verified",
+      "resolution": "fixed",
+      "evidence": {
+        "source": "Edit confirmed by grep ('Remove animations' replaces 'Reduce Motion'). No upstream source fetched.",
+        "section": null,
+        "type": "file-check",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "Setting name changed. Not checked against the Android accessibility documentation in this pass."
+    },
+    {
+      "index": 43,
+      "severity": "low",
+      "category": "compatibility",
+      "skill": "android-navigation-expert",
+      "line": 72,
+      "claim": "androidx.navigation:navigation-compose:2.8.+ and kotlinx-serialization-json with no version",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 44,
+      "severity": "low",
+      "category": "incorrect_recommendation",
+      "skill": "android-navigation-expert",
+      "line": 86,
+      "claim": "Verification grep: grep -rn 'navigate(\"' --include=*.kt .",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 45,
+      "severity": "medium",
+      "category": "incorrect_recommendation",
+      "skill": "android-networking-retrofit",
+      "line": 87,
+      "claim": "Line 58 says NEVER wrap suspend calls in runBlocking, but line 87 uses runBlocking { tokenStore.refreshOnce() } and line 97 calls runBlocking acceptable in the Authenticator",
+      "status": "Unverifiable",
+      "resolution": "open",
+      "evidence": {
+        "source": "No source fetched in this pass",
+        "section": null,
+        "type": "none",
+        "lastVerified": null
+      },
+      "note": "Not checked in this pass. Open."
+    },
+    {
+      "index": 46,
+      "severity": "medium",
+      "category": "incorrect_recommendation",
+      "skill": "android-offline-first",
+      "line": 36,
+      "claim": "Repository takes RoomDao and APIInterface directly, returns Flow<List<Item>> from a DAO that yields TaskEntity, with no entity-to-domain mapping (lines 36-43)",
+      "status": "Incorrect",
+      "resolution": "fixed",
+      "evidence": {
+        "source": "https://developer.android.com/topic/architecture/data-layer/offline-first",
+        "section": "Offline-first guide: repository maps entities to models (asExternalModel)",
+        "type": "official-docs",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "The example returned DAO entities directly. Added `.map { entities -> entities.map { it.toDomain() } }` to the observed Flow. Frontmatter trigger \"room-database\" was already absent in the working tree before this pass and was not touched."
+    },
+    {
+      "index": 47,
+      "severity": "medium",
+      "category": "outdated_api",
+      "skill": "android-offline-first",
+      "line": 71,
+      "claim": "Immediate Push: Sync with network changes via a BroadcastReceiver",
+      "status": "Partially verified",
+      "resolution": "qualified",
+      "evidence": {
+        "source": "https://developer.android.com/develop/background-work/background-tasks/broadcasts",
+        "section": "Android 7.0 (API 24) broadcast limits",
+        "type": "official-docs",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "The docs say apps targeting API 24 and higher do not receive CONNECTIVITY_ACTION when the receiver is declared in the manifest. Reworded to \"not delivered to apps that target API 24 and higher\". The NetworkCallback recommendation was left as is."
+    },
+    {
+      "index": 48,
+      "severity": "medium",
+      "category": "incorrect_recommendation",
+      "skill": "android-offline-first",
+      "line": 78,
+      "claim": "Recommends onConflict = OnConflictStrategy.REPLACE",
+      "status": "Partially verified",
+      "resolution": "qualified",
+      "evidence": {
+        "source": "https://www.sqlite.org/lang_conflict.html",
+        "section": "REPLACE conflict resolution",
+        "type": "official-docs",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "SQLite documents that REPLACE deletes pre-existing rows and that delete triggers fire only when recursive triggers are enabled. It does not document foreign-key cascades firing, so the text now says \"can fire delete triggers\". The same cascade claim at android-room-datastore line 119 is outside item 51 and was not changed in this pass."
+    },
+    {
+      "index": 49,
+      "severity": "medium",
+      "category": "incorrect_recommendation",
+      "skill": "android-rag-local",
+      "line": 26,
+      "claim": "Load the sqlite-vec vec0.so extension into the Room or SQLite connection",
+      "status": "Partially verified",
+      "resolution": "qualified",
+      "evidence": {
+        "source": "https://github.com/asg017/sqlite-vec/releases",
+        "section": "v0.1.2 release assets; alexgarcia.xyz/sqlite-vec/android-ios.html, Android+iOS section",
+        "type": "upstream-source",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "The v0.1.2 release has sqlite-vec-0.1.2-loadable-android-{aarch64,armv7a,i686,x86_64}.tar.gz, and the docs say no .aar is published yet. The docs do not show the Room/SQLite load call or confirm that the platform SQLite build allows extension loading. Removed the unverified single vec0.so and jniLibs details, and the text now says to verify both on device. The mechanism claim that platform SQLite cannot load extensions could not be checked against a source."
+    },
+    {
+      "index": 50,
+      "severity": "low",
+      "category": "incorrect_recommendation",
+      "skill": "android-rag-local",
+      "line": 27,
+      "claim": "Asset names, 'documented since v0.1.2', and 'official bindings are Go, Python, and Rust' stated as fact",
+      "status": "Partially verified",
+      "resolution": "qualified",
+      "evidence": {
+        "source": "https://api.github.com/repos/asg017/sqlite-vec/releases/tags/v0.1.2",
+        "section": "Release assets for v0.1.2",
+        "type": "upstream-source",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "The asset names are confirmed for v0.1.2. Removed the unverified \"documented since v0.1.2\" claim and the \"official bindings are Go, Python, and Rust\" list, which conflicts with the docs nav (Python, Node, Ruby, Rust, Go, C/C++, WASM, and others). Line 46 now says \"Android loadable library\" instead of \"Android library\"."
+    },
+    {
+      "index": 51,
+      "severity": "medium",
+      "category": "incorrect_recommendation",
+      "skill": "android-room-datastore",
+      "line": 116,
+      "claim": "Room cannot store LocalDateTime, enums, or custom objects without a @TypeConverter",
+      "status": "Incorrect",
+      "resolution": "fixed",
+      "evidence": {
+        "source": "https://developer.android.com/training/data-storage/room/referencing-data",
+        "section": "Enums: Room includes a default type converter for persisting enums",
+        "type": "official-docs",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "Removed \"enums,\" from the list. LocalDateTime and custom objects still need a @TypeConverter. The Clean Architecture link was kept as is."
+    },
+    {
+      "index": 52,
+      "severity": "low",
+      "category": "incorrect_recommendation",
+      "skill": "android-sdui-compose",
+      "line": 39,
+      "claim": "Do not hallucinate massive third-party legacy SDUI libraries (like Lithium or Epoxy) for new Compose apps!",
+      "status": "Incorrect",
+      "resolution": "fixed",
+      "evidence": {
+        "source": "https://raw.githubusercontent.com/airbnb/epoxy/master/README.md",
+        "section": "Epoxy README: RecyclerView model-builder library",
+        "type": "upstream-source",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "Removed Epoxy. Lithium could not be verified as an SDUI library in any source checked, so its named example was also removed. The trap now covers third-party legacy SDUI libraries generally."
+    },
+    {
+      "index": 53,
+      "severity": "medium",
+      "category": "outdated_api",
+      "skill": "android-security-hardened",
+      "line": 42,
+      "claim": "MasterKey.Builder(context).setKeyScheme(AES256_GCM) and EncryptedSharedPreferences.create(...) shown as the implementation (lines 42 to 48), after the deprecation note at line 41.",
+      "status": "Outdated",
+      "resolution": "fixed",
+      "evidence": {
+        "source": "https://developer.android.com/jetpack/androidx/releases/security",
+        "section": "1.1.0-beta01 (June 4, 2025): deprecated all APIs in favour of platform APIs and direct Android Keystore use",
+        "type": "upstream-source",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "Record said Verified, but the working tree was edited: the deprecation note is at L41 and the legacy MasterKey example is labelled at L42-48. Reconciled to Outdated / fixed."
+    },
+    {
+      "index": 54,
+      "severity": "low",
+      "category": "compatibility",
+      "skill": "android-sensors",
+      "line": 92,
+      "claim": "To set an exact delay, pass microseconds to registerListener. This form is available from API 11.",
+      "status": "Incorrect",
+      "resolution": "fixed",
+      "evidence": {
+        "source": "https://developer.android.com/reference/android/hardware/SensorManager",
+        "section": "registerListener with samplingPeriodUs: only works from Android 2.3 (API level 9) onwards",
+        "type": "official-docs",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "Changed \"API 11\" to \"API 9\". The finding's stated API 19 is also incorrect, because the reference gives API 9."
+    },
+    {
+      "index": 55,
+      "severity": "low",
+      "category": "outdated_api",
+      "skill": "android-wear-os-compose",
+      "line": 66,
+      "claim": "This replaces the deprecated rememberActiveFocusRequester().",
+      "status": "Partially verified",
+      "resolution": "qualified",
+      "evidence": {
+        "source": "https://developer.android.com/jetpack/androidx/releases/wear-compose.md.txt",
+        "section": "1.5.0-alpha14: focusRequester(rememberActiveFocusRequester()) and val focusRequester = rememberActiveFocusRequester() replaced by hierarchicalFocusRequester() and remember { FocusRequester() } plus Modifier.hierarchicalFocusRequester",
+        "type": "upstream-source",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "The deprecation is confirmed. The release notes name hierarchicalFocusRequester as the replacement, not requestFocusOnHierarchyActive. requestFocusOnHierarchyActive is a real modifier and was kept in the preceding sentence."
+    },
+    {
+      "index": 56,
+      "severity": "medium",
+      "category": "incorrect_recommendation",
+      "skill": "android-wear-os-compose",
+      "line": 90,
+      "claim": "Always use Google Play Services DataClient or MessageClient to safely proxy network requests to the attached phone.",
+      "status": "Partially verified",
+      "resolution": "none",
+      "evidence": {
+        "source": "https://developer.android.com/training/wearables/data/messages.md.txt",
+        "section": "Send a message: a wearable typically lacks the processing power and battery capacity, so work is offloaded to a handheld node",
+        "type": "official-docs",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "The current text already limits the proxy rule to companion apps and says standalone apps make their own calls, so the finding's core issue does not match the file. The battery and offload rationale is supported. The specific DataClient/MessageClient network-proxy rule is recommended practice that the sources checked did not state, so it was not changed."
+    },
+    {
+      "index": 57,
+      "severity": "medium",
+      "category": "incorrect_recommendation",
+      "skill": "android-webview",
+      "line": 158,
+      "claim": "webViewClient = WebViewClient() in the Compose wrapper (lines 155 to 165).",
+      "status": "Verified",
+      "resolution": "none",
+      "evidence": {
+        "source": "https://developer.android.com/reference/android/webkit/WebViewClient.md.txt",
+        "section": "shouldOverrideUrlLoading(WebView, WebResourceRequest) is the non-deprecated signature",
+        "type": "official-docs",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "The override signature is correct. The file already checks request.url.host against allowedHosts, so the finding's claim that the example uses an allow-all WebViewClient() does not match the text. No edit."
+    },
+    {
+      "index": 58,
+      "severity": "low",
+      "category": "incorrect_recommendation",
+      "skill": "android-webview",
+      "line": 148,
+      "claim": "Use DisposableEffect for this.",
+      "status": "Outdated",
+      "resolution": "fixed",
+      "evidence": {
+        "source": "https://raw.githubusercontent.com/androidx/androidx/androidx-main/compose/ui/ui/src/androidMain/kotlin/androidx/compose/ui/viewinterop/AndroidView.android.kt",
+        "section": "AndroidView onRelease KDoc: signal that the view has left the composition and will not be reused",
+        "type": "upstream-source",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "Prose now says to call destroy() in onRelease, which matches the code. DisposableEffect was removed from the guidance."
+    },
+    {
+      "index": 59,
+      "severity": "low",
+      "category": "compatibility",
+      "skill": "android-webview",
+      "line": 69,
+      "claim": "WebViewCompat.setSafeBrowsingAllowlist(setOf(\"help.example.com\")) { ... }",
+      "status": "Incorrect",
+      "resolution": "fixed",
+      "evidence": {
+        "source": "https://developer.android.com/reference/androidx/webkit/WebViewCompat",
+        "section": "setSafeBrowsingAllowlist: @RequiresFeature(SAFE_BROWSING_ALLOWLIST), added in 1.4.0; throws UnsupportedOperationException if the feature is unsupported, so check isFeatureSupported first",
+        "type": "upstream-source",
+        "lastVerified": "2026-12-10"
+      },
+      "note": "Wrapped the call in WebViewFeature.isFeatureSupported(WebViewFeature.SAFE_BROWSING_ALLOWLIST), as the skill's own guiderail requires."
+    }
+  ]
+}

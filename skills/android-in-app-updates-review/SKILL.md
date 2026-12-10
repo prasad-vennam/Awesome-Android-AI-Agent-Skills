@@ -56,7 +56,7 @@ Patterns for two Play features that ask the user for something. In-App Updates m
 
 - **Pattern**: For flexible updates, listen for `InstallStatus.DOWNLOADED` and call `completeUpdate()` after asking the user. For immediate updates, check in `onResume` for `DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS` and resume the flow.
 - **Anti-Pattern**: NEVER ignore a downloaded flexible update. The user gets stuck on the old version until the app restarts. NEVER route users to a store page instead of using the in-app flow for an update Play can deliver.
-- **Guiderail**: Register the `InstallStateUpdatedListener` in `onStart` and unregister it in `onStop`.
+- **Guiderail**: Register the `InstallStateUpdatedListener` before starting an update and unregister it when status updates are no longer needed. Tying this to `onStart` and `onStop` is a common pattern, not a documented requirement.
 
 ### 4. In-App Review
 

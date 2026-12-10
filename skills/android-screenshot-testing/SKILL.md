@@ -74,7 +74,7 @@ paparazzi {
 }
 ```
 
-Use Paparazzi 2.0.0-alpha04 or higher for AGP 9, because it is required for Gradle 9. Version 1.3.1 is for AGP 8.x and earlier. With 2.0.0-alpha04, also set `reports.html.required = false` on the `Test` tasks as a workaround (Paparazzi issue 2111).
+Use Paparazzi 2.0.0-alpha05.1 or higher for AGP 9.0, because its release notes add AGP 9.0.0 support. Version 1.3.x is for AGP 8.x and earlier. If report generation fails on Gradle 9.1.0, see Paparazzi issue 2111 (open as of 2026-12-10).
 
 ## 🚧 Critical Anti-Hallucination Guards
 
