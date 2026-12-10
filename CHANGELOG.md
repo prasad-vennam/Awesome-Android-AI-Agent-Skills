@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). New
 
 ## [Unreleased]
 
+### Fixed
+
+- The npm CLI entrypoint is executable, preventing `npx awesome-android-ai-agent-skills` from failing with `Permission denied`.
+
 ## [0.3.1] - 2026-12-10
 
 ### Fixed

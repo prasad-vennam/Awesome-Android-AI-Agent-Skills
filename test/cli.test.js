@@ -8,6 +8,12 @@ const path = require('node:path');
 
 const { listSkills, run } = require('../cli');
 
+test('CLI entrypoint is executable on POSIX systems', { skip: process.platform === 'win32' }, () => {
+  assert.doesNotThrow(() => {
+    fs.accessSync(path.join(__dirname, '..', 'cli', 'index.js'), fs.constants.X_OK);
+  });
+});
+
 function withTempDir(fn) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'skills-test-'));
   try {
