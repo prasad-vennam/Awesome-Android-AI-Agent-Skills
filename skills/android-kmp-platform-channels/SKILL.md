@@ -26,7 +26,7 @@ When the common Kotlin standard library falls short, you must write native platf
 - **Implementation**: Define an `expect` class or interface in `commonMain`, and provide `actual` implementations within `androidMain` and `iosMain`. Use constructor injection for dependencies if using Koin or Kotlin-Inject.
 
 ### 2. Bridging Coroutines to Swift (iOS)
-- **Pattern**: By default, Kotlin `StateFlow` and `suspend` functions compile to Swift with generic clunky `CompletionHandler` signatures (or `async` with Swift export).
+- **Pattern**: By default, Kotlin `suspend` functions (including `Flow.collect`, which is how a `StateFlow` is observed) compile to Swift `CompletionHandler` signatures.
 - **Implementation**: Optionally, apply Touchlab's SKIE, an opt-in Gradle plugin, to seamlessly map Kotlin Coroutines into native Swift Async/Await to provide iOS developers a world-class API.
 
 ## 🚧 Critical Anti-Hallucination Guards

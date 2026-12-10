@@ -73,7 +73,7 @@ Professional strategies for translating high-fidelity design specifications into
 ## 🚧 Critical Anti-Hallucination Guards
 
 - **Trap**: Copying raw values such as `0xFFAABBCC` from the design. Check whether the color already exists in `colorScheme.primary` or `surface` first.
-- **Trap**: Using `Modifier.shadow()` for M3 screens. The file reserves it for M2; use `MaterialTheme.colorScheme.surfaceColorAtElevation()` for M3 designs.
+- **Trap**: Using `Modifier.shadow()` to get M3 surface color. Use `MaterialTheme.colorScheme.surfaceColorAtElevation()` for the tonal color, and add `Modifier.shadow()` only when the design has a real drop shadow.
 - **Trap**: Using `sp` for non-text sizes. `sp` is for text only; use `dp` for everything else.
 - **Trap**: Adding `clickable` modifiers without the standard ripple or a custom `Indication`.
 - **Trap**: Implementing only the Enabled state. Also implement Disabled, Pressed, and Hovered states.

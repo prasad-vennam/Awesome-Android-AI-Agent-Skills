@@ -48,7 +48,7 @@ adb get-serialno
 - **Type Text**: `adb shell input text "HelloAgent"`
 - **Tap Coordinate**: `adb shell input tap 500 500`
 - **Back Button**: `adb shell input keyevent 4`
-- **Wake or dismiss a swipe lock only**: `adb shell input keyevent 82`. It does not unlock a PIN, pattern, or password device (see the trap below).
+- **Send the Menu key (KEYCODE_MENU)**: `adb shell input keyevent 82`. Its effect on a swipe lock is device-specific, and it does not unlock a PIN, pattern, or password device (see the trap below).
 
 ### 4. File Transfers
 
@@ -82,7 +82,7 @@ adb logcat MyTag:D *:S # Show 'MyTag' debug only, silent for everything else
 
 - **Trap**: `adb shell input tap 500 500` is a hardcoded coordinate that is specific to one screen size. Read `adb shell wm size` first and compute positions for the target device.
 - **Trap**: `adb shell input text` does not accept literal spaces. Encode them as `%s`, for example `"Hello%sAgent"`. Non-ASCII text may not type correctly.
-- **Trap**: `adb shell input keyevent 82` is listed as "Unlock Device", but it is not a reliable unlock on a device protected by a PIN, pattern, or password.
+- **Trap**: `adb shell input keyevent 82` sends KEYCODE_MENU. It is not a reliable unlock on a device protected by a PIN, pattern, or password, and its effect on a swipe lock is device-specific and undocumented.
 - **Trap**: `adb shell pm clear <package_name>` erases all app data, including any signed-in session. Use it only when a clean state is intended.
 
 ## 🧪 Verification

@@ -63,7 +63,7 @@ Standard practices for creating inclusive, easy-to-use Android applications that
 
 - **Contrast**: Aim for 4.5:1 for normal text and 3:1 for large text.
 - **Touch Targets**: Minimum size of **48dp x 48dp**.
-- **Font scale**: Ensure layouts resize correctly for large font scales, the user's font size setting on Android (`@PreviewFontScales`). Size text in `sp` so it responds to the setting.
+- **Font scale**: Ensure layouts resize correctly for large font scales, the user's font size setting on Android (`@PreviewFontScale`). Size text in `sp` so it responds to the setting.
 
 ## 🚧 Critical Anti-Hallucination Guards
 

@@ -69,7 +69,7 @@ NavHost(navController = navController, startDestination = HomeRoute) {
 ```
 
 ### 4. Agent Guardrails for Navigation
-1. **Dependencies**: Ensure `androidx.navigation:navigation-compose:2.8.9` (latest stable 2.8.x; `2.8.+` floats to whatever is newest) and an exact-version `org.jetbrains.kotlinx:kotlinx-serialization-json` are in the `build.gradle.kts` or version catalog.
+1. **Dependencies**: Ensure `androidx.navigation:navigation-compose:2.10.2` (latest stable release) and an exact-version `org.jetbrains.kotlinx:kotlinx-serialization-json` are in the `build.gradle.kts` or version catalog.
 2. **Plugins**: Ensure `alias(libs.plugins.kotlin.serialization)` is applied in the module-level `build.gradle.kts`.
 3. **No Strings Attached**: If you type `"/"` or `"?"` inside a `navigate()` call, you are breaking the rules of this workspace. Use `@Serializable` data classes.
 
@@ -82,7 +82,7 @@ NavHost(navController = navController, startDestination = HomeRoute) {
 
 ## 🧪 Verification
 
-- [ ] **Dependencies**: `build.gradle.kts` includes `androidx.navigation:navigation-compose:2.8.9` (pinned) and `org.jetbrains.kotlinx:kotlinx-serialization-json` at an exact version, and `alias(libs.plugins.kotlin.serialization)` is applied in the module.
+- [ ] **Dependencies**: `build.gradle.kts` includes `androidx.navigation:navigation-compose:2.10.2` (pinned) and `org.jetbrains.kotlinx:kotlinx-serialization-json` at an exact version, and `alias(libs.plugins.kotlin.serialization)` is applied in the module.
 - [ ] **No string routes**: `grep -rn -e 'navigate("' -e 'composable("' -e 'route = "' --include=*.kt .` returns no matches.
 - [ ] **Build**: `./gradlew assembleDebug` succeeds.
 - [ ] **Arguments**: Navigate to a screen with arguments and confirm `backStackEntry.toRoute()` yields the expected values in the Android Studio debugger or Logcat.

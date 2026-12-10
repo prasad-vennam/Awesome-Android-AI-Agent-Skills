@@ -109,7 +109,7 @@ For the security checks that apply to any exported component, see the [Security 
 
 ### 5. Gate Functions at Runtime
 
-- **Pattern**: Don't put the enabled state in the declaration. The `isEnabled` metadata field was replaced by `AppFunctionState`, which you read with `AppFunctionManager.getAppFunctionStates`. Change the state from app code when the user turns the feature on. Confirm the setter's signature against the androidx.appfunctions 1.0.0-rc01 API before you copy the call.
+- **Pattern**: Don't put the enabled state in the declaration. The `isEnabled` field on `AppFunctionMetadata` was replaced by `AppFunctionState` (1.0.0-alpha11). `@AppFunctionDeclaration(isEnabled = ...)` still exists and defaults to true. You read the state with `AppFunctionManager.getAppFunctionStates`. Change the state from app code when the user turns the feature on. Confirm the setter's signature against the androidx.appfunctions 1.0.0-rc01 API before you copy the call.
 - **Implementation**:
   ```kotlin
   @AppFunctionDeclaration(isDescribedByKDoc = true)
