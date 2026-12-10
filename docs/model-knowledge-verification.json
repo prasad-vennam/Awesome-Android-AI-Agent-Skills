@@ -30,7 +30,7 @@
         "type": "upstream-source",
         "lastVerified": "2026-12-10"
       },
-      "note": "The 1.13.1 Android artifact defines PreviewFontScale (singular), so @PreviewFontScales would not compile against it. Changed L66 to @PreviewFontScale. The official previews doc still uses the plural name, which conflicts with the binary; this is noted but not resolved. android-adaptive-layouts L63 and android-jetpack-compose L94 use the plural and were not edited."
+      "note": "The 1.13.1 Android artifact defines PreviewFontScale (singular), so @PreviewFontScales would not compile against it. Changed L66 to @PreviewFontScale. The official previews doc still uses the plural name, which conflicts with the binary; the binary was followed. The same plural was fixed at android-adaptive-layouts L63 and android-jetpack-compose L94."
     },
     {
       "index": 2,

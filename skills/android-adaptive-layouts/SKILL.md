@@ -60,7 +60,7 @@ Professional strategies for building flexible, responsive Android applications t
 ## 🧪 Verification
 
 - **`@PreviewScreenSizes`**: Use this annotation to see your UI on every standard device.
-- **`@PreviewFontScales`**: Check how your responsive layout handles large accessibility fonts.
+- **`@PreviewFontScale`**: Check how your responsive layout handles large accessibility fonts.
 - **Physical Foldables**: If no device is available, use the "Foldable" emulator in Android Studio.
 
 ## 📜 Checklist for Adaptive Design

@@ -91,7 +91,7 @@ Expert guidance for building modern, high-performance Android UI with Jetpack Co
 ## 🧪 Verification
 
 - **Previews**: Use `@Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)` to check dark mode in the Android Studio preview pane.
-- **Multi-device Previews**: Use `@PreviewScreenSizes` and `@PreviewFontScales` to check layouts across screen sizes and font scales.
+- **Multi-device Previews**: Use `@PreviewScreenSizes` and `@PreviewFontScale` to check layouts across screen sizes and font scales.
 - **UI Testing**: Use `createComposeRule()` and `onNodeWithTag()` in instrumented tests, run with `./gradlew connectedAndroidTest`.
 - **Recomposition**: Use the Layout Inspector in Android Studio to check recomposition counts when debugging laggy UI.
 - **Lists**: Review each `items(...)` call in `LazyColumn` / `LazyRow` to confirm a `key` is provided.
