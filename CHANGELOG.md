@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). New
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-10
+
 ### Fixed
 
 - Antigravity skills install to `.agents/skills/`, not `.agent/skills/`. The 0.3.0 entry had the old path. `.agent` is the legacy location.
